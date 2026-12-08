@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.21", // 앱 버전
+      version: "v4.23", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.08.",
+          time: "15:25",
+          version: "v4.23",
+          desc: "• 가시선(LOS) 및 C지점 차폐 판정을 화면 픽셀 대신 실제 지구곡률 보정 고도값 비교 방식으로 개선\n• DEM 고도 타일 선형 보간(Bilinear) 적용으로 타일 경계 및 샘플링 정밀도 향상\n• 고도 타일 수신 실패 시 캐시 자동 제거 처리로 재시도 안정성 확보\n• 접이식 고급 옵션 추가(A·B 안테나 마스트 높이 개별 설정 및 60% 프레넬 존·주파수 입력 분석 지원)"
+        },
         {
           date: "2026.11.25.",
           time: "12:50",
@@ -127,15 +133,19 @@
           desc: "'한국어 도로/지명: ON' 버튼을 누르면 도로 이름이나 지명 글자를 켰다 끌 수 있어요.\n위성 사진만 깔끔하게 보고 싶을 때 'OFF'로 바꾸면 좋아요."
         },
         {
-          title: "6. 정밀 단면 분석(지형에 가리는지 확인하기)",
-          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n10m 높이 안테나 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요."
+          title: "6. 고급 옵션 사용하기 (안테나 높이·프레넬 존)",
+          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수(MHz)를 입력하세요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정이 바로 바뀐답니다."
         },
         {
-          title: "7. 그래프를 터치해서 중간 지점(C지점) 살펴보기",
+          title: "7. 정밀 단면 분석(지형에 가리는지 확인하기)",
+          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요."
+        },
+        {
+          title: "8. 그래프를 터치해서 중간 지점(C지점) 살펴보기",
           desc: "분석 결과 그래프 위를 손가락으로 터치하거나 좌우로 끌어보세요.\n내가 고른 중간 위치가 주황색 'C지점'으로 표시돼요.\n그곳의 높이(m), MGRS 좌표, A·B에서 얼마나 떨어졌는지, 중간에 지형에 가리는지 보여줘요.\n다 본 뒤에는 'C지점 해제'나 '✕' 버튼으로 닫을 수 있어요."
         },
         {
-          title: "8. 제어판 크기 조절하기",
+          title: "9. 제어판 크기 조절하기",
           desc: "왼쪽 메뉴 상자의 오른쪽 아래 모서리 대각선 줄무늬 부분을 잡고 끌어보세요.\n내 화면에 맞게 메뉴 크기를 작게 하거나 크게 조절할 수 있어요."
         }
       ]
@@ -449,7 +459,17 @@
     canvas { width: 100%; height: 180px; background: #fafafa; border-bottom: 1px solid #ddd; border-radius: 4px; cursor: crosshair; }
     .status-badge { font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 10px; display: inline-block; }
     .status-clear { background: #d4edda; color: #155724; }
+    .status-warn { background: #fff3cd; color: #856404; }
     .status-blocked { background: #f8d7da; color: #721c24; }
+
+    /* 접이식 고급 옵션 */
+    .adv-box { margin-bottom: 6px; border: 1px solid #dee2e6; border-radius: 4px; background: #f8f9fa; overflow: hidden; }
+    .adv-toggle { width: 100%; border: none; background: #f1f3f5; padding: 5px 7px; font-size: 10px; font-weight: bold; color: #333; text-align: left; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .adv-toggle:hover { background: #e9ecef; }
+    .adv-body { padding: 6px 7px; border-top: 1px solid #dee2e6; font-size: 10px; color: #333; }
+    .adv-row { display: flex; align-items: center; gap: 4px; }
+    .adv-row label { font-size: 9.5px; color: #444; white-space: nowrap; }
+    .adv-row input[type="number"] { width: 46px; padding: 2px 4px; font-size: 10px; border: 1px solid #ced4da; border-radius: 3px; text-align: right; }
 
     /* C지점 해제 버튼 스타일 */
     .btn-clear-c {
@@ -881,6 +901,29 @@
       <button id="clearGps" style="width:100%; background:#f8f9fa; color:#555; border-color:#adb5bd;">GPS 수신 해제</button>
     </div>
     <button id="toggleRoadLayer" style="width:100%; margin-bottom:6px; background:#f0f4f8; color:#0056b3; border-color:#0056b3; font-weight:bold;">한국어 도로/지명: ON</button>
+    <div class="adv-box">
+      <button type="button" id="toggleAdvancedBtn" class="adv-toggle">
+        <span id="advArrow">▸</span> 고급 옵션 <span id="advSummary" style="color:#666; font-weight:normal; margin-left:auto;">10m / 10m</span>
+      </button>
+      <div id="advancedPanel" class="adv-body" style="display:none;">
+        <div class="adv-row">
+          <label for="antennaHeightA">A 높이(m)</label>
+          <input id="antennaHeightA" type="number" min="0" max="500" step="0.5" value="10">
+          <label for="antennaHeightB" style="margin-left:4px;">B 높이(m)</label>
+          <input id="antennaHeightB" type="number" min="0" max="500" step="0.5" value="10">
+        </div>
+        <div class="adv-row" style="margin-top:5px; justify-content:space-between;">
+          <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+            <input id="useFresnel" type="checkbox" style="width:auto; margin:0;">
+            <span>프레넬 존(60%)</span>
+          </label>
+          <div id="fresnelFreqWrap" style="display:none; align-items:center; gap:3px;">
+            <input id="fresnelFreqMhz" type="number" min="1" max="100000" step="1" value="45" style="width:54px;">
+            <span style="font-size:9px; color:#555;">MHz</span>
+          </div>
+        </div>
+      </div>
+    </div>
     <button id="checkLOS" class="btn-los">정밀 단면 분석 (DEM 직독)</button>
     <div class="signature" id="appSignature"></div>
     <div class="resize-handle" id="resizeHandle" title="드래그하여 크기 조절"></div>
@@ -959,25 +1002,6 @@
   let clearPointC;
   let toggleManualPanel;
   let toastTimer = null;
-
-  // 사용자 설정(APP_CONFIG)이 누락되더라도 앱이 멈추지 않도록 기본값 보완
-  if (typeof window.APP_CONFIG === 'undefined' || !window.APP_CONFIG) {
-    window.APP_CONFIG = {
-      appName: "Doha LoS",
-      version: "v4.18",
-      author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현",
-      notice: "Copyright © 2024-2026. All rights reserved.",
-      baseTotalOffset: 231,
-      initialMgrs: "52SCG2952092460",
-      initialScaleRatio: 1080000,
-      manualTitle: "Doha LoS 사용설명서",
-      manualInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)",
-      updateHistoryTitle: "Doha LoS 패치노트",
-      updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)",
-      updateHistoryItems: [],
-      manualItems: []
-    };
-  }
 
   function getSafeUpdateHistoryItems() {
     const raw = APP_CONFIG.updateHistoryItems;
@@ -1663,10 +1687,22 @@
 
     function latLngToTilePixel(lat, lng, zoom) {
       const n = Math.pow(2, zoom);
-      const x = ((lng + 180) / 360) * n;
+      const maxPx = n * 256;
+      const gx = ((lng + 180) / 360) * maxPx;
       const latRad = (lat * Math.PI) / 180;
-      const y = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
-      return { tileX: Math.floor(x), tileY: Math.floor(y), pixelX: Math.floor((x - Math.floor(x)) * 256), pixelY: Math.floor((y - Math.floor(y)) * 256) };
+      const gy = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * maxPx;
+      const x0 = Math.floor(gx);
+      const y0 = Math.max(0, Math.min(maxPx - 1, Math.floor(gy)));
+      const x1 = (x0 + 1) % maxPx;
+      const y1 = Math.min(maxPx - 1, y0 + 1);
+      return {
+        x0: ((x0 % maxPx) + maxPx) % maxPx,
+        y0,
+        x1: ((x1 % maxPx) + maxPx) % maxPx,
+        y1,
+        dx: gx - x0,
+        dy: Math.max(0, Math.min(1, gy - y0))
+      };
     }
 
     const tileCache = new Map();
@@ -1685,6 +1721,9 @@
         };
         img.onerror = () => reject(new Error("Tile load failed"));
         img.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
+      }).catch((err) => {
+        tileCache.delete(key);
+        throw err;
       });
       tileCache.set(key, promise);
       return promise;
@@ -1694,16 +1733,39 @@
       const zoom = distMeters > 40000 ? 11 : 12;
       const pointCoords = points.map(p => latLngToTilePixel(p.lat, p.lng, zoom));
       const uniqueTiles = new Map();
+      const addTileForPixel = (gx, gy) => {
+        const tx = Math.floor(gx / 256);
+        const ty = Math.floor(gy / 256);
+        const key = `${zoom}/${tx}/${ty}`;
+        if (!uniqueTiles.has(key)) uniqueTiles.set(key, { z: zoom, x: tx, y: ty });
+      };
       pointCoords.forEach(c => {
-        const key = `${zoom}/${c.tileX}/${c.tileY}`;
-        if (!uniqueTiles.has(key)) uniqueTiles.set(key, { z: zoom, x: c.tileX, y: c.tileY });
+        addTileForPixel(c.x0, c.y0);
+        addTileForPixel(c.x1, c.y0);
+        addTileForPixel(c.x0, c.y1);
+        addTileForPixel(c.x1, c.y1);
       });
       const loadedData = await Promise.all(Array.from(uniqueTiles.entries()).map(async ([key, t]) => [key, await loadDemTile(t.z, t.x, t.y)]));
       const tileDataMap = new Map(loadedData);
+      const getElevAtPixel = (gx, gy) => {
+        const tx = Math.floor(gx / 256);
+        const ty = Math.floor(gy / 256);
+        const px = gx % 256;
+        const py = gy % 256;
+        const data = tileDataMap.get(`${zoom}/${tx}/${ty}`);
+        const pIdx = (py * 256 + px) * 4;
+        return (data[pIdx] * 256 + data[pIdx + 1] + data[pIdx + 2] / 256) - 32768;
+      };
       return pointCoords.map((c, idx) => {
-        const data = tileDataMap.get(`${zoom}/${c.tileX}/${c.tileY}`);
-        const pIdx = (c.pixelY * 256 + c.pixelX) * 4;
-        const elevation = (data[pIdx] * 256 + data[pIdx + 1] + data[pIdx + 2] / 256) - 32768;
+        const e00 = getElevAtPixel(c.x0, c.y0);
+        const e10 = getElevAtPixel(c.x1, c.y0);
+        const e01 = getElevAtPixel(c.x0, c.y1);
+        const e11 = getElevAtPixel(c.x1, c.y1);
+        const elevation =
+          e00 * (1 - c.dx) * (1 - c.dy) +
+          e10 * c.dx * (1 - c.dy) +
+          e01 * (1 - c.dx) * c.dy +
+          e11 * c.dx * c.dy;
         return { lat: points[idx].lat, lng: points[idx].lng, elevation: Math.max(elevation, -100) };
       });
     }
@@ -1761,13 +1823,24 @@
 
       document.getElementById('dist-info').innerText = `거리: ${distKm} km / ${intervals.toLocaleString()}구간 (${stepMeters}m 간격)`;
 
+      const rawAntA = parseFloat(document.getElementById('antennaHeightA')?.value);
+      const rawAntB = parseFloat(document.getElementById('antennaHeightB')?.value);
+      const antennaHeightA = Number.isFinite(rawAntA) ? Math.max(0, rawAntA) : 10;
+      const antennaHeightB = Number.isFinite(rawAntB) ? Math.max(0, rawAntB) : 10;
+      const useFresnel = Boolean(document.getElementById('useFresnel')?.checked);
+      const rawFreq = parseFloat(document.getElementById('fresnelFreqMhz')?.value);
+      const freqMhz = (Number.isFinite(rawFreq) && rawFreq > 0) ? rawFreq : 45;
+
       const R_eff = 6371000 * (4/3);
       const curvedElevations = results.map((r, i) => {
         const d1 = (i / (N - 1)) * distMeters;
         return r.elevation - ((d1 * (distMeters - d1)) / (2 * R_eff));
       });
 
-      const maxE = Math.max(...curvedElevations) + 25;
+      const curvedElevA_Antenna = curvedElevations[0] + antennaHeightA;
+      const curvedElevB_Antenna = curvedElevations[N - 1] + antennaHeightB;
+
+      const maxE = Math.max(...curvedElevations, curvedElevA_Antenna, curvedElevB_Antenna) + 25;
       const minE = Math.min(...curvedElevations) - 15;
       const range = Math.max(maxE - minE, 20);
 
@@ -1793,10 +1866,6 @@
       });
       ctx.stroke();
 
-      const antennaHeight = 10;
-      const curvedElevA_Antenna = curvedElevations[0] + antennaHeight;
-      const curvedElevB_Antenna = curvedElevations[N - 1] + antennaHeight;
-
       const terrainStartY = H - ((curvedElevations[0] - minE) / range) * (H - 40) - 20;
       const terrainEndY = H - ((curvedElevations[N - 1] - minE) / range) * (H - 40) - 20;
 
@@ -1813,11 +1882,40 @@
       ctx.stroke();
 
       let isBlocked = false;
-      for (let i = 1; i < N - 1; i++) {
+      let isFresnelBlocked = false;
+      const fresnelLower = [];
+      const wavelength = 299792458 / (freqMhz * 1e6);
+
+      for (let i = 0; i < N; i++) {
         const ratio = i / (N - 1);
-        const losY = antennaStartY + (antennaEndY - antennaStartY) * ratio;
-        const terrainY = H - ((curvedElevations[i] - minE) / range) * (H - 40) - 20;
-        if (terrainY < losY - 1) { isBlocked = true; break; }
+        const losElev = curvedElevA_Antenna + (curvedElevB_Antenna - curvedElevA_Antenna) * ratio;
+        if (i > 0 && i < N - 1 && curvedElevations[i] > losElev) {
+          isBlocked = true;
+        }
+        if (useFresnel && distMeters > 0) {
+          const d1 = ratio * distMeters;
+          const d2 = distMeters - d1;
+          const r1 = Math.sqrt((wavelength * d1 * d2) / distMeters);
+          const lower = losElev - 0.6 * r1;
+          fresnelLower.push(lower);
+          if (i > 0 && i < N - 1 && curvedElevations[i] > lower) {
+            isFresnelBlocked = true;
+          }
+        }
+      }
+
+      if (useFresnel && fresnelLower.length === N) {
+        ctx.beginPath();
+        ctx.strokeStyle = "#f0ad4e";
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([3, 3]);
+        fresnelLower.forEach((e, i) => {
+          const x = (i / (N - 1)) * W;
+          const y = H - ((e - minE) / range) * (H - 40) - 20;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
 
       ctx.beginPath();
@@ -1849,6 +1947,12 @@
       if (isBlocked) {
         badgeSpan.className = "status-badge status-blocked";
         badgeSpan.innerText = "시계 차폐 (Blocked)";
+      } else if (useFresnel && isFresnelBlocked) {
+        badgeSpan.className = "status-badge status-warn";
+        badgeSpan.innerText = "시계 확보 / 프레넬 침범";
+      } else if (useFresnel) {
+        badgeSpan.className = "status-badge status-clear";
+        badgeSpan.innerText = "통신/프레넬 60% 확보";
       } else {
         badgeSpan.className = "status-badge status-clear";
         badgeSpan.innerText = "통신/시계 확보 (Clear)";
@@ -1896,13 +2000,11 @@
 
         let blockedFromA = false;
         if (activeIndex > 0) {
-          const antennaA_Y = antennaStartY;
-          const targetY = H - ((curvedElevations[activeIndex] - minE) / range) * (H - 40) - 20;
+          const targetElev = curvedElevations[activeIndex];
           for (let i = 1; i < activeIndex; i++) {
             const ratio = i / activeIndex;
-            const lineY = antennaA_Y + (targetY - antennaA_Y) * ratio;
-            const terrY = H - ((curvedElevations[i] - minE) / range) * (H - 40) - 20;
-            if (terrY < lineY - 1) { blockedFromA = true; break; }
+            const lineElev = curvedElevA_Antenna + (targetElev - curvedElevA_Antenna) * ratio;
+            if (curvedElevations[i] > lineElev) { blockedFromA = true; break; }
           }
         }
 
@@ -1910,14 +2012,12 @@
         if (activeIndex < N - 1) {
           const startIdx = activeIndex;
           const totalSteps = (N - 1) - startIdx;
-          const startY = H - ((curvedElevations[startIdx] - minE) / range) * (H - 40) - 20;
-          const antennaB_Y = antennaEndY;
+          const startElev = curvedElevations[startIdx];
           for (let step = 1; step < totalSteps; step++) {
             const i = startIdx + step;
             const ratio = step / totalSteps;
-            const lineY = startY + (antennaB_Y - startY) * ratio;
-            const terrY = H - ((curvedElevations[i] - minE) / range) * (H - 40) - 20;
-            if (terrY < lineY - 1) { blockedFromB = true; break; }
+            const lineElev = startElev + (curvedElevB_Antenna - startElev) * ratio;
+            if (curvedElevations[i] > lineElev) { blockedFromB = true; break; }
           }
         }
 
@@ -1965,6 +2065,40 @@
     canvas.addEventListener('touchstart', (e) => { isDraggingCanvas = true; handleCanvasPointer(e); e.preventDefault(); }, { passive: false });
     window.addEventListener('touchmove', (e) => { if (isDraggingCanvas) { handleCanvasPointer(e); e.preventDefault(); } }, { passive: false });
     window.addEventListener('touchend', () => { isDraggingCanvas = false; });
+
+    const toggleAdvBtn = document.getElementById('toggleAdvancedBtn');
+    const advPanel = document.getElementById('advancedPanel');
+    const advArrow = document.getElementById('advArrow');
+    const advSummary = document.getElementById('advSummary');
+    const antAInput = document.getElementById('antennaHeightA');
+    const antBInput = document.getElementById('antennaHeightB');
+    const useFresnelChk = document.getElementById('useFresnel');
+    const fresnelWrap = document.getElementById('fresnelFreqWrap');
+    const fresnelFreqInput = document.getElementById('fresnelFreqMhz');
+
+    function updateAdvancedSummaryAndRedraw() {
+      const aVal = Number.isFinite(parseFloat(antAInput?.value)) ? Math.max(0, parseFloat(antAInput.value)) : 10;
+      const bVal = Number.isFinite(parseFloat(antBInput?.value)) ? Math.max(0, parseFloat(antBInput.value)) : 10;
+      const fOn = Boolean(useFresnelChk?.checked);
+      const fVal = (Number.isFinite(parseFloat(fresnelFreqInput?.value)) && parseFloat(fresnelFreqInput.value) > 0) ? parseFloat(fresnelFreqInput.value) : 45;
+      if (fresnelWrap) fresnelWrap.style.display = fOn ? 'flex' : 'none';
+      if (advSummary) advSummary.innerText = fOn ? `${aVal}m / ${bVal}m · ${fVal}MHz` : `${aVal}m / ${bVal}m`;
+      if (cachedResults) drawProfile(persistentIndex);
+    }
+
+    if (toggleAdvBtn && advPanel) {
+      toggleAdvBtn.addEventListener('click', () => {
+        const isOpen = advPanel.style.display !== 'none';
+        advPanel.style.display = isOpen ? 'none' : 'block';
+        if (advArrow) advArrow.innerText = isOpen ? '▸' : '▾';
+      });
+    }
+    [antAInput, antBInput, useFresnelChk, fresnelFreqInput].forEach((el) => {
+      if (el) {
+        el.addEventListener('input', updateAdvancedSummaryAndRedraw);
+        el.addEventListener('change', updateAdvancedSummaryAndRedraw);
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
