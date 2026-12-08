@@ -1840,7 +1840,35 @@
       const curvedElevA_Antenna = curvedElevations[0] + antennaHeightA;
       const curvedElevB_Antenna = curvedElevations[N - 1] + antennaHeightB;
 
-      const maxE = Math.max(...curvedElevations, curvedElevA_Antenna, curvedElevB_Antenna) + 25;
+      let isBlocked = false;
+      let isFresnelBlocked = false;
+      const fresnelLower = [];
+      const fresnelUpper = [];
+      const wavelength = 299792458 / (freqMhz * 1e6);
+
+      for (let i = 0; i < N; i++) {
+        const ratio = i / (N - 1);
+        const losElev = curvedElevA_Antenna + (curvedElevB_Antenna - curvedElevA_Antenna) * ratio;
+        if (i > 0 && i < N - 1 && curvedElevations[i] > losElev) {
+          isBlocked = true;
+        }
+        if (useFresnel && distMeters > 0) {
+          const d1 = ratio * distMeters;
+          const d2 = distMeters - d1;
+          const offset = 0.6 * Math.sqrt((wavelength * d1 * d2) / distMeters);
+          const lower = losElev - offset;
+          const upper = losElev + offset;
+          fresnelLower.push(lower);
+          fresnelUpper.push(upper);
+          if (i > 0 && i < N - 1 && curvedElevations[i] > lower) {
+            isFresnelBlocked = true;
+          }
+        }
+      }
+
+      const maxE = (useFresnel && fresnelUpper.length === N)
+        ? Math.max(...curvedElevations, curvedElevA_Antenna, curvedElevB_Antenna, ...fresnelUpper) + 20
+        : Math.max(...curvedElevations, curvedElevA_Antenna, curvedElevB_Antenna) + 25;
       const minE = Math.min(...curvedElevations) - 15;
       const range = Math.max(maxE - minE, 20);
 
@@ -1881,35 +1909,17 @@
       ctx.lineTo(W, antennaEndY);
       ctx.stroke();
 
-      let isBlocked = false;
-      let isFresnelBlocked = false;
-      const fresnelLower = [];
-      const wavelength = 299792458 / (freqMhz * 1e6);
-
-      for (let i = 0; i < N; i++) {
-        const ratio = i / (N - 1);
-        const losElev = curvedElevA_Antenna + (curvedElevB_Antenna - curvedElevA_Antenna) * ratio;
-        if (i > 0 && i < N - 1 && curvedElevations[i] > losElev) {
-          isBlocked = true;
-        }
-        if (useFresnel && distMeters > 0) {
-          const d1 = ratio * distMeters;
-          const d2 = distMeters - d1;
-          const r1 = Math.sqrt((wavelength * d1 * d2) / distMeters);
-          const lower = losElev - 0.6 * r1;
-          fresnelLower.push(lower);
-          if (i > 0 && i < N - 1 && curvedElevations[i] > lower) {
-            isFresnelBlocked = true;
-          }
-        }
-      }
-
       if (useFresnel && fresnelLower.length === N) {
         ctx.beginPath();
         ctx.strokeStyle = "#f0ad4e";
         ctx.lineWidth = 1.8;
         ctx.setLineDash([3, 3]);
         fresnelLower.forEach((e, i) => {
+          const x = (i / (N - 1)) * W;
+          const y = H - ((e - minE) / range) * (H - 40) - 20;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        fresnelUpper.forEach((e, i) => {
           const x = (i / (N - 1)) * W;
           const y = H - ((e - minE) / range) * (H - 40) - 20;
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
