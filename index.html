@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.23", // 앱 버전
+      version: "v4.24", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.08.",
+          time: "17:15",
+          version: "v4.24",
+          desc: "• 'A 찍기'·'A로 이동' 및 'B 찍기'·'B로 이동' 버튼을 각각 하나의 버튼('A 찍기', 'B 찍기')으로 통합해 제어판 UI 간소화\n• MGRS 좌표 칸이 비어 있을 때는 지도 터치 선택 모드로, 좌표가 입력되어 있을 때는 해당 좌표로 이동·지정하도록 자동 분기 적용\n• 통합된 버튼 동작에 맞춰 사용설명서 내 좌표 지정 안내 문구 업데이트"
+        },
         {
           date: "2026.12.08.",
           time: "15:25",
@@ -122,7 +128,7 @@
         },
         {
           title: "3. Point A(시작점)와 Point B(도착점) 정하기",
-          desc: "• 지도로 찍기: 'A 찍기' 또는 'B 찍기' 버튼을 누른 뒤, 지도에서 원하는 곳을 손가락으로 터치하세요.\n• 좌표로 이동하기: MGRS 좌표를 칸마다 나누어 적거나, '한줄 입력'을 눌러 한 줄로 적은 뒤 'A로 이동' 또는 'B로 이동'을 누르세요.\n• 지우기: 잘못 찍었거나 지우고 싶을 때는 '해제' 버튼을 누르세요."
+          desc: "• 지도로 찍기: 좌표 칸이 비어 있을 때 'A 찍기' 또는 'B 찍기' 버튼을 누른 뒤, 지도에서 원하는 곳을 손가락으로 터치하세요.\n• 좌표로 이동하기: MGRS 좌표를 칸마다 나누어 적거나 '한줄 입력'으로 한 줄로 적은 뒤 'A 찍기' 또는 'B 찍기' 버튼을 누르면 해당 위치로 바로 이동해 지정됩니다.\n• 지우기: 잘못 찍었거나 다른 곳을 다시 찍고 싶을 때는 '해제' 버튼을 누르세요."
         },
         {
           title: "4. 내 GPS 위치 사용하기",
@@ -870,7 +876,6 @@
         <button id="setA" class="btn-half" style="color:red">A 찍기</button>
         <button id="clearA" class="btn-half">해제</button>
       </div>
-      <button id="moveA" style="width:100%; margin-top:4px;">A로 이동</button>
     </div>
 
     <div class="input-group">
@@ -889,7 +894,6 @@
         <button id="setB" class="btn-half" style="color:blue">B 찍기</button>
         <button id="clearB" class="btn-half">해제</button>
       </div>
-      <button id="moveB" style="width:100%; margin-top:4px;">B로 이동</button>
     </div>
 
     <button id="myGps" class="btn-gps">내 GPS 위치 찾기</button>
@@ -1579,8 +1583,68 @@
       markerB = L.circleMarker(latlng, {radius:6, color:'blue', weight:2, fillOpacity:1}).addTo(map);
     }
 
-    document.getElementById('setA').onclick = () => { mode = 'A'; showToast("지도에서 A지점 위치를 터치하세요."); };
-    document.getElementById('setB').onclick = () => { mode = 'B'; showToast("지도에서 B지점 위치를 터치하세요."); };
+    function hasMgrsInput(prefix) {
+      const isSingle = prefix === 'a' ? isSingleMgrsModeA : isSingleMgrsModeB;
+      if (isSingle) {
+        return document.getElementById(prefix + 'SingleInput').value.trim().length > 0;
+      }
+      const sq = document.getElementById(prefix + 'Sq').value.trim();
+      const east = document.getElementById(prefix + 'East').value.trim();
+      const north = document.getElementById(prefix + 'North').value.trim();
+      return (sq + east + north).length > 0;
+    }
+
+    document.getElementById('setA').onclick = () => {
+      if (!hasMgrsInput('a')) {
+        mode = 'A';
+        showToast("지도에서 A지점 위치를 터치하세요.");
+        return;
+      }
+      mode = null;
+      try {
+        let combined = '';
+        if (isSingleMgrsModeA) {
+          combined = document.getElementById('aSingleInput').value.replace(/\s+/g, '').toUpperCase();
+        } else {
+          const zone = document.getElementById('aZone').value.trim();
+          const sq = document.getElementById('aSq').value.trim();
+          const east = document.getElementById('aEast').value.trim();
+          const north = document.getElementById('aNorth').value.trim();
+          combined = (zone + sq + east + north).replace(/\s+/g, '').toUpperCase();
+        }
+        const latlng = mgrsToCenteredLatLng(combined);
+        updateA(latlng, true);
+        map.setView(latlng, 14);
+      } catch(e) {
+        showToast("A지점 MGRS 입력 형식 오류 (예: 52SCH1234567890)");
+      }
+    };
+
+    document.getElementById('setB').onclick = () => {
+      if (!hasMgrsInput('b')) {
+        mode = 'B';
+        showToast("지도에서 B지점 위치를 터치하세요.");
+        return;
+      }
+      mode = null;
+      try {
+        let combined = '';
+        if (isSingleMgrsModeB) {
+          combined = document.getElementById('bSingleInput').value.replace(/\s+/g, '').toUpperCase();
+        } else {
+          const zone = document.getElementById('bZone').value.trim();
+          const sq = document.getElementById('bSq').value.trim();
+          const east = document.getElementById('bEast').value.trim();
+          const north = document.getElementById('bNorth').value.trim();
+          combined = (zone + sq + east + north).replace(/\s+/g, '').toUpperCase();
+        }
+        const latlng = mgrsToCenteredLatLng(combined);
+        updateB(latlng, true);
+        map.setView(latlng, 14);
+      } catch(e) {
+        showToast("B지점 MGRS 입력 형식 오류 (예: 52SCH1234567890)");
+      }
+    };
     document.getElementById('clearA').onclick = () => {
       clearLosOverlay();
       if(markerA) { map.removeLayer(markerA); markerA = null; }
@@ -1602,46 +1666,6 @@
       if (mode === 'A') { updateA(e.latlng, false); mode = null; }
       else if (mode === 'B') { updateB(e.latlng, false); mode = null; }
     });
-
-    document.getElementById('moveA').onclick = () => {
-      try {
-        let combined = '';
-        if (isSingleMgrsModeA) {
-          combined = document.getElementById('aSingleInput').value.replace(/\s+/g, '').toUpperCase();
-        } else {
-          const zone = document.getElementById('aZone').value.trim();
-          const sq = document.getElementById('aSq').value.trim();
-          const east = document.getElementById('aEast').value.trim();
-          const north = document.getElementById('aNorth').value.trim();
-          combined = (zone + sq + east + north).replace(/\s+/g, '').toUpperCase();
-        }
-        const latlng = mgrsToCenteredLatLng(combined);
-        updateA(latlng, true);
-        map.setView(latlng, 14);
-      } catch(e) {
-        showToast("A지점 MGRS 입력 형식 오류 (예: 52SCH1234567890)");
-      }
-    };
-
-    document.getElementById('moveB').onclick = () => {
-      try {
-        let combined = '';
-        if (isSingleMgrsModeB) {
-          combined = document.getElementById('bSingleInput').value.replace(/\s+/g, '').toUpperCase();
-        } else {
-          const zone = document.getElementById('bZone').value.trim();
-          const sq = document.getElementById('bSq').value.trim();
-          const east = document.getElementById('bEast').value.trim();
-          const north = document.getElementById('bNorth').value.trim();
-          combined = (zone + sq + east + north).replace(/\s+/g, '').toUpperCase();
-        }
-        const latlng = mgrsToCenteredLatLng(combined);
-        updateB(latlng, true);
-        map.setView(latlng, 14);
-      } catch(e) {
-        showToast("B지점 MGRS 입력 형식 오류 (예: 52SCH1234567890)");
-      }
-    };
 
     document.getElementById('myGps').onclick = () => {
       if (!navigator.geolocation) return showToast("이 기기에서는 GPS를 지원하지 않습니다.");
