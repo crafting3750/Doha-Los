@@ -922,7 +922,7 @@
             <span>프레넬 존(60%)</span>
           </label>
           <div id="fresnelFreqWrap" style="display:none; align-items:center; gap:3px;">
-            <input id="fresnelFreqMhz" type="number" min="1" max="100000" step="1" value="45" style="width:54px;">
+            <input id="fresnelFreqMhz" type="number" min="1" max="100000" step="1" value="1200" style="width:54px;">
             <span style="font-size:9px; color:#555;">MHz</span>
           </div>
         </div>
@@ -1853,7 +1853,7 @@
       const antennaHeightB = Number.isFinite(rawAntB) ? Math.max(0, rawAntB) : 10;
       const useFresnel = Boolean(document.getElementById('useFresnel')?.checked);
       const rawFreq = parseFloat(document.getElementById('fresnelFreqMhz')?.value);
-      const freqMhz = (Number.isFinite(rawFreq) && rawFreq > 0) ? rawFreq : 45;
+      const freqMhz = (Number.isFinite(rawFreq) && rawFreq > 0) ? rawFreq : 1200;
 
       const R_eff = 6371000 * (4/3);
       const curvedElevations = results.map((r, i) => {
@@ -2114,7 +2114,7 @@
       const aVal = Number.isFinite(parseFloat(antAInput?.value)) ? Math.max(0, parseFloat(antAInput.value)) : 10;
       const bVal = Number.isFinite(parseFloat(antBInput?.value)) ? Math.max(0, parseFloat(antBInput.value)) : 10;
       const fOn = Boolean(useFresnelChk?.checked);
-      const fVal = (Number.isFinite(parseFloat(fresnelFreqInput?.value)) && parseFloat(fresnelFreqInput.value) > 0) ? parseFloat(fresnelFreqInput.value) : 45;
+      const fVal = (Number.isFinite(parseFloat(fresnelFreqInput?.value)) && parseFloat(fresnelFreqInput.value) > 0) ? parseFloat(fresnelFreqInput.value) : 1200;
       if (fresnelWrap) fresnelWrap.style.display = fOn ? 'flex' : 'none';
       if (advSummary) advSummary.innerText = fOn ? `${aVal}m / ${bVal}m · ${fVal}MHz` : `${aVal}m / ${bVal}m`;
       if (cachedResults) drawProfile(persistentIndex);
