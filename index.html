@@ -2333,7 +2333,7 @@
           if (!leg.useFresnel) frStr = '프레넬 미사용';
           else if (leg.isFresnelBlocked) frStr = `프레넬 60% 침범 (여유 ${leg.minFresnelClearance.toFixed(1)}m)`;
           else frStr = `프레넬 60% 통과 (여유 ${Math.max(leg.minFresnelClearance, 0).toFixed(1)}m)`;
-          meta.innerText = `${fmtDist(dist)} · ${loStr} · ${frStr}`;
+          meta.innerText = `${fmtDist(dist)} · ${losStr} · ${frStr}`;
         }
       };
       fillLegUi(1, leg1, dAC);
