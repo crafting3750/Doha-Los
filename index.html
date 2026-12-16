@@ -2351,6 +2351,25 @@
       return '';
     }
 
+    // 입력창에 표시된 MGRS 좌표를 우선 사용해 공유/저장 시 1m 반올림 드리프트를 방지
+    function getCurrentMgrs(prefix, coord) {
+      try {
+        const isSingle = prefix === 'a' ? isSingleMgrsModeA : isSingleMgrsModeB;
+        let combined = '';
+        if (isSingle) {
+          combined = (document.getElementById(prefix + 'SingleInput')?.value || '').replace(/\s+/g, '').toUpperCase();
+        } else {
+          const zone = (document.getElementById(prefix + 'Zone')?.value || '').trim();
+          const sq = (document.getElementById(prefix + 'Sq')?.value || '').trim();
+          const east = (document.getElementById(prefix + 'East')?.value || '').trim();
+          const north = (document.getElementById(prefix + 'North')?.value || '').trim();
+          combined = (zone + sq + east + north).replace(/\s+/g, '').toUpperCase();
+        }
+        if (combined.length >= 5) return combined;
+      } catch (e) {}
+      return getMgrsFromCoord(coord);
+    }
+
     function fitMapToAB(delay = 0) {
       if (!aCoord || !bCoord) return;
       const doFit = () => {
@@ -2453,8 +2472,8 @@
       }
       const settings = readAnalysisSettings();
       const params = new URLSearchParams();
-      const aMgrs = getMgrsFromCoord(aCoord);
-      const bMgrs = getMgrsFromCoord(bCoord);
+      const aMgrs = getCurrentMgrs('a', aCoord);
+      const bMgrs = getCurrentMgrs('b', bCoord);
       params.set('a', aMgrs);
       params.set('b', bMgrs);
       params.set('ha', String(settings.antennaHeightA));
@@ -2803,8 +2822,8 @@
         ctx.stroke();
 
         // Summary cards
-        const mgrsA = getMgrsFromCoord(aCoord) || '-';
-        const mgrsB = getMgrsFromCoord(bCoord) || '-';
+        const mgrsA = getCurrentMgrs('a', aCoord) || '-';
+        const mgrsB = getCurrentMgrs('b', bCoord) || '-';
         const elevA = results[0].elevation;
         const elevB = results[results.length - 1].elevation;
         const finalA = elevA + settings.antennaHeightA;
@@ -3019,8 +3038,8 @@
         items.unshift({
           id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
           name,
-          a: getMgrsFromCoord(aCoord),
-          b: getMgrsFromCoord(bCoord),
+          a: getCurrentMgrs('a', aCoord),
+          b: getCurrentMgrs('b', bCoord),
           ha: settings.antennaHeightA,
           hb: settings.antennaHeightB,
           f: settings.freqMhz,
