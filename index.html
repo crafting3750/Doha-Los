@@ -27,7 +27,7 @@
           date: "2026.12.16.",
           time: "17:15",
           version: "v4.30",
-          desc: "• [링크 복사] 버튼 추가: 현재 A·B MGRS 좌표, A·B 안테나 높이, 주파수, 프레넬 존 표시 여부를 URL 쿼리 파라미터(?a=&b=&ha=&hb=&f=&fr=)로 복사하고, 링크로 접속하면 입력창·지도 마커·고급 옵션이 자동으로 채워지며 두 지점이 보이도록 지도가 자동으로 맞춰짐\n• [거점 저장/불러오기] 기능 추가: 이름(예: OO고지 ↔ △△대대)과 함께 A·B 좌표, 안테나 높이, 주파수를 브라우저(localStorage)에 저장하고 목록에서 원클릭으로 불러오기·삭제\n• 정밀 단면 분석 팝업에 [이미지 저장] 버튼 추가: 상단 헤더(제목·일시·설정·상태 배지), Esri 위성 지도와 A·B 마커·연결선·거리, A·B 요약 카드와 핵심 지표(총 거리·최고 장애물 여유/차폐량), 하단 단면 그래프를 한 장의 PNG(DohaLoS_YYYYMMDD_HHMM.png)로 저장\n• C지점 선택 시 [A→C→B 중계 분석] 추가: C 안테나 높이(기본 10m)를 입력해 1구간(A→C)과 2구간(C→B)의 가시선·프레넬 통과 여부, 거리, 단면 그래프를 팝업에서 위아래로 동시에 확인하고 C지점 해제 시 원래 A↔B 단면으로 복귀"
+          desc: "• 정밀 단면 분석 팝업에 [이미지 저장] 버튼 추가: 상단 헤더(제목·일시·주파수·프레넬 설정·상태 배지), Esri 위성 지도와 A·B 마커·연결선·거리 라벨, A·B 요약 카드(MGRS·지표 고도·안테나 높이)와 핵심 지표(총 거리·최고 장애물 여유/차폐량), 하단 지형 단면 그래프를 한 장의 PNG(DohaLoS_YYYYMMDD_HHMM.png)로 저장\n• 그래프에서 C지점을 선택한 상태로 [이미지 저장]을 누르면 C지점 정보 영역(고도·MGRS·A/B로부터의 거리)과 지도 위 C 마커가 이미지에 함께 포함되어, 중간 지점까지 정리된 분석 자료 한 장으로 남길 수 있음"
         },
         {
           date: "2026.12.08.",
@@ -149,27 +149,19 @@
           desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수(MHz)를 입력하세요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정이 바로 바뀐답니다."
         },
         {
-          title: "7. 링크 복사와 자주 쓰는 거점 저장/불러오기",
-          desc: "• 링크 복사: 제어판의 '링크 복사' 버튼을 누르면 현재 A·B MGRS 좌표, A·B 안테나 높이, 주파수, 프레넬 존 표시 여부가 담긴 주소를 클립보드에 복사해요. 받은 사람이 그 링크를 열면 입력창과 지도 마커, 고급 옵션이 자동으로 채워지고 두 지점이 한 화면에 들어오도록 지도가 맞춰져요.\n• 거점 저장/불러오기: '거점 저장/불러오기' 버튼을 눌러 이름(예: OO고지 ↔ △△대대)을 적고 '현재 A↔B 거점 저장'을 누르면 이 기기 브라우저에 저장돼요.\n• 목록에서 '불러오기'를 누르면 저장해 둔 좌표·안테나 높이·주파수가 한 번에 복원되고, '삭제'를 누르면 그 거점이 지워져요."
-        },
-        {
-          title: "8. 정밀 단면 분석(지형에 가리는지 확인하기)",
+          title: "7. 정밀 단면 분석(지형에 가리는지 확인하기)",
           desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요."
         },
         {
-          title: "9. 그래프를 터치해서 중간 지점(C지점) 살펴보기",
+          title: "8. 그래프를 터치해서 중간 지점(C지점) 살펴보기",
           desc: "분석 결과 그래프 위를 손가락으로 터치하거나 좌우로 끌어보세요.\n내가 고른 중간 위치가 주황색 'C지점'으로 표시돼요.\n그곳의 높이(m), MGRS 좌표, A·B에서 얼마나 떨어졌는지, 중간에 지형에 가리는지 보여줘요.\n다 본 뒤에는 'C지점 해제'나 '✕' 버튼으로 닫을 수 있어요."
         },
         {
-          title: "10. C지점 중계 분석 (A→C→B)",
-          desc: "그래프에서 C지점을 선택하면 안내 영역에 C 안테나 높이 입력칸(기본 10m)과 'A→C→B 중계 분석' 버튼이 나타나요.\n버튼을 누르면 1구간(A→C)과 2구간(C→B)의 가시선·프레넬 통과 여부, 거리, 단면 그래프를 팝업 안에서 위아래로 동시에 보여줘요.\n'C지점 해제'를 누르면 원래 A↔B 단면 분석 화면으로 자연스럽게 돌아가요."
+          title: "9. 분석 결과 이미지(PNG)로 저장하기",
+          desc: "정밀 단면 분석 팝업 오른쪽 위의 '이미지 저장' 버튼을 누르면 분석 결과를 한 장의 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 내려받아요.\n• 상단: 제목, 일시, 주파수·프레넬 설정, 상태 배지(가시선 확보 / 차폐 발생)\n• 지도: A·B가 모두 들어오는 Esri 위성 지도 위에 A(빨강)·B(파랑) 마커, 연결선, 거리 라벨\n• 요약: A·B 좌표(MGRS)·지표 고도·안테나 높이 카드와 핵심 지표(총 거리, 최고 장애물 여유/차폐량)\n• C지점: 그래프에서 C지점을 선택해 둔 상태라면 그 아래에 C지점 정보(고도·MGRS·A/B로부터의 거리)가 함께 들어가고, 지도에도 C 마커가 표시돼요.\n• 하단: 지형 단면 그래프(C지점이 선택된 경우 C 표시 포함)"
         },
         {
-          title: "11. 분석 결과 이미지(PNG)로 저장하기",
-          desc: "정밀 단면 분석 팝업 오른쪽 위의 '이미지 저장' 버튼을 누르면 분석 결과를 한 장의 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 내려받아요.\n• 상단: 제목, 일시, 주파수·프레넬 설정, 상태 배지(가시선 확보 / 차폐 발생)\n• 지도: A·B가 모두 들어오는 Esri 위성 지도 위에 A(빨강)·B(파랑) 마커, 연결선, 거리 라벨\n• 요약: A·B 좌표(MGRS)·지표 고도·안테나 높이·최종 해발과 핵심 지표(총 거리, 최고 장애물 여유/차폐량)\n• 하단: 지형 단면 그래프"
-        },
-        {
-          title: "12. 제어판 크기 조절하기",
+          title: "10. 제어판 크기 조절하기",
           desc: "왼쪽 메뉴 상자의 오른쪽 아래 모서리 대각선 줄무늬 부분을 잡고 끌어보세요.\n내 화면에 맞게 메뉴 크기를 작게 하거나 크게 조절할 수 있어요."
         }
       ]
@@ -832,45 +824,13 @@
       line-height: 1.6;
     }
 
-    /* v4.30: 링크 복사·거점 저장 UI */
-    .btn-share-link { width:100%; margin-bottom:4px; padding:6px 4px; background:#eef4ff; color:#0b57d0; border:1px solid #8ab4f8; font-weight:bold; font-size:10px; }
-    .btn-share-link:active { background:#d2e3fc; }
-    .btn-saved-toggle { width:100%; margin-bottom:6px; padding:6px 4px; background:#f8f9fa; color:#334155; border:1px solid #adb5bd; font-weight:bold; font-size:10px; }
-    .btn-saved-toggle:active { background:#e9ecef; }
-    #savedPanel { padding:7px 7px; }
-    .saved-name-input { margin-bottom:4px !important; font-size:10px !important; padding:4px 5px !important; }
-    .btn-save-current { width:100%; background:#0b57d0; color:#fff; border:none; padding:5px 4px; font-weight:bold; font-size:10px; }
-    .btn-save-current:active { background:#0842a0; }
-    .saved-list { margin-top:6px; display:flex; flex-direction:column; gap:5px; max-height:170px; overflow-y:auto; }
-    .saved-empty { font-size:9.5px; color:#888; text-align:center; padding:4px 0; }
-    .saved-item { background:#fff; border:1px solid #dee2e6; border-radius:4px; padding:5px 6px; }
-    .saved-item-name { font-size:10px; font-weight:700; color:#1f2937; word-break:break-all; margin-bottom:2px; }
-    .saved-item-meta { font-size:8.5px; color:#64748b; line-height:1.35; word-break:break-all; margin-bottom:4px; }
-    .saved-item-actions { display:flex; gap:3px; }
-    .saved-item-actions button { flex:1; padding:3px 2px; font-size:9px; }
-    .btn-saved-load { background:#e7f1ff; color:#0056b3; border-color:#007bff; font-weight:bold; }
-    .btn-saved-del { background:#fff5f5; color:#c92a2a; border-color:#ffa8a8; }
-
     /* v4.30: 팝업 이미지 저장 버튼 */
     .btn-save-image { border:none; background:#0b57d0; color:#fff; border-radius:4px; padding:4px 8px; font-size:10px; font-weight:bold; white-space:nowrap; }
     .btn-save-image:active { background:#0842a0; }
     .btn-save-image:disabled { background:#94a3b8; cursor:default; }
 
-    /* v4.30: C지점 중계 분석 UI */
+    /* v4.30: 분석 팝업 */
     #los-popup { max-height: 82vh; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
-    #relay-control-row { display:none; margin-top:5px; padding-top:5px; border-top:1px dashed #cbd5e1; align-items:center; gap:5px; flex-wrap:wrap; }
-    #relayAntennaC { width:52px !important; margin:0 !important; padding:2px 4px !important; font-size:10px !important; text-align:right; }
-    .btn-relay-analyze { flex:1; min-width:110px; background:#fff3e0; color:#e65100; border:1px solid #ff9800; font-weight:bold; padding:4px 6px; }
-    .btn-relay-analyze:active { background:#ffe0b2; }
-    #relay-section { margin-top:6px; }
-    .relay-panel { border:1px solid #e2e8f0; border-radius:6px; padding:5px 6px 4px 6px; background:#fbfcfd; }
-    .relay-panel-head { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px; }
-    .relay-leg-title { font-size:11px; font-weight:800; color:#1f2937; }
-    .relay-meta { font-size:9.5px; color:#495057; line-height:1.35; }
-    canvas.relay-canvas { height:140px; cursor:default; border:1px solid #e5e7eb; border-radius:4px; }
-    @media (max-width: 480px) {
-      canvas.relay-canvas { height:120px; }
-    }
   </style>
 </head>
 <body>
@@ -986,13 +946,6 @@
         </div>
       </div>
     </div>
-    <button id="copyLinkBtn" class="btn-share-link" type="button">링크 복사</button>
-    <button id="toggleSavedBtn" class="btn-saved-toggle" type="button">거점 저장/불러오기</button>
-    <div id="savedPanel" class="adv-body" style="display:none;">
-      <input id="savedNameInput" class="saved-name-input" type="text" maxlength="40" placeholder="거점 이름 (예: OO고지 ↔ △△대대)">
-      <button id="saveCurrentBtn" class="btn-save-current" type="button">현재 A↔B 거점 저장</button>
-      <div id="savedList" class="saved-list"></div>
-    </div>
     <button id="checkLOS" class="btn-los">정밀 단면 분석 (DEM 직독)</button>
     <div class="signature" id="appSignature"></div>
     <div class="resize-handle" id="resizeHandle" title="드래그하여 크기 조절"></div>
@@ -1049,11 +1002,6 @@
       </div>
       <button id="clearCBtn" onclick="clearPointC()" class="btn-clear-c" style="display:none;">C지점 해제</button>
     </div>
-    <div id="relay-control-row">
-      <label for="relayAntennaC" style="font-size:10px; color:#333;">C 안테나 높이(m)</label>
-      <input id="relayAntennaC" type="number" min="0" max="500" step="0.5" value="10">
-      <button id="relayAnalyzeBtn" class="btn-relay-analyze" type="button">A→C→B 중계 분석</button>
-    </div>
   </div>
   <canvas id="los-canvas" width="1200" height="340"></canvas>
   <div id="main-profile-footer" style="display:flex; justify-content:space-between; font-size:10px; margin-top:4px; color:#555;">
@@ -1067,28 +1015,6 @@
     <div style="text-align:right;">
       <span style="font-weight:bold; color:blue;">B 지점</span><br>
       <span id="label-elevation-b" style="font-size:11px; color:#333; font-weight:bold;">- m</span>
-    </div>
-  </div>
-  <div id="relay-section" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:6px;">
-      <div style="font-size:11px; font-weight:bold; color:#333;">A→C→B 중계 분석 결과</div>
-      <button id="relayBackBtn" class="btn-clear-c" type="button" style="background:#eef4ff; color:#0b57d0; border-color:#8ab4f8;">A↔B 단면 보기</button>
-    </div>
-    <div class="relay-panel">
-      <div class="relay-panel-head">
-        <span class="relay-leg-title">1구간 A→C</span>
-        <span id="relay-leg1-status" class="status-badge"></span>
-        <span id="relay-leg1-meta" class="relay-meta">-</span>
-      </div>
-      <canvas id="relay-canvas-1" class="relay-canvas" width="1200" height="340"></canvas>
-    </div>
-    <div class="relay-panel" style="margin-top:6px;">
-      <div class="relay-panel-head">
-        <span class="relay-leg-title">2구간 C→B</span>
-        <span id="relay-leg2-status" class="status-badge"></span>
-        <span id="relay-leg2-meta" class="relay-meta">-</span>
-      </div>
-      <canvas id="relay-canvas-2" class="relay-canvas" width="1200" height="340"></canvas>
     </div>
   </div>
 </div>
@@ -1627,7 +1553,6 @@
     clearPointC = function() {
       if (scrubMarker) { map.removeLayer(scrubMarker); scrubMarker = null; }
       persistentIndex = null;
-      resetRelayState();
       if (cachedResults && document.getElementById('los-popup').style.display !== 'none') {
         drawProfile(null);
       }
@@ -1930,12 +1855,10 @@
     function readAnalysisSettings() {
       const rawAntA = parseFloat(document.getElementById('antennaHeightA')?.value);
       const rawAntB = parseFloat(document.getElementById('antennaHeightB')?.value);
-      const rawAntC = parseFloat(document.getElementById('relayAntennaC')?.value);
       const rawFreq = parseFloat(document.getElementById('fresnelFreqMhz')?.value);
       return {
         antennaHeightA: Number.isFinite(rawAntA) ? Math.max(0, rawAntA) : 10,
         antennaHeightB: Number.isFinite(rawAntB) ? Math.max(0, rawAntB) : 10,
-        antennaHeightC: Number.isFinite(rawAntC) ? Math.max(0, rawAntC) : 10,
         useFresnel: Boolean(document.getElementById('useFresnel')?.checked),
         freqMhz: (Number.isFinite(rawFreq) && rawFreq > 0) ? rawFreq : 1200
       };
@@ -2122,28 +2045,6 @@
       return { minE, range, xOf, yOf };
     }
 
-    // ===== v4.30: C지점 중계(A→C→B) 상태 =====
-    let relayState = null;
-    let isRelayViewVisible = false;
-    let cachedAnalysis = null;
-
-    function setRelayView(visible) {
-      isRelayViewVisible = Boolean(visible);
-      const mainCanvas = document.getElementById('los-canvas');
-      const footer = document.getElementById('main-profile-footer');
-      const relaySection = document.getElementById('relay-section');
-      if (mainCanvas) mainCanvas.style.display = isRelayViewVisible ? 'none' : 'block';
-      if (footer) footer.style.display = isRelayViewVisible ? 'none' : 'flex';
-      if (relaySection) relaySection.style.display = isRelayViewVisible ? 'block' : 'none';
-    }
-
-    function resetRelayState() {
-      relayState = null;
-      setRelayView(false);
-      const relayRow = document.getElementById('relay-control-row');
-      if (relayRow) relayRow.style.display = 'none';
-    }
-
     function drawProfile(activeIndex = null) {
       if (!cachedResults) return;
       const results = cachedResults;
@@ -2163,7 +2064,6 @@
 
       const settings = readAnalysisSettings();
       const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz);
-      cachedAnalysis = analysis;
       const curvedElevations = analysis.curvedElevations;
       const curvedElevA_Antenna = analysis.startAntElev;
       const curvedElevB_Antenna = analysis.endAntElev;
@@ -2193,7 +2093,6 @@
 
       const infoBar = document.getElementById('selected-info-bar');
       const clearCBtn = document.getElementById('clearCBtn');
-      const relayRow = document.getElementById('relay-control-row');
 
       if (activeIndex !== null && activeIndex >= 0 && activeIndex < N) {
         const r = results[activeIndex];
@@ -2266,12 +2165,6 @@
           `<span style="color:#333">B에서: <b>${(dFromB>=1000?(dFromB/1000).toFixed(2)+'km':Math.round(dFromB)+'m')}</b> ${bStatusStr}</span>`;
 
         if (clearCBtn) clearCBtn.style.display = 'inline-block';
-        if (relayRow) relayRow.style.display = 'flex';
-
-        if (relayState && relayState.cIndex !== activeIndex) {
-          relayState = null;
-          setRelayView(false);
-        }
 
         if (!scrubMarker) {
           scrubMarker = L.circleMarker([r.lat, r.lng], {radius:7, color:'#ff9800', fillColor:'#ff9800', fillOpacity:1, weight:2}).addTo(map);
@@ -2282,66 +2175,10 @@
       } else {
         infoBar.innerHTML = `💡 그래프를 터치하거나 드래그하여<br>특정 지점(<span style="color:#ff9800; font-weight:bold;">C지점</span>)의 고도와 거리를 확인하세요`;
         if (clearCBtn) clearCBtn.style.display = 'none';
-        if (relayRow) relayRow.style.display = 'none';
-        if (relayState || isRelayViewVisible) {
-          relayState = null;
-          setRelayView(false);
-        }
       }
     }
 
-    function runRelayAnalysis() {
-      if (!cachedResults || persistentIndex === null) {
-        showToast("그래프에서 C지점을 먼저 선택하세요.");
-        return;
-      }
-      const N = cachedResults.length;
-      const ci = persistentIndex;
-      if (ci <= 0 || ci >= N - 1) {
-        showToast("C지점을 A지점과 B지점 사이에서 선택하세요.");
-        return;
-      }
-      const settings = readAnalysisSettings();
-      const antC = settings.antennaHeightC;
-      const dAC = (ci / (N - 1)) * cachedDistMeters;
-      const dCB = cachedDistMeters - dAC;
-      const leg1Results = cachedResults.slice(0, ci + 1);
-      const leg2Results = cachedResults.slice(ci);
-      const leg1 = computeProfileAnalysis(leg1Results, dAC, settings.antennaHeightA, antC, settings.useFresnel, settings.freqMhz);
-      const leg2 = computeProfileAnalysis(leg2Results, dCB, antC, settings.antennaHeightB, settings.useFresnel, settings.freqMhz);
-      relayState = { cIndex: ci, leg1, leg2, dAC, dCB, antC };
-
-      const c1 = document.getElementById('relay-canvas-1');
-      const c2 = document.getElementById('relay-canvas-2');
-      if (c1) drawProfileGraph(c1, leg1, { startLabel: 'A', endLabel: 'C', startColor: 'red', endColor: '#ff9800' });
-      if (c2) drawProfileGraph(c2, leg2, { startLabel: 'C', endLabel: 'B', startColor: '#ff9800', endColor: 'blue' });
-
-      const fmtDist = (d) => d >= 1000 ? `${(d / 1000).toFixed(2)} km` : `${Math.round(d)} m`;
-      const fillLegUi = (idx, leg, dist) => {
-        const st = getAnalysisStatusInfo(leg);
-        const badge = document.getElementById(`relay-leg${idx}-status`);
-        const meta = document.getElementById(`relay-leg${idx}-meta`);
-        if (badge) {
-          badge.className = `status-badge ${st.cls}`;
-          badge.innerText = st.label;
-        }
-        if (meta) {
-          const losStr = leg.isBlocked
-            ? `가시선 차폐 (차폐량 ${Math.abs(Math.min(leg.minClearance, 0)).toFixed(1)}m)`
-            : `가시선 통과 (여유 ${Math.max(leg.minClearance, 0).toFixed(1)}m)`;
-          let frStr;
-          if (!leg.useFresnel) frStr = '프레넬 미사용';
-          else if (leg.isFresnelBlocked) frStr = `프레넬 60% 침범 (여유 ${leg.minFresnelClearance.toFixed(1)}m)`;
-          else frStr = `프레넬 60% 통과 (여유 ${Math.max(leg.minFresnelClearance, 0).toFixed(1)}m)`;
-          meta.innerText = `${fmtDist(dist)} · ${losStr} · ${frStr}`;
-        }
-      };
-      fillLegUi(1, leg1, dAC);
-      fillLegUi(2, leg2, dCB);
-      setRelayView(true);
-    }
-
-    // ===== v4.30: URL 공유 & 자주 쓰는 거점 저장 =====
+    // ===== v4.30: 입력창 MGRS 좌표 헬퍼 =====
     function getMgrsFromCoord(coord) {
       try {
         if (coord && typeof mgrs !== 'undefined' && mgrs.forward) {
@@ -2351,7 +2188,7 @@
       return '';
     }
 
-    // 입력창에 표시된 MGRS 좌표를 우선 사용해 공유/저장 시 1m 반올림 드리프트를 방지
+    // 입력창에 표시된 MGRS 좌표를 우선 사용해 이미지 저장 시 1m 반올림 드리프트를 방지
     function getCurrentMgrs(prefix, coord) {
       try {
         const isSingle = prefix === 'a' ? isSingleMgrsModeA : isSingleMgrsModeB;
@@ -2368,200 +2205,6 @@
         if (combined.length >= 5) return combined;
       } catch (e) {}
       return getMgrsFromCoord(coord);
-    }
-
-    function fitMapToAB(delay = 0) {
-      if (!aCoord || !bCoord) return;
-      const doFit = () => {
-        try {
-          map.fitBounds(L.latLngBounds([aCoord, bCoord]), { padding: [50, 50], maxZoom: 16, animate: false });
-        } catch (e) {}
-      };
-      if (delay > 0) setTimeout(doFit, delay); else doFit();
-    }
-
-    function applyLocationData(data) {
-      if (!data || typeof data !== 'object') return false;
-      cachedResults = null;
-      cachedDistMeters = 0;
-      cachedAnalysis = null;
-      persistentIndex = null;
-      resetRelayState();
-      const popupEl = document.getElementById('los-popup');
-      if (popupEl) popupEl.style.display = 'none';
-
-      let appliedA = null;
-      let appliedB = null;
-      let appliedAny = false;
-
-      if (data.a) {
-        try {
-          const ll = mgrsToCenteredLatLng(data.a);
-          if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lng)) {
-            fillMgrsSplits('a', data.a);
-            updateA(ll, true);
-            appliedA = ll;
-            appliedAny = true;
-          }
-        } catch (e) {}
-      }
-      if (data.b) {
-        try {
-          const ll = mgrsToCenteredLatLng(data.b);
-          if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lng)) {
-            fillMgrsSplits('b', data.b);
-            updateB(ll, true);
-            appliedB = ll;
-            appliedAny = true;
-          }
-        } catch (e) {}
-      }
-
-      if (appliedA && appliedB) fitMapToAB(120);
-      else if (appliedA) map.setView(appliedA, 14);
-      else if (appliedB) map.setView(appliedB, 14);
-
-      const elHa = document.getElementById('antennaHeightA');
-      const elHb = document.getElementById('antennaHeightB');
-      const elF = document.getElementById('fresnelFreqMhz');
-      const elFr = document.getElementById('useFresnel');
-      if (data.ha !== undefined && Number.isFinite(Number(data.ha)) && elHa) elHa.value = Math.min(500, Math.max(0, Number(data.ha)));
-      if (data.hb !== undefined && Number.isFinite(Number(data.hb)) && elHb) elHb.value = Math.min(500, Math.max(0, Number(data.hb)));
-      if (data.f !== undefined && Number.isFinite(Number(data.f)) && Number(data.f) > 0 && elF) elF.value = Number(data.f);
-      if (data.fr !== undefined && elFr) elFr.checked = Boolean(data.fr);
-      if (data.ha !== undefined || data.hb !== undefined || data.f !== undefined || data.fr !== undefined) {
-        appliedAny = true;
-      }
-      updateAdvancedSummaryAndRedraw();
-      return appliedAny;
-    }
-
-    function applyUrlParamsFromLocation() {
-      let params;
-      try { params = new URLSearchParams(window.location.search || ''); } catch (e) { return false; }
-      const hasAny = ['a', 'b', 'ha', 'hb', 'f', 'fr'].some(k => params.has(k));
-      if (!hasAny) return false;
-      const data = {};
-      const aRaw = (params.get('a') || '').replace(/\s+/g, '').toUpperCase();
-      const bRaw = (params.get('b') || '').replace(/\s+/g, '').toUpperCase();
-      if (aRaw) data.a = aRaw;
-      if (bRaw) data.b = bRaw;
-      if (params.has('ha')) {
-        const v = parseFloat(params.get('ha'));
-        if (Number.isFinite(v)) data.ha = Math.min(500, Math.max(0, v));
-      }
-      if (params.has('hb')) {
-        const v = parseFloat(params.get('hb'));
-        if (Number.isFinite(v)) data.hb = Math.min(500, Math.max(0, v));
-      }
-      if (params.has('f')) {
-        const v = parseFloat(params.get('f'));
-        if (Number.isFinite(v) && v > 0 && v <= 100000) data.f = v;
-      }
-      if (params.has('fr')) {
-        const v = (params.get('fr') || '').toLowerCase();
-        data.fr = (v === '1' || v === 'true' || v === 'on' || v === 'y' || v === 'yes');
-      }
-      return applyLocationData(data);
-    }
-
-    async function copyShareLink() {
-      if (!aCoord || !bCoord) {
-        showToast("A지점과 B지점을 먼저 지정하세요.");
-        return '';
-      }
-      const settings = readAnalysisSettings();
-      const params = new URLSearchParams();
-      const aMgrs = getCurrentMgrs('a', aCoord);
-      const bMgrs = getCurrentMgrs('b', bCoord);
-      params.set('a', aMgrs);
-      params.set('b', bMgrs);
-      params.set('ha', String(settings.antennaHeightA));
-      params.set('hb', String(settings.antennaHeightB));
-      params.set('f', String(settings.freqMhz));
-      params.set('fr', settings.useFresnel ? '1' : '0');
-      const base = window.location.href.split('#')[0].split('?')[0];
-      const shareUrl = `${base}?${params.toString()}`;
-      window.__lastShareUrl = shareUrl;
-
-      let copied = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(shareUrl);
-          copied = true;
-        }
-      } catch (e) {
-        copied = false;
-      }
-      if (!copied) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = shareUrl;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.top = '-1000px';
-          ta.style.left = '-1000px';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          ta.setSelectionRange(0, shareUrl.length);
-          copied = document.execCommand('copy');
-          ta.remove();
-        } catch (e) {
-          copied = false;
-        }
-      }
-      if (copied) showToast("공유 링크가 클립보드에 복사되었습니다.");
-      else showToast("링크 복사에 실패했습니다. 주소창의 URL을 직접 복사해 주세요.");
-      return shareUrl;
-    }
-
-    const SAVED_LOCATIONS_KEY = 'doha_saved_locations_v1';
-
-    function loadSavedLocations() {
-      try {
-        const raw = localStorage.getItem(SAVED_LOCATIONS_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr)
-          ? arr.filter(x => x && typeof x === 'object' && !!x.a && !!x.b)
-          : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function persistSavedLocations(list) {
-      try {
-        localStorage.setItem(SAVED_LOCATIONS_KEY, JSON.stringify(list));
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function escapeHtmlText(s) {
-      return String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-    }
-
-    function renderSavedLocations() {
-      const listEl = document.getElementById('savedList');
-      if (!listEl) return;
-      const items = loadSavedLocations();
-      if (!items.length) {
-        listEl.innerHTML = '<div class="saved-empty">저장된 거점이 없습니다.<br>현재 A↔B를 이름과 함께 저장해 보세요.</div>';
-        return;
-      }
-      listEl.innerHTML = items.map((item) => `
-        <div class="saved-item">
-          <div class="saved-item-name">${escapeHtmlText(item.name || '이름 없음')}</div>
-          <div class="saved-item-meta">A ${escapeHtmlText(item.a)}<br>B ${escapeHtmlText(item.b)}<br>${escapeHtmlText(item.ha ?? 10)}m / ${escapeHtmlText(item.hb ?? 10)}m · ${escapeHtmlText(item.f ?? 1200)}MHz${item.fr ? ' · 프레넬' : ''}</div>
-          <div class="saved-item-actions">
-            <button type="button" class="btn-saved-load" data-saved-action="load" data-saved-id="${escapeHtmlText(item.id)}">불러오기</button>
-            <button type="button" class="btn-saved-del" data-saved-action="delete" data-saved-id="${escapeHtmlText(item.id)}">삭제</button>
-          </div>
-        </div>
-      `).join('');
     }
 
     // ===== v4.30: 지도 + 단면 분석 결과 PNG 저장 =====
@@ -2607,7 +2250,12 @@
         const cardH = 148;
         const gap = 12;
         const cardW = (mapW - gap * 2) / 3;
-        const profileTitleY = cardsY + cardH + 26;
+        // C지점이 선택된 상태면 요약 카드 아래에 C 정보 영역을 한 줄 더 넣는다
+        const cIndex = (Number.isInteger(persistentIndex) && persistentIndex >= 0 && persistentIndex < results.length) ? persistentIndex : null;
+        const cBandH = 58;
+        const cBandGap = 10;
+        const cBandY = cardsY + cardH + cBandGap;
+        const profileTitleY = (cIndex !== null ? cBandY + cBandH : cardsY + cardH) + 26;
         const profileY = profileTitleY + 14;
         const profileH = Math.round(mapW * (340 / 1200));
         const legendY = profileY + profileH + 22;
@@ -2814,6 +2462,10 @@
         };
         drawMarker(pA, '#e03131', 'A');
         drawMarker(pB, '#1c7ed6', 'B');
+        if (cIndex !== null) {
+          const rc = results[cIndex];
+          drawMarker(worldToCanvas(rc.lat, rc.lng), '#f59f00', 'C');
+        }
         ctx.restore();
 
         roundRectPath(ctx, mapX, mapY, mapW, mapH, 12);
@@ -2826,8 +2478,6 @@
         const mgrsB = getCurrentMgrs('b', bCoord) || '-';
         const elevA = results[0].elevation;
         const elevB = results[results.length - 1].elevation;
-        const finalA = elevA + settings.antennaHeightA;
-        const finalB = elevB + settings.antennaHeightB;
         const fmtM = (v) => `${Math.round(v)} m`;
 
         const drawCard = (x, title, accent, rows) => {
@@ -2859,14 +2509,12 @@
         drawCard(PAD, 'Point A', '#e03131', [
           ['MGRS', mgrsA],
           ['지표 고도', fmtM(elevA)],
-          ['안테나 높이', `${settings.antennaHeightA} m`],
-          ['최종 해발', fmtM(finalA)]
+          ['안테나 높이', `${settings.antennaHeightA} m`]
         ]);
         drawCard(PAD + cardW + gap, 'Point B', '#1c7ed6', [
           ['MGRS', mgrsB],
           ['지표 고도', fmtM(elevB)],
-          ['안테나 높이', `${settings.antennaHeightB} m`],
-          ['최종 해발', fmtM(finalB)]
+          ['안테나 높이', `${settings.antennaHeightB} m`]
         ]);
 
         const metricsRows = [];
@@ -2883,6 +2531,51 @@
           metricsRows.push(['프레넬 존', '미사용']);
         }
         drawCard(PAD + (cardW + gap) * 2, '핵심 지표', '#2e7d32', metricsRows);
+
+        // C지점 정보 영역 (C지점을 선택한 상태로 저장할 때만)
+        if (cIndex !== null) {
+          const rc = results[cIndex];
+          const dFromA = (cIndex / (results.length - 1)) * distMeters;
+          const dFromB = distMeters - dFromA;
+          let mgrsC = '-';
+          try {
+            if (typeof mgrs !== 'undefined' && mgrs.forward) {
+              mgrsC = String(mgrs.forward([rc.lng, rc.lat], 5)).replace(/\s+/g, '').toUpperCase();
+            }
+          } catch (e) { mgrsC = '-'; }
+          const fmtDist = (d) => d >= 1000 ? `${(d / 1000).toFixed(2)} km` : `${Math.round(d)} m`;
+
+          roundRectPath(ctx, PAD, cBandY, mapW, cBandH, 12);
+          ctx.fillStyle = '#fff8ef';
+          ctx.fill();
+          ctx.strokeStyle = '#f0c08c';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#ff9800';
+          ctx.fillRect(PAD, cBandY + 12, 4, cBandH - 24);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#e65100';
+          ctx.font = `800 18px ${FONT}`;
+          ctx.fillText('Point C', PAD + 18, cBandY + 36);
+          let fx = PAD + 18 + ctx.measureText('Point C').width + 32;
+          const cFields = [
+            ['MGRS', mgrsC],
+            ['지표 고도', fmtM(rc.elevation)],
+            ['A에서', fmtDist(dFromA)],
+            ['B에서', fmtDist(dFromB)]
+          ];
+          cFields.forEach(([label, value]) => {
+            ctx.fillStyle = '#8a6d4b';
+            ctx.font = `600 14px ${FONT}`;
+            ctx.fillText(label, fx, cBandY + 36);
+            fx += ctx.measureText(label).width + 8;
+            ctx.fillStyle = '#111827';
+            ctx.font = `700 16px ${FONT}`;
+            ctx.fillText(String(value), fx, cBandY + 36);
+            fx += ctx.measureText(String(value)).width + 28;
+          });
+        }
 
         // Profile graph
         ctx.fillStyle = '#111827';
@@ -2906,7 +2599,7 @@
           { color: '#2e7d32', label: '실제 지형', dash: [] }
         ];
         if (analysis.useFresnel) legendItems.push({ color: '#f0ad4e', label: '프레넬 60% 경계', dash: [4, 4] });
-        if (persistentIndex !== null) legendItems.push({ color: '#ff9800', label: 'C지점', dash: [] });
+        if (cIndex !== null) legendItems.push({ color: '#ff9800', label: 'C지점', dash: [] });
         ctx.font = `600 15px ${FONT}`;
         ctx.textBaseline = 'middle';
         legendItems.forEach((it) => {
@@ -2988,7 +2681,6 @@
       if (advSummary) advSummary.innerText = fOn ? `${aVal}m / ${bVal}m · ${fVal}MHz` : `${aVal}m / ${bVal}m`;
       if (cachedResults) {
         drawProfile(persistentIndex);
-        if (relayState && isRelayViewVisible) runRelayAnalysis();
       }
     }
 
@@ -3006,103 +2698,9 @@
       }
     });
 
-    // ===== v4.30: 링크 복사·거점 저장·이미지 저장·중계 분석 이벤트 연결 =====
-    const copyLinkBtnEl = document.getElementById('copyLinkBtn');
-    if (copyLinkBtnEl) copyLinkBtnEl.addEventListener('click', copyShareLink);
-
-    const toggleSavedBtnEl = document.getElementById('toggleSavedBtn');
-    const savedPanelEl = document.getElementById('savedPanel');
-    if (toggleSavedBtnEl && savedPanelEl) {
-      toggleSavedBtnEl.addEventListener('click', () => {
-        const isOpen = savedPanelEl.style.display !== 'none';
-        savedPanelEl.style.display = isOpen ? 'none' : 'block';
-        if (!isOpen) renderSavedLocations();
-      });
-    }
-
-    const saveCurrentBtnEl = document.getElementById('saveCurrentBtn');
-    if (saveCurrentBtnEl) {
-      saveCurrentBtnEl.addEventListener('click', () => {
-        if (!aCoord || !bCoord) {
-          showToast("A지점과 B지점을 먼저 지정하세요.");
-          return;
-        }
-        const nameInput = document.getElementById('savedNameInput');
-        const name = (nameInput?.value || '').trim();
-        if (!name) {
-          showToast("거점 이름을 입력하세요. (예: OO고지 ↔ △△대대)");
-          return;
-        }
-        const settings = readAnalysisSettings();
-        const items = loadSavedLocations();
-        items.unshift({
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          name,
-          a: getCurrentMgrs('a', aCoord),
-          b: getCurrentMgrs('b', bCoord),
-          ha: settings.antennaHeightA,
-          hb: settings.antennaHeightB,
-          f: settings.freqMhz,
-          fr: settings.useFresnel,
-          savedAt: new Date().toISOString()
-        });
-        if (items.length > 50) items.length = 50;
-        if (!persistSavedLocations(items)) {
-          showToast("저장 공간에 저장하지 못했습니다.");
-          return;
-        }
-        if (nameInput) nameInput.value = '';
-        renderSavedLocations();
-        showToast("거점이 저장되었습니다.");
-      });
-    }
-
-    const savedListEl = document.getElementById('savedList');
-    if (savedListEl) {
-      savedListEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-saved-action]');
-        if (!btn) return;
-        const id = btn.getAttribute('data-saved-id');
-        const items = loadSavedLocations();
-        const item = items.find(it => String(it.id) === String(id));
-        if (!item) return;
-        const action = btn.getAttribute('data-saved-action');
-        if (action === 'load') {
-          applyLocationData({ a: item.a, b: item.b, ha: item.ha, hb: item.hb, f: item.f, fr: item.fr });
-          showToast(`'${item.name}' 거점을 불러왔습니다.`);
-          if (savedPanelEl) savedPanelEl.style.display = 'none';
-        } else if (action === 'delete') {
-          const next = items.filter(it => String(it.id) !== String(id));
-          persistSavedLocations(next);
-          renderSavedLocations();
-          showToast("거점이 삭제되었습니다.");
-        }
-      });
-    }
-
     const saveImageBtnEl = document.getElementById('saveImageBtn');
     if (saveImageBtnEl) saveImageBtnEl.addEventListener('click', saveProfileImage);
 
-    const relayAnalyzeBtnEl = document.getElementById('relayAnalyzeBtn');
-    if (relayAnalyzeBtnEl) relayAnalyzeBtnEl.addEventListener('click', runRelayAnalysis);
-
-    const relayBackBtnEl = document.getElementById('relayBackBtn');
-    if (relayBackBtnEl) relayBackBtnEl.addEventListener('click', () => setRelayView(false));
-
-    const relayAntennaCEl = document.getElementById('relayAntennaC');
-    if (relayAntennaCEl) {
-      const rerunRelayIfVisible = () => {
-        if (relayState && isRelayViewVisible) runRelayAnalysis();
-      };
-      relayAntennaCEl.addEventListener('input', rerunRelayIfVisible);
-      relayAntennaCEl.addEventListener('change', rerunRelayIfVisible);
-    }
-
-    renderSavedLocations();
-
-    if (applyUrlParamsFromLocation()) {
-      showToast("공유 링크의 설정을 불러왔습니다.");
-    }
   }
 
   if (document.readyState === 'loading') {
