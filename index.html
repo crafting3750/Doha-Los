@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.30", // 앱 버전
+      version: "v4.32", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.17.",
+          time: "10:30",
+          version: "v4.32",
+          desc: "• 프레넬 존 주파수 입력 오른쪽에 MHz / GHz 단위 선택 추가 — 단위를 바꾸면 입력값이 자동 환산(예: 1200 MHz ↔ 1.2 GHz)되고, 화면 부제와 저장 이미지에도 선택한 단위 그대로 표시\n• Point A·B 각각의 방위각·앙각 계산 추가 — A→B / B→A 방위각(진북 기준 0.0°~359.9°)과 지구 곡률을 보정한 안테나 끝 기준 앙각(±소수 둘째 자리)을 단면 분석 팝업과 저장 이미지 Point A·B 카드에 표시\n• 최대 차폐 / 최소 여유 지점 표시 — 차폐 시 가장 깊이 막힌 지점의 최대 차폐(-XX.X m, 거리), 가시선 확보 시 여유가 가장 적은 지점의 최소 여유(+XX.X m, 거리)를 그래프 바닥에서 지형선까지 세로선·점·라벨로 표시하고 그래프 범례에 추가\n• 저장 이미지 핵심 지표를 총 거리 · 최대 차폐 · 최소 여유 · 프레넬 존 4줄로 정리\n• 저장 이미지 Point C 정보를 겹치지 않는 단일 박스로 정리하고 A에서 / B에서 구간별 [확보]/[차폐] 판정을 색상으로 표시"
+        },
         {
           date: "2026.12.16.",
           time: "17:15",
@@ -146,11 +152,11 @@
         },
         {
           title: "6. 고급 옵션 사용하기 (안테나 높이·프레넬 존)",
-          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수(MHz)를 입력하세요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정이 바로 바뀐답니다."
+          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수를 입력하세요.\n• 주파수 단위: 숫자 오른쪽 칸에서 MHz / GHz를 고를 수 있어요. 단위를 바꾸면 입력한 숫자가 자연스럽게 환산되고(예: 1200 MHz ↔ 1.2 GHz), 화면과 저장 이미지에도 고른 단위로 표시돼요. 기본값은 1200 MHz예요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정이 바로 바뀐답니다."
         },
         {
           title: "7. 정밀 단면 분석(지형에 가리는지 확인하기)",
-          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요."
+          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요.\n• 방위·앙각: 그래프 아래 A 지점 / B 지점 정보에 A→B, B→A 방위각(진북 기준 0.0°~359.9°)과 앙각(지구 곡률 보정, +/− 소수 둘째 자리)이 함께 나와요.\n• 최대 차폐 / 최소 여유: 지형에 가려지면 가장 깊이 막힌 지점을 그래프 바닥에서 지형선까지 세로선과 빨간 점, '최대 차폐 -XX.Xm' 라벨로 표시해요. 뚫려 있으면 여유가 가장 적은 지점을 초록 점과 '최소 여유 +XX.Xm' 라벨로 표시하고, 아래 범례에서 어느 표시인지 확인할 수 있어요."
         },
         {
           title: "8. 그래프를 터치해서 중간 지점(C지점) 살펴보기",
@@ -158,7 +164,7 @@
         },
         {
           title: "9. 분석 결과 이미지(PNG)로 저장하기",
-          desc: "정밀 단면 분석 팝업 오른쪽 위의 '이미지 저장' 버튼을 누르면 분석 결과를 한 장의 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 내려받아요.\n• 상단: 제목, 일시, 주파수·프레넬 설정, 상태 배지(가시선 확보 / 차폐 발생)\n• 지도: A·B가 모두 들어오는 Esri 위성 지도 위에 A(빨강)·B(파랑) 마커, 연결선, 거리 라벨\n• 요약: A·B 좌표(MGRS)·지표 고도·안테나 높이 카드와 핵심 지표(총 거리, 최고 장애물 여유/차폐량)\n• C지점: 그래프에서 C지점을 선택해 둔 상태라면 그 아래에 C지점 정보(고도·MGRS·A/B로부터의 거리)가 함께 들어가고, 지도에도 C 마커가 표시돼요.\n• 하단: 지형 단면 그래프(C지점이 선택된 경우 C 표시 포함)"
+          desc: "정밀 단면 분석 팝업 오른쪽 위의 '이미지 저장' 버튼을 누르면 분석 결과를 한 장의 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 내려받아요.\n• 상단: 제목, 일시, 프레넬 설정(고른 단위 그대로 표시), 상태 배지(가시선 확보 / 차폐 발생)\n• 지도: A·B가 모두 들어오는 Esri 위성 지도 위에 A(빨강)·B(파랑) 마커, 연결선, 거리 라벨\n• 요약: Point A 카드(A→B 방위각·앙각), Point B 카드(B→A 방위각·앙각)에 MGRS·지표 고도·안테나 높이까지 함께 담기고, 오른쪽 핵심 지표 카드에 총 거리 · 최대 차폐 · 최소 여유 · 프레넬 존 네 줄이 들어가요.\n• C지점: 그래프에서 C지점을 선택해 둔 상태라면 그 아래 한 개의 박스에 C지점 MGRS·지표 고도·A에서/B에서 거리와 구간별 [확보]/[차폐] 판정이 함께 들어가고, 지도에도 C 마커가 표시돼요.\n• 하단: 지형 단면 그래프(최대 차폐/최소 여유 세로선·점, C지점 표시 포함)와 범례"
         },
         {
           title: "10. 제어판 크기 조절하기",
@@ -940,8 +946,11 @@
             <span>프레넬 존(60%)</span>
           </label>
           <div id="fresnelFreqWrap" style="display:none; align-items:center; gap:3px;">
-            <input id="fresnelFreqMhz" type="number" min="1" max="100000" step="1" value="1200" style="width:54px;">
-            <span style="font-size:9px; color:#555;">MHz</span>
+            <input id="fresnelFreqMhz" type="number" min="1" max="100000" step="1" value="1200" style="width:52px;">
+            <select id="fresnelFreqUnit" title="주파수 단위" style="width:46px; padding:1px 1px; font-size:9.5px; border:1px solid #ced4da; border-radius:3px; background:#fff; color:#333; text-align:center;">
+              <option value="MHz" selected>MHz</option>
+              <option value="GHz">GHz</option>
+            </select>
           </div>
         </div>
       </div>
@@ -1004,17 +1013,21 @@
     </div>
   </div>
   <canvas id="los-canvas" width="1200" height="340"></canvas>
-  <div id="main-profile-footer" style="display:flex; justify-content:space-between; font-size:10px; margin-top:4px; color:#555;">
-    <div>
+  <div id="main-profile-footer" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; font-size:10px; margin-top:4px; color:#555;">
+    <div style="flex:0 0 auto;">
       <span style="font-weight:bold; color:red;">A 지점</span><br>
-      <span id="label-elevation-a" style="font-size:11px; color:#333; font-weight:bold;">- m</span>
+      <span id="label-elevation-a" style="font-size:11px; color:#333; font-weight:bold;">- m</span><br>
+      <span id="label-bearing-a" style="font-size:9.5px; color:#444; white-space:nowrap;">A→B 방위 -° · 앙각 -°</span>
     </div>
-    <div style="text-align:center; padding-top:4px;">
-      <span style="color:red; font-weight:bold;">━━</span> 가시선 &nbsp; <span style="color:#2e7d32; font-weight:bold;">━━</span> 실제 지형
+    <div id="main-profile-legend" style="text-align:center; padding-top:4px; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 10px; flex:1 1 auto;">
+      <span style="white-space:nowrap;"><span style="color:red; font-weight:bold;">━━</span> 가시선</span>
+      <span style="white-space:nowrap;"><span style="color:#2e7d32; font-weight:bold;">━━</span> 실제 지형</span>
+      <span id="legend-extreme" style="white-space:nowrap;"><span style="color:#dc2626; font-weight:bold;">●</span> 최대 차폐 지점</span>
     </div>
-    <div style="text-align:right;">
+    <div style="text-align:right; flex:0 0 auto;">
       <span style="font-weight:bold; color:blue;">B 지점</span><br>
-      <span id="label-elevation-b" style="font-size:11px; color:#333; font-weight:bold;">- m</span>
+      <span id="label-elevation-b" style="font-size:11px; color:#333; font-weight:bold;">- m</span><br>
+      <span id="label-bearing-b" style="font-size:9.5px; color:#444; white-space:nowrap;">B→A 방위 -° · 앙각 -°</span>
     </div>
   </div>
 </div>
@@ -1073,6 +1086,86 @@
     const centeredLat = lat + (halfOffsetMeters / metersPerLatDeg);
     const centeredLng = lng + (halfOffsetMeters / metersPerLngDeg);
     return L.latLng(centeredLat, centeredLng);
+  }
+
+  // ===== v4.32: 주파수 단위(MHz/GHz) 표시·환산 헬 함수 =====
+  function trimNumStr(num, digits) {
+    const s = num.toFixed(digits);
+    return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s;
+  }
+
+  // 현재 선택된 단위(MHz/GHz)
+  function readFreqUnit() {
+    const sel = document.getElementById('fresnelFreqUnit');
+    return (sel && sel.value === 'GHz') ? 'GHz' : 'MHz';
+  }
+
+  // 입력창의 숫자 + 선택 단위를 항상 MHz로 환산해 반환
+  function getFresnelFreqMhz() {
+    const unit = readFreqUnit();
+    const raw = parseFloat(document.getElementById('fresnelFreqMhz') ? document.getElementById('fresnelFreqMhz').value : '');
+    let mhz = 1200;
+    if (Number.isFinite(raw) && raw > 0) mhz = (unit === 'GHz') ? raw * 1000 : raw;
+    return Math.min(100000, Math.max(0.001, mhz));
+  }
+
+  // MHz 값을 선택 단위로 표기 (예: 1200, 'GHz' -> "1.2 GHz")
+  function formatFreqInUnit(mhz, unit) {
+    const u = unit === 'GHz' ? 'GHz' : 'MHz';
+    const v = u === 'GHz' ? mhz / 1000 : mhz;
+    return `${trimNumStr(v, u === 'GHz' ? 3 : 2)} ${u}`;
+  }
+
+  // 진북 기준 방위각(0.0° ~ 359.9°)
+  function computeBearingDeg(from, to) {
+    if (!from || !to) return 0;
+    const toRad = Math.PI / 180;
+    const p1 = from.lat * toRad;
+    const p2 = to.lat * toRad;
+    const dl = (to.lng - from.lng) * toRad;
+    const y = Math.sin(dl) * Math.cos(p2);
+    const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    return (Math.atan2(y, x) / toRad + 360) % 360;
+  }
+
+  function formatAzimuth(deg) {
+    let v = ((deg % 360) + 360) % 360;
+    let s = v.toFixed(1);
+    if (s === '360.0') { v = 0; s = '0.0'; }
+    return `${s}°`;
+  }
+
+  function formatElevAngle(deg) {
+    return `${deg >= 0 ? '+' : '-'}${Math.abs(deg).toFixed(2)}°`;
+  }
+
+  // 해당 지점 기준 A→C / C→B 구간별 가시선 판정
+  function computeSegmentVisibility(analysis, index) {
+    const curved = analysis.curvedElevations;
+    const N = curved.length;
+    const startAnt = analysis.startAntElev;
+    const endAnt = analysis.endAntElev;
+    let blockedFromA = false;
+    if (index > 0) {
+      const targetElev = curved[index];
+      for (let i = 1; i < index; i++) {
+        const ratio = i / index;
+        const lineElev = startAnt + (targetElev - startAnt) * ratio;
+        if (curved[i] > lineElev) { blockedFromA = true; break; }
+      }
+    }
+    let blockedFromB = false;
+    if (index < N - 1) {
+      const totalSteps = (N - 1) - index;
+      const startElev = curved[index];
+      for (let step = 1; step < totalSteps; step++) {
+        const i = index + step;
+        const ratio = step / totalSteps;
+        const lineElev = startElev + (endAnt - startElev) * ratio;
+        if (curved[i] > lineElev) { blockedFromB = true; break; }
+      }
+    }
+    return { blockedFromA, blockedFromB };
   }
 
   // 브라우저 화면 자체의 핀치 줌 차단
@@ -1855,12 +1948,15 @@
     function readAnalysisSettings() {
       const rawAntA = parseFloat(document.getElementById('antennaHeightA')?.value);
       const rawAntB = parseFloat(document.getElementById('antennaHeightB')?.value);
-      const rawFreq = parseFloat(document.getElementById('fresnelFreqMhz')?.value);
+      const unit = readFreqUnit();
+      const freqMhz = Math.min(100000, Math.max(0.001, getFresnelFreqMhz()));
       return {
         antennaHeightA: Number.isFinite(rawAntA) ? Math.max(0, rawAntA) : 10,
         antennaHeightB: Number.isFinite(rawAntB) ? Math.max(0, rawAntB) : 10,
         useFresnel: Boolean(document.getElementById('useFresnel')?.checked),
-        freqMhz: (Number.isFinite(rawFreq) && rawFreq > 0) ? rawFreq : 1200
+        freqMhz,
+        freqUnit: unit,
+        freqDisplay: formatFreqInUnit(freqMhz, unit)
       };
     }
 
@@ -2028,6 +2124,50 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
+      // ===== v4.32: 최대 차폐 / 최소 여유 지점 (그래프 바닥 → 지형선 세로선 + 점 + 라벨) =====
+      const extremeIdx = analysis.minClearanceIndex;
+      if (extremeIdx > 0 && extremeIdx < N - 1) {
+        const exX = xOf(extremeIdx);
+        const exY = yOf(curvedElevations[extremeIdx]);
+        const exColor = isBlocked ? '#dc2626' : '#15803d';
+        const exLabel = isBlocked
+          ? `최대 차폐 -${Math.abs(Math.min(analysis.minClearance, 0)).toFixed(1)}m`
+          : `최소 여유 +${Math.max(analysis.minClearance, 0).toFixed(1)}m`;
+
+        ctx.beginPath();
+        ctx.strokeStyle = exColor;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.moveTo(exX, H - 2);
+        ctx.lineTo(exX, exY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        ctx.fillStyle = exColor;
+        ctx.arc(exX, exY, 7.5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.font = `bold 17px sans-serif`;
+        const exTw = ctx.measureText(exLabel).width;
+        let exLx = exX + 12;
+        if (exLx + exTw > W - 6) exLx = exX - exTw - 12;
+        exLx = Math.max(4, Math.min(W - exTw - 4, exLx));
+        let exLy = exY - 14;
+        if (exLy - 14 < 32) exLy = exY + 26;
+        if (exLy > H - 6) exLy = H - 6;
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.fillRect(exLx - 5, exLy - 15, exTw + 10, 21);
+        ctx.fillStyle = exColor;
+        ctx.textAlign = 'left';
+        ctx.fillText(exLabel, exLx, exLy);
+      }
+
       if (opts.startLabel) {
         ctx.font = "bold 22px sans-serif";
         ctx.textAlign = "left";
@@ -2060,9 +2200,9 @@
       const intervals = N - 1;
       const stepMeters = (distMeters / Math.max(1, intervals)).toFixed(2);
 
-      document.getElementById('dist-info').innerText = `거리: ${distKm} km / ${intervals.toLocaleString()}구간 (${stepMeters}m 간격)`;
-
       const settings = readAnalysisSettings();
+      const freqLabel = settings.useFresnel ? ` · 프레넬 60% ${settings.freqDisplay}` : '';
+      document.getElementById('dist-info').innerText = `거리: ${distKm} km / ${intervals.toLocaleString()}구간 (${stepMeters}m 간격)${freqLabel}`;
       const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz);
       const curvedElevations = analysis.curvedElevations;
       const curvedElevA_Antenna = analysis.startAntElev;
@@ -2070,6 +2210,27 @@
       const isBlocked = analysis.isBlocked;
       const isFresnelBlocked = analysis.isFresnelBlocked;
       const useFresnel = analysis.useFresnel;
+
+      // v4.32: A·B 지표 고도 · 방위각 · 앙각 표시
+      const elLabelA = document.getElementById('label-elevation-a');
+      const elLabelB = document.getElementById('label-elevation-b');
+      if (elLabelA) elLabelA.innerText = `${Math.round(results[0].elevation)}m`;
+      if (elLabelB) elLabelB.innerText = `${Math.round(results[N - 1].elevation)}m`;
+      const azAB = computeBearingDeg(aCoord, bCoord);
+      const azBA = computeBearingDeg(bCoord, aCoord);
+      const angAB = Math.atan2(analysis.endAntElev - analysis.startAntElev, distMeters) * 180 / Math.PI;
+      const angBA = Math.atan2(analysis.startAntElev - analysis.endAntElev, distMeters) * 180 / Math.PI;
+      const bearLabelA = document.getElementById('label-bearing-a');
+      if (bearLabelA) bearLabelA.innerText = `A→B 방위 ${formatAzimuth(azAB)} · 앙각 ${formatElevAngle(angAB)}`;
+      const bearLabelB = document.getElementById('label-bearing-b');
+      if (bearLabelB) bearLabelB.innerText = `B→A 방위 ${formatAzimuth(azBA)} · 앙각 ${formatElevAngle(angBA)}`;
+
+      const legendExtreme = document.getElementById('legend-extreme');
+      if (legendExtreme) {
+        legendExtreme.innerHTML = isBlocked
+          ? '<span style="color:#dc2626; font-weight:bold;">●</span> 최대 차폐 지점'
+          : '<span style="color:#15803d; font-weight:bold;">●</span> 최소 여유 지점';
+      }
 
       const geom = drawProfileGraph(canvas, analysis, {});
       const minE = geom.minE;
@@ -2131,28 +2292,7 @@
           pointMgrs = "좌표 계산 불가";
         }
 
-        let blockedFromA = false;
-        if (activeIndex > 0) {
-          const targetElev = curvedElevations[activeIndex];
-          for (let i = 1; i < activeIndex; i++) {
-            const ratio = i / activeIndex;
-            const lineElev = curvedElevA_Antenna + (targetElev - curvedElevA_Antenna) * ratio;
-            if (curvedElevations[i] > lineElev) { blockedFromA = true; break; }
-          }
-        }
-
-        let blockedFromB = false;
-        if (activeIndex < N - 1) {
-          const startIdx = activeIndex;
-          const totalSteps = (N - 1) - startIdx;
-          const startElev = curvedElevations[startIdx];
-          for (let step = 1; step < totalSteps; step++) {
-            const i = startIdx + step;
-            const ratio = step / totalSteps;
-            const lineElev = startElev + (curvedElevB_Antenna - startElev) * ratio;
-            if (curvedElevations[i] > lineElev) { blockedFromB = true; break; }
-          }
-        }
+        const { blockedFromA, blockedFromB } = computeSegmentVisibility(analysis, activeIndex);
 
         const aStatusStr = blockedFromA ? '<span style="color:#d9534f; font-weight:bold;">[차폐]</span>' : '<span style="color:#2e7d32; font-weight:bold;">[확보]</span>';
         const bStatusStr = blockedFromB ? '<span style="color:#d9534f; font-weight:bold;">[차폐]</span>' : '<span style="color:#2e7d32; font-weight:bold;">[확보]</span>';
@@ -2247,7 +2387,7 @@
         const headerH = 98;
         const mapX = PAD, mapY = headerH + 16, mapW = W - PAD * 2, mapH = 540;
         const cardsY = mapY + mapH + 18;
-        const cardH = 148;
+        const cardH = 186;
         const gap = 12;
         const cardW = (mapW - gap * 2) / 3;
         // C지점이 선택된 상태면 요약 카드 아래에 C 정보 영역을 한 줄 더 넣는다
@@ -2278,8 +2418,8 @@
         ctx.fillText('Doha LoS 정밀 단면 분석 결과', PAD, 56);
 
         const freqText = settings.useFresnel
-          ? `프레넬 존(60%) 사용 · ${settings.freqMhz} MHz`
-          : `프레넬 존 미사용 · ${settings.freqMhz} MHz`;
+          ? `프레넬 존(60%) 사용 · ${settings.freqDisplay}`
+          : `프레넬 존 미사용 · ${settings.freqDisplay}`;
         ctx.fillStyle = '#475569';
         ctx.font = `500 17px ${FONT}`;
         ctx.fillText(`${dateStr} · ${freqText} · 안테나 A ${settings.antennaHeightA}m / B ${settings.antennaHeightB}m`, PAD, 84);
@@ -2506,33 +2646,49 @@
           });
         };
 
+        // v4.32: A·B 방위각·앙각 (진북 기준, 지구 곡률 보정 안테나 끝 기준)
+        const azABimg = computeBearingDeg(aCoord, bCoord);
+        const azBAimg = computeBearingDeg(bCoord, aCoord);
+        const angABimg = Math.atan2(analysis.endAntElev - analysis.startAntElev, distMeters) * 180 / Math.PI;
+        const angBAimg = Math.atan2(analysis.startAntElev - analysis.endAntElev, distMeters) * 180 / Math.PI;
+
         drawCard(PAD, 'Point A', '#e03131', [
           ['MGRS', mgrsA],
           ['지표 고도', fmtM(elevA)],
-          ['안테나 높이', `${settings.antennaHeightA} m`]
+          ['안테나 높이', `${settings.antennaHeightA} m`],
+          ['A→B 방위각', formatAzimuth(azABimg)],
+          ['A→B 앙각', formatElevAngle(angABimg)]
         ]);
         drawCard(PAD + cardW + gap, 'Point B', '#1c7ed6', [
           ['MGRS', mgrsB],
           ['지표 고도', fmtM(elevB)],
-          ['안테나 높이', `${settings.antennaHeightB} m`]
+          ['안테나 높이', `${settings.antennaHeightB} m`],
+          ['B→A 방위각', formatAzimuth(azBAimg)],
+          ['B→A 앙각', formatElevAngle(angBAimg)]
         ]);
 
         const metricsRows = [];
         metricsRows.push(['총 거리', distMeters >= 1000 ? `${(distMeters / 1000).toFixed(2)} km` : `${Math.round(distMeters)} m`]);
+        const exIdxImg = analysis.minClearanceIndex;
+        const exDistKmImg = (exIdxImg > 0 && exIdxImg < results.length - 1)
+          ? ((exIdxImg / (results.length - 1)) * distMeters / 1000).toFixed(2)
+          : null;
         if (analysis.isBlocked) {
-          metricsRows.push(['최고 장애물', `차폐 ${Math.abs(Math.min(analysis.minClearance, 0)).toFixed(1)} m`]);
+          const depth = Math.abs(Math.min(analysis.minClearance, 0));
+          metricsRows.push(['최대 차폐', `-${depth.toFixed(1)} m${exDistKmImg ? ` (${exDistKmImg} km)` : ''}`]);
+          metricsRows.push(['최소 여유', '없음 (차폐)']);
         } else {
-          metricsRows.push(['최고 장애물', `여유 +${Math.max(analysis.minClearance, 0).toFixed(1)} m`]);
+          metricsRows.push(['최대 차폐', '없음']);
+          metricsRows.push(['최소 여유', `+${Math.max(analysis.minClearance, 0).toFixed(1)} m${exDistKmImg ? ` (${exDistKmImg} km)` : ''}`]);
         }
         if (analysis.useFresnel) {
-          if (analysis.isFresnelBlocked) metricsRows.push(['프레넬 60%', `침범 (${analysis.minFresnelClearance.toFixed(1)} m)`]);
-          else metricsRows.push(['프레넬 60%', `통과 (여유 +${Math.max(analysis.minFresnelClearance, 0).toFixed(1)} m)`]);
+          metricsRows.push(['프레넬 존', `${settings.freqDisplay} · ${analysis.isFresnelBlocked ? '침범' : '통과'}`]);
         } else {
           metricsRows.push(['프레넬 존', '미사용']);
         }
         drawCard(PAD + (cardW + gap) * 2, '핵심 지표', '#2e7d32', metricsRows);
 
-        // C지점 정보 영역 (C지점을 선택한 상태로 저장할 때만)
+        // C지점 정보 영역 (C지점을 선택한 상태로 저장할 때만) — 겹치지 않는 단일 박스
         if (cIndex !== null) {
           const rc = results[cIndex];
           const dFromA = (cIndex / (results.length - 1)) * distMeters;
@@ -2543,7 +2699,10 @@
               mgrsC = String(mgrs.forward([rc.lng, rc.lat], 5)).replace(/\s+/g, '').toUpperCase();
             }
           } catch (e) { mgrsC = '-'; }
-          const fmtDist = (d) => d >= 1000 ? `${(d / 1000).toFixed(2)} km` : `${Math.round(d)} m`;
+          const fmtDistKm = (d) => `${(d / 1000).toFixed(2)} km`;
+          const segVis = computeSegmentVisibility(analysis, cIndex);
+          const segColor = (b) => b ? '#dc2626' : '#15803d';
+          const segText = (b) => b ? '[차폐]' : '[확보]';
 
           roundRectPath(ctx, PAD, cBandY, mapW, cBandH, 12);
           ctx.fillStyle = '#fff8ef';
@@ -2554,27 +2713,46 @@
           ctx.fillStyle = '#ff9800';
           ctx.fillRect(PAD, cBandY + 12, 4, cBandH - 24);
 
+          // 한 줄에 들어가도록 폭을 재서 폰트를 자동 축소한다
+          const buildPieces = (fs, ls) => {
+            const pieces = [];
+            const push = (text, font, color, gapBefore) => pieces.push({ text, font, color, gapBefore });
+            push('Point C', `800 ${fs + 2}px ${FONT}`, '#e65100', 0);
+            push('MGRS', `600 ${ls}px ${FONT}`, '#8a6d4b', 24);
+            push(mgrsC, `700 ${fs}px ${FONT}`, '#111827', 7);
+            push('지표 고도', `600 ${ls}px ${FONT}`, '#8a6d4b', 24);
+            push(fmtM(rc.elevation), `700 ${fs}px ${FONT}`, '#111827', 7);
+            push('A에서', `600 ${ls}px ${FONT}`, '#8a6d4b', 24);
+            push(fmtDistKm(dFromA), `700 ${fs}px ${FONT}`, '#111827', 7);
+            push(segText(segVis.blockedFromA), `800 ${fs}px ${FONT}`, segColor(segVis.blockedFromA), 6);
+            push('B에서', `600 ${ls}px ${FONT}`, '#8a6d4b', 24);
+            push(fmtDistKm(dFromB), `700 ${fs}px ${FONT}`, '#111827', 7);
+            push(segText(segVis.blockedFromB), `800 ${fs}px ${FONT}`, segColor(segVis.blockedFromB), 6);
+            return pieces;
+          };
+          const measurePieces = (pieces) => {
+            let total = 0;
+            pieces.forEach((p) => { ctx.font = p.font; total += p.gapBefore + ctx.measureText(p.text).width; });
+            return total;
+          };
+          let fsC = 17, lsC = 14;
+          let piecesC = buildPieces(fsC, lsC);
+          const availW = mapW - 44;
+          while (measurePieces(piecesC) > availW && fsC > 11) {
+            fsC -= 0.5; lsC -= 0.5;
+            piecesC = buildPieces(fsC, lsC);
+          }
+          let cx = PAD + 18;
           ctx.textAlign = 'left';
-          ctx.fillStyle = '#e65100';
-          ctx.font = `800 18px ${FONT}`;
-          ctx.fillText('Point C', PAD + 18, cBandY + 36);
-          let fx = PAD + 18 + ctx.measureText('Point C').width + 32;
-          const cFields = [
-            ['MGRS', mgrsC],
-            ['지표 고도', fmtM(rc.elevation)],
-            ['A에서', fmtDist(dFromA)],
-            ['B에서', fmtDist(dFromB)]
-          ];
-          cFields.forEach(([label, value]) => {
-            ctx.fillStyle = '#8a6d4b';
-            ctx.font = `600 14px ${FONT}`;
-            ctx.fillText(label, fx, cBandY + 36);
-            fx += ctx.measureText(label).width + 8;
-            ctx.fillStyle = '#111827';
-            ctx.font = `700 16px ${FONT}`;
-            ctx.fillText(String(value), fx, cBandY + 36);
-            fx += ctx.measureText(String(value)).width + 28;
+          ctx.textBaseline = 'middle';
+          piecesC.forEach((p) => {
+            cx += p.gapBefore;
+            ctx.font = p.font;
+            ctx.fillStyle = p.color;
+            ctx.fillText(p.text, cx, cBandY + cBandH / 2 + 1);
+            cx += ctx.measureText(p.text).width;
           });
+          ctx.textBaseline = 'alphabetic';
         }
 
         // Profile graph
@@ -2599,18 +2777,30 @@
           { color: '#2e7d32', label: '실제 지형', dash: [] }
         ];
         if (analysis.useFresnel) legendItems.push({ color: '#f0ad4e', label: '프레넬 60% 경계', dash: [4, 4] });
-        if (cIndex !== null) legendItems.push({ color: '#ff9800', label: 'C지점', dash: [] });
+        if (analysis.isBlocked) legendItems.push({ color: '#dc2626', label: '최대 차폐 지점', dash: [], dot: true });
+        else legendItems.push({ color: '#15803d', label: '최소 여유 지점', dash: [], dot: true });
+        if (cIndex !== null) legendItems.push({ color: '#ff9800', label: 'C지점', dash: [], dot: true });
         ctx.font = `600 15px ${FONT}`;
         ctx.textBaseline = 'middle';
         legendItems.forEach((it) => {
-          ctx.beginPath();
-          ctx.strokeStyle = it.color;
-          ctx.lineWidth = 3;
-          ctx.setLineDash(it.dash);
-          ctx.moveTo(lx, legendY + 8);
-          ctx.lineTo(lx + 28, legendY + 8);
-          ctx.stroke();
-          ctx.setLineDash([]);
+          if (it.dot) {
+            ctx.beginPath();
+            ctx.fillStyle = it.color;
+            ctx.arc(lx + 14, legendY + 8, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.strokeStyle = it.color;
+            ctx.lineWidth = 3;
+            ctx.setLineDash(it.dash);
+            ctx.moveTo(lx, legendY + 8);
+            ctx.lineTo(lx + 28, legendY + 8);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
           ctx.fillStyle = '#475569';
           ctx.fillText(it.label, lx + 34, legendY + 9);
           lx += 34 + ctx.measureText(it.label).width + 26;
@@ -2671,14 +2861,31 @@
     const useFresnelChk = document.getElementById('useFresnel');
     const fresnelWrap = document.getElementById('fresnelFreqWrap');
     const fresnelFreqInput = document.getElementById('fresnelFreqMhz');
+    const fresnelUnitSel = document.getElementById('fresnelFreqUnit');
+    let lastFreqUnit = readFreqUnit();
+
+    // 선택 단위에 맞춰 입력창 범위·증감 단위를 바꾼다
+    function applyFreqUnitLimits(unit) {
+      if (!fresnelFreqInput) return;
+      if (unit === 'GHz') {
+        fresnelFreqInput.step = 'any';
+        fresnelFreqInput.min = '0.001';
+        fresnelFreqInput.max = '100';
+      } else {
+        fresnelFreqInput.step = '1';
+        fresnelFreqInput.min = '1';
+        fresnelFreqInput.max = '100000';
+      }
+    }
 
     function updateAdvancedSummaryAndRedraw() {
       const aVal = Number.isFinite(parseFloat(antAInput?.value)) ? Math.max(0, parseFloat(antAInput.value)) : 10;
       const bVal = Number.isFinite(parseFloat(antBInput?.value)) ? Math.max(0, parseFloat(antBInput.value)) : 10;
       const fOn = Boolean(useFresnelChk?.checked);
-      const fVal = (Number.isFinite(parseFloat(fresnelFreqInput?.value)) && parseFloat(fresnelFreqInput.value) > 0) ? parseFloat(fresnelFreqInput.value) : 1200;
+      const unit = readFreqUnit();
+      const fDisplay = formatFreqInUnit(getFresnelFreqMhz(), unit);
       if (fresnelWrap) fresnelWrap.style.display = fOn ? 'flex' : 'none';
-      if (advSummary) advSummary.innerText = fOn ? `${aVal}m / ${bVal}m · ${fVal}MHz` : `${aVal}m / ${bVal}m`;
+      if (advSummary) advSummary.innerText = fOn ? `${aVal}m / ${bVal}m · ${fDisplay}` : `${aVal}m / ${bVal}m`;
       if (cachedResults) {
         drawProfile(persistentIndex);
       }
@@ -2697,6 +2904,25 @@
         el.addEventListener('change', updateAdvancedSummaryAndRedraw);
       }
     });
+
+    // v4.32: MHz ↔ GHz 단위 전환 시 입력값 자동 환산 (1200 MHz ↔ 1.2 GHz)
+    if (fresnelUnitSel) {
+      applyFreqUnitLimits(lastFreqUnit);
+      fresnelUnitSel.addEventListener('change', () => {
+        const unit = readFreqUnit();
+        const raw = parseFloat(fresnelFreqInput?.value);
+        const baseMhz = (Number.isFinite(raw) && raw > 0)
+          ? (lastFreqUnit === 'GHz' ? raw * 1000 : raw)
+          : 1200;
+        const converted = unit === 'GHz' ? baseMhz / 1000 : baseMhz;
+        if (fresnelFreqInput) {
+          fresnelFreqInput.value = unit === 'GHz' ? trimNumStr(converted, 3) : trimNumStr(converted, 2);
+        }
+        applyFreqUnitLimits(unit);
+        lastFreqUnit = unit;
+        updateAdvancedSummaryAndRedraw();
+      });
+    }
 
     const saveImageBtnEl = document.getElementById('saveImageBtn');
     if (saveImageBtnEl) saveImageBtnEl.addEventListener('click', saveProfileImage);
