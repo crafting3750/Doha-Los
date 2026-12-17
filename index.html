@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.34", // 앱 버전
+      version: "v4.35", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.17.",
+          time: "15:11",
+          version: "v4.35",
+          desc: "• [이미지 저장] 상단 헤더 양식 개선 — 결과 이미지 맨 위 'Doha LoS 정밀 단면 분석 결과' 제목 오른쪽 같은 줄에 작은 회색 안내 문구를 나란히 배치\n• 제목 글자 폭을 실제로 측정해 간격을 잡고, 오른쪽 상태 배지와 겹치지 않도록 남는 폭에 맞춰 글자 크기를 자동 조정\n• 세부 레이아웃 정돈 및 기타 안정화"
+        },
         {
           date: "2026.12.17.",
           time: "11:17",
@@ -2698,9 +2704,43 @@
 
         ctx.textBaseline = 'alphabetic';
         ctx.textAlign = 'left';
+
+        // 상태 배지 크기를 먼저 재어 둔다 (제목 오른쪽 문의 문구가 배지와 겹치지 않게 배치하기 위해)
+        const badgeText = status.label;
+        ctx.font = `800 21px ${FONT}`;
+        const badgeTextW = ctx.measureText(badgeText).width;
+        const badgeW = badgeTextW + 34;
+        const badgeH = 40;
+        const badgeX = W - PAD - badgeW;
+        const badgeY = 30;
+
+        // 상단 제목
+        const headerTitle = 'Doha LoS 정밀 단면 분석 결과';
         ctx.fillStyle = '#111827';
         ctx.font = `800 34px ${FONT}`;
-        ctx.fillText('Doha LoS 정밀 단면 분석 결과', PAD, 56);
+        ctx.fillText(headerTitle, PAD, 56);
+
+        // v4.35: 제목 바로 오른쪽 같은 줄에 작은 회색 글씨로 문의 문구
+        //  - 제목 실제 글자 폭을 measureText로 재고 20px 띄운 위치부터 시작
+        //  - 오른쪽 상태 배지 앞쪽에서 끝나도록 남는 폭을 계산해 15px → 14px → 폭 맞춤 순으로 축소
+        const headerTitleW = ctx.measureText(headerTitle).width;
+        const inquiryText = APP_CONFIG.updateHistoryInquiry || '오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)';
+        const inquiryX = PAD + headerTitleW + 20;
+        const inquiryLimitX = badgeX - 14;
+        const inquiryAvailW = inquiryLimitX - inquiryX;
+        if (inquiryAvailW > 120) {
+          let inquirySize = 15;
+          ctx.font = `500 ${inquirySize}px ${FONT}`;
+          let inquiryW = ctx.measureText(inquiryText).width;
+          if (inquiryW > inquiryAvailW) {
+            inquirySize = 14;
+            ctx.font = `500 ${inquirySize}px ${FONT}`;
+            inquiryW = ctx.measureText(inquiryText).width;
+          }
+          ctx.fillStyle = '#64748b';
+          ctx.fillText(inquiryText, inquiryX, 56, Math.min(inquiryW, inquiryAvailW));
+          ctx.font = `800 34px ${FONT}`;
+        }
 
         const freqText = settings.useFresnel
           ? `프레넬 존(60%) 사용 · ${settings.freqDisplay}`
@@ -2710,13 +2750,6 @@
         ctx.fillText(`${dateStr} · ${freqText} · 안테나 A ${settings.antennaHeightA}m / B ${settings.antennaHeightB}m`, PAD, 84);
 
         // Status badge
-        const badgeText = status.label;
-        ctx.font = `800 21px ${FONT}`;
-        const badgeTextW = ctx.measureText(badgeText).width;
-        const badgeW = badgeTextW + 34;
-        const badgeH = 40;
-        const badgeX = W - PAD - badgeW;
-        const badgeY = 30;
         const badgeColors = {
           blocked: { bg: '#f8d7da', fg: '#721c24', border: '#f1aeb5' },
           fresnel: { bg: '#fff3cd', fg: '#856404', border: '#ffe69c' },
