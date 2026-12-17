@@ -27,7 +27,7 @@
           date: "2026.12.17.",
           time: "11:17",
           version: "v4.34",
-          desc: "• [이미지 저장] 동작을 모든 브라우저(크롬·사파리·카카오톡·PC 등)에서 동일하게 통일 — 클릭하면 바로 파일이 내려가지 않고 결과 이미지가 미리보기 창으로 먼저 뜸\n• 미리보기 창에서 [공유 / 저장] 버튼으로 저장: 휴대폰 등 공유를 지원하는 환경에서는 공유 시트(사진 앱·메시지·메일 등)로 바로 저장·전송하고, 공유를 지원하지 않는 PC 브라우저에서는 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 바로 다운로드\n• 이미지 저장 버튼을 눌러도 '지원하지 않는 파일 형식' 오류 없이 언제나 미리보기→저장 순서로 동작\n• 이미지 생성·저장·공유 안내를 포함한 모든 토스트 안내문구를 화면 최상단으로 올려, 미리보기 창이나 사용설명서·패치노트·이용약관 창이 열려 있어도 가려지지 않게 개선"
+          desc: "• [이미지 저장] 동작을 모든 브라우저(크롬·사파리·카카오톡·PC 등)에서 동일하게 통일 — 클릭하면 바로 파일이 내려가지 않고 결과 이미지가 미리보기 창으로 먼저 뜸\n• 미리보기 창에서 [공유 / 저장] 버튼으로 저장: 휴대폰(터치 화면)에서는 공유 시트(사진 앱·메시지·메일 등)로 바로 저장·전송하고, PC 브라우저에서는 OS 공유창 대신 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 바로 다운로드\n• 이미지 저장 버튼을 눌러도 '지원하지 않는 파일 형식' 오류 없이 언제나 미리보기→저장 순서로 동작\n• 이미지 생성·저장·공유 안내를 포함한 모든 토스트 안내문구를 화면 최상단으로 올려, 미리보기 창이나 사용설명서·패치노트·이용약관 창이 열려 있어도 가려지지 않게 개선"
         },
         {
           date: "2026.12.17.",
@@ -1268,6 +1268,36 @@
     overlay.classList.add('open');
   }
 
+  // 데스크톱(마우스) 환경 여부 — PC 브라우저는 OS 공유창 대신 PNG 파일 다운로드를 우선
+  function isDesktopPointerEnvironment() {
+    try {
+      if (window.matchMedia) {
+        const coarse = window.matchMedia('(pointer: coarse)').matches;
+        const hoverNone = window.matchMedia('(hover: none)').matches;
+        return !coarse && !hoverNone;
+      }
+    } catch (e) {}
+    return true;
+  }
+
+  // 미리보기 이미지를 PNG 파일로 바로 다운로드
+  async function downloadExportPreviewImage() {
+    let blob = exportPreviewFile;
+    if (!blob) {
+      const resp = await fetch(exportPreviewDataUrl);
+      blob = await resp.blob();
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = exportPreviewFileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showToast(`이미지 저장 완료: ${exportPreviewFileName}`);
+  }
+
   async function shareExportPreviewImage() {
     if (!exportPreviewDataUrl) return;
     let file = exportPreviewFile;
@@ -1275,44 +1305,34 @@
       try { file = dataUrlToFile(exportPreviewDataUrl, exportPreviewFileName); exportPreviewFile = file; } catch (e) {}
     }
 
-    // 1) 공유 시트를 지원하는 환경(휴대폰 크롬·사파리·카톡 등)은 공유 시트로 바로 저장/전송
     let canShareFiles = false;
     try {
       canShareFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
     } catch (e) { canShareFiles = false; }
 
-    if (canShareFiles) {
+    const inApp = isInAppBrowser();
+    const desktop = isDesktopPointerEnvironment();
+
+    // 1) 휴대폰 등 터치 환경에서 공유 시트를 지원하면 공유 시트로 저장·전송
+    if (canShareFiles && !desktop) {
       try {
         await navigator.share({ files: [file], title: exportPreviewFileName, text: 'Doha LoS 단면 분석 결과' });
+        return;
       } catch (err) {
         if (err && err.name === 'AbortError') return;
-        showToast("공유/저장에 실패했습니다. 이미지를 길게 눌러 저장해 주세요.");
+        // 공유 실패 → 아래 저장 경로로 이어서 처리
       }
-      return;
     }
 
     // 2) 인앱 브라우저에서 공유 미지원 — <a download>를 실행하면 '지원하지 않는 파일 형식' 오류가 나므로 안내만
-    if (isInAppBrowser()) {
+    if (inApp) {
       showToast("이미지를 길게 눌러 저장해 주세요.");
       return;
     }
 
-    // 3) 공유를 지원하지 않는 일반 브라우저(PC 크롬 등) — PNG 파일 즉시 다운로드
+    // 3) PC·마우스 환경(공유 시트가 없거나 쓸모없는 경우) — PNG 파일 즉시 다운로드
     try {
-      let blob = file;
-      if (!blob) {
-        const resp = await fetch(exportPreviewDataUrl);
-        blob = await resp.blob();
-      }
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = exportPreviewFileName;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-      showToast(`이미지 저장 완료: ${exportPreviewFileName}`);
+      await downloadExportPreviewImage();
     } catch (e) {
       console.error(e);
       showToast("이미지 저장에 실패했습니다. 다시 시도해 주세요.");
