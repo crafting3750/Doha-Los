@@ -1013,21 +1013,21 @@
     </div>
   </div>
   <canvas id="los-canvas" width="1200" height="340"></canvas>
-  <div id="main-profile-footer" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; font-size:10px; margin-top:4px; color:#555;">
+  <div id="main-profile-footer" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:4px 8px; font-size:10px; margin-top:4px; color:#555;">
     <div style="flex:0 0 auto;">
       <span style="font-weight:bold; color:red;">A 지점</span><br>
       <span id="label-elevation-a" style="font-size:11px; color:#333; font-weight:bold;">- m</span><br>
-      <span id="label-bearing-a" style="font-size:9.5px; color:#444; white-space:nowrap;">A→B 방위 -° · 앙각 -°</span>
-    </div>
-    <div id="main-profile-legend" style="text-align:center; padding-top:4px; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 10px; flex:1 1 auto;">
-      <span style="white-space:nowrap;"><span style="color:red; font-weight:bold;">━━</span> 가시선</span>
-      <span style="white-space:nowrap;"><span style="color:#2e7d32; font-weight:bold;">━━</span> 실제 지형</span>
-      <span id="legend-extreme" style="white-space:nowrap;"><span style="color:#dc2626; font-weight:bold;">●</span> 최대 차폐 지점</span>
+      <span id="label-bearing-a" style="font-size:9px; color:#444; white-space:nowrap;">A→B 방위 -° · 앙각 -°</span>
     </div>
     <div style="text-align:right; flex:0 0 auto;">
       <span style="font-weight:bold; color:blue;">B 지점</span><br>
       <span id="label-elevation-b" style="font-size:11px; color:#333; font-weight:bold;">- m</span><br>
-      <span id="label-bearing-b" style="font-size:9.5px; color:#444; white-space:nowrap;">B→A 방위 -° · 앙각 -°</span>
+      <span id="label-bearing-b" style="font-size:9px; color:#444; white-space:nowrap;">B→A 방위 -° · 앙각 -°</span>
+    </div>
+    <div id="main-profile-legend" style="flex:1 1 100%; text-align:center; padding-top:2px; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 10px;">
+      <span style="white-space:nowrap;"><span style="color:red; font-weight:bold;">━━</span> 가시선</span>
+      <span style="white-space:nowrap;"><span style="color:#2e7d32; font-weight:bold;">━━</span> 실제 지형</span>
+      <span id="legend-extreme" style="white-space:nowrap;"><span style="color:#dc2626; font-weight:bold;">●</span> 최대 차폐 지점</span>
     </div>
   </div>
 </div>
