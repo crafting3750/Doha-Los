@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.33", // 앱 버전
+      version: "v4.34", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.17.",
+          time: "10:58",
+          version: "v4.34",
+          desc: "• 카카오톡 등 인앱 브라우저에서 [이미지 저장] 시 '지원하지 않는 파일 형식' 오류가 나지 않도록 이미지 저장 방식 개선\n• 인앱 브라우저에서는 자동 다운로드 대신 이미지 미리보기 창을 띄워, 아래 이미지를 길게 눌러 저장하거나 [공유 / 저장] 버튼(공유 지원 시)으로 저장할 수 있음\n• 일반 브라우저(크롬·사파리·PC 등)에서는 기존처럼 PNG 파일 자동 다운로드 유지"
+        },
         {
           date: "2026.12.17.",
           time: "10:45",
@@ -900,6 +906,108 @@
       #los-status-badge { font-size: 9px; padding: 2px 5px; }
       .los-header-actions { gap: 5px; }
     }
+
+    /* v4.34: 인앱 브라우저(카톡 등) 이미지 저장 우회 — 미리보기 저장 모달 */
+    #exportPreviewOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(11, 15, 23, 0.78);
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+    #exportPreviewOverlay.open { display: flex; }
+    .export-preview-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .export-preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      flex-shrink: 0;
+    }
+    .export-preview-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .export-preview-close-x {
+      border: none;
+      background: none;
+      font-size: 20px;
+      line-height: 1;
+      padding: 2px 4px;
+      color: #4b5563;
+      cursor: pointer;
+    }
+    .export-preview-body {
+      padding: 12px 14px 4px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 0;
+    }
+    .export-preview-guide {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    #exportPreviewImg {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #d7dde5;
+      border-radius: 8px;
+      background: #ffffff;
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+    .export-preview-actions {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px 14px;
+      flex-shrink: 0;
+    }
+    .export-preview-btn {
+      flex: 1 1 0;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .export-preview-btn.primary {
+      border-color: #0b57d0;
+      background: #0b57d0;
+      color: #ffffff;
+    }
+    .export-preview-btn:active { opacity: 0.85; }
   </style>
 </head>
 <body>
@@ -930,6 +1038,24 @@
 </div>
 
 <div id="toastBanner" class="toast-banner"></div>
+
+<!-- v4.34: 인앱 브라우저(카톡 등) 이미지 미리보기 저장 모달 -->
+<div id="exportPreviewOverlay" role="dialog" aria-modal="true" aria-labelledby="exportPreviewTitle">
+  <div class="export-preview-modal">
+    <div class="export-preview-header">
+      <div class="export-preview-title" id="exportPreviewTitle">이미지 미리보기 저장</div>
+      <button type="button" id="exportPreviewCloseX" class="export-preview-close-x" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <div class="export-preview-body">
+      <div class="export-preview-guide">카카오톡 등 인앱 브라우저에서는 자동 다운로드가 제한됩니다. 아래 이미지를 길게 눌러 저장하거나, 공유/저장 버튼을 이용해 주세요.</div>
+      <img id="exportPreviewImg" alt="Doha LoS 단면 분석 결과 이미지" />
+    </div>
+    <div class="export-preview-actions">
+      <button type="button" id="exportPreviewShareBtn" class="export-preview-btn primary">공유 / 저장</button>
+      <button type="button" id="exportPreviewCloseBtn" class="export-preview-btn">닫기</button>
+    </div>
+  </div>
+</div>
 
 <div id="loading-overlay">
   <div class="loader-spinner"></div>
@@ -1115,6 +1241,61 @@
         time: String(item.time ?? ''),
         desc: String(item.desc ?? '')
       }));
+  }
+
+  // v4.34: 카카오톡 등 인앱 브라우저(WebView) 감지 — 자동 다운로드가 막히는 환경
+  function isInAppBrowser(userAgent) {
+    const ua = String(userAgent || (typeof navigator !== 'undefined' ? navigator.userAgent : '') || '');
+    return /(KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|DaumApps|wv)/i.test(ua);
+  }
+
+  // v4.34: 인앱 브라우저용 이미지 미리보기 저장 모달 상태
+  let exportPreviewDataUrl = '';
+  let exportPreviewFileName = 'DohaLoS.png';
+  let exportPreviewFile = null;
+
+  function dataUrlToFile(dataUrl, fileName) {
+    const parts = String(dataUrl || '').split(',');
+    const mimeMatch = /data:([^;]+);/.exec(parts[0] || '');
+    const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+    const bin = atob(parts[1] || '');
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new File([bytes], fileName || 'DohaLoS.png', { type: mime });
+  }
+
+  function closeExportPreviewModal() {
+    const overlay = document.getElementById('exportPreviewOverlay');
+    if (overlay) overlay.classList.remove('open');
+  }
+
+  function showExportPreviewModal(dataUrl, fileName) {
+    const overlay = document.getElementById('exportPreviewOverlay');
+    const img = document.getElementById('exportPreviewImg');
+    if (!overlay || !img) return;
+    exportPreviewDataUrl = dataUrl || '';
+    exportPreviewFileName = fileName || 'DohaLoS.png';
+    try { exportPreviewFile = dataUrlToFile(exportPreviewDataUrl, exportPreviewFileName); } catch (e) { exportPreviewFile = null; }
+    img.src = exportPreviewDataUrl;
+    overlay.classList.add('open');
+  }
+
+  async function shareExportPreviewImage() {
+    if (!exportPreviewDataUrl) return;
+    let file = exportPreviewFile;
+    if (!file) {
+      try { file = dataUrlToFile(exportPreviewDataUrl, exportPreviewFileName); exportPreviewFile = file; } catch (e) {}
+    }
+    if (!file || !navigator.share || !navigator.canShare || !navigator.canShare({ files: [file] })) {
+      showToast("이 브라우저에서는 공유/저장 버튼을 지원하지 않습니다. 이미지를 길게 눌러 저장해 주세요.");
+      return;
+    }
+    try {
+      await navigator.share({ files: [file], title: exportPreviewFileName, text: 'Doha LoS 단면 분석 결과' });
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      showToast("공유/저장에 실패했습니다. 이미지를 길게 눌러 저장해 주세요.");
+    }
   }
 
   // 화면 상단 안내 배너 표시 함수
@@ -2875,6 +3056,15 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
 
+        // v4.34: 인앱 브라우저에서는 자동 다운로드(<a download>)를 실행하지 않고 미리보기 저장 모달을 띄운다
+        if (isInAppBrowser()) {
+          const dataUrl = out.toDataURL('image/png');
+          if (!dataUrl || dataUrl.indexOf('data:image') !== 0) throw new Error('toDataURL failed');
+          showExportPreviewModal(dataUrl, fileName);
+          showToast("이미지를 길게 눌러 저장하거나 공유/저장 버튼을 이용해 주세요.");
+          return;
+        }
+
         const blob = await new Promise((resolve) => out.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('toBlob failed');
         const url = URL.createObjectURL(blob);
@@ -2989,6 +3179,16 @@
 
     const saveImageBtnEl = document.getElementById('saveImageBtn');
     if (saveImageBtnEl) saveImageBtnEl.addEventListener('click', saveProfileImage);
+
+    // v4.34: 인앱 브라우저 이미지 미리보기 저장 모달 버튼 연결
+    const exportCloseXEl = document.getElementById('exportPreviewCloseX');
+    const exportCloseBtnEl = document.getElementById('exportPreviewCloseBtn');
+    const exportShareBtnEl = document.getElementById('exportPreviewShareBtn');
+    const exportOverlayEl = document.getElementById('exportPreviewOverlay');
+    if (exportCloseXEl) exportCloseXEl.addEventListener('click', closeExportPreviewModal);
+    if (exportCloseBtnEl) exportCloseBtnEl.addEventListener('click', closeExportPreviewModal);
+    if (exportShareBtnEl) exportShareBtnEl.addEventListener('click', shareExportPreviewImage);
+    if (exportOverlayEl) exportOverlayEl.addEventListener('click', (e) => { if (e.target === exportOverlayEl) closeExportPreviewModal(); });
 
   }
 
