@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.32", // 앱 버전
+      version: "v4.33", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.17.",
+          time: "10:45",
+          version: "v4.33",
+          desc: "• 단면 분석 팝업 UI 정리 — [이미지 저장] 버튼을 상태 배지 쪽에서 '단면 분석 결과' 제목 글자 바로 옆으로 이동\n• 모바일(좁은 화면)·PC(넓은 화면) 모두에서 제목·이미지 저장 버튼·상태 배지·닫기(✕) 버튼이 겹치거나 어색하게 줄바꿈되지 않도록 팝업 헤더 간격과 줄 배치 정돈(좁은 화면에서는 버튼·배지 글자 크기와 여백을 자동 축소)"
+        },
         {
           date: "2026.12.17.",
           time: "10:30",
@@ -837,6 +843,63 @@
 
     /* v4.30: 분석 팝업 */
     #los-popup { max-height: 82vh; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+
+    /* v4.33: 분석 팝업 헤더 정리 — '이미지 저장' 버튼을 제목 옆으로 이동 */
+    .los-popup-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      column-gap: 8px;
+      row-gap: 4px;
+      margin-bottom: 5px;
+    }
+    .los-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    .los-popup-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .los-popup-title + .btn-save-image { flex: 0 0 auto; }
+    .los-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+    .los-close-btn {
+      border: none;
+      background: none;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0 2px;
+      color: #333;
+      cursor: pointer;
+    }
+    .los-dist-info {
+      flex: 1 1 100%;
+      font-size: 10px;
+      color: #555;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 480px) {
+      .los-popup-header { column-gap: 6px; }
+      .los-title-row { gap: 6px; }
+      .los-popup-title { font-size: 11.5px; }
+      .los-title-row .btn-save-image { padding: 3px 7px; font-size: 9.5px; }
+      #los-status-badge { font-size: 9px; padding: 2px 5px; }
+      .los-header-actions { gap: 5px; }
+    }
   </style>
 </head>
 <body>
@@ -992,16 +1055,16 @@
 </div>
 
 <div id="los-popup">
-  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
-    <div>
-      <div style="font-size:12px; font-weight:bold; color:#333;">단면 분석 결과</div>
-      <div id="dist-info" style="font-size:10px; color:#555; margin-top:2px;">-</div>
-    </div>
-    <div style="display:flex; align-items:center; gap:8px;">
+  <div class="los-popup-header">
+    <div class="los-title-row">
+      <span class="los-popup-title">단면 분석 결과</span>
       <button id="saveImageBtn" class="btn-save-image" type="button">이미지 저장</button>
-      <span id="los-status-badge"></span>
-      <button onclick="closeProfilePopup()" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
     </div>
+    <div class="los-header-actions">
+      <span id="los-status-badge"></span>
+      <button class="los-close-btn" onclick="closeProfilePopup()" type="button" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <div id="dist-info" class="los-dist-info">-</div>
   </div>
   <!-- 전용 상세 정보 표시 바 및 C지점 해제 버튼 -->
   <div style="background:#f1f3f5; padding:6px 8px; border-radius:4px; margin-bottom:4px;">
