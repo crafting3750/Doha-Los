@@ -2289,7 +2289,9 @@
           const dt = anim.lastTs === null ? 16.67 : Math.min(100, Math.max(0, ts - anim.lastTs));
           anim.lastTs = ts;
           if (anim.targetPct > anim.displayPct) {
-            anim.displayPct = Math.min(anim.targetPct, anim.displayPct + dt * PROGRESS_RATE_PER_MS);
+            // 한 프레임에 최대 1%씩만 올려 표시 퍼센테이지가 1% 단위로 끊김 없이 이어지도록 함
+            const step = Math.min(dt * PROGRESS_RATE_PER_MS, 1);
+            anim.displayPct = Math.min(anim.targetPct, anim.displayPct + step);
           }
         }
         applyProgressDisplay();
