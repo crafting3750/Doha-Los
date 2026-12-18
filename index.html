@@ -924,6 +924,7 @@
       color: #555;
       line-height: 1.35;
       overflow-wrap: anywhere;
+      white-space: pre-line;
     }
     @media (max-width: 480px) {
       .los-popup-header { column-gap: 6px; }
@@ -2646,9 +2647,11 @@
       const stepMeters = (distMeters / Math.max(1, intervals)).toFixed(2);
 
       const settings = readAnalysisSettings();
-      const freqLabel = settings.useFresnel ? ` · 프레넬 60% ${settings.freqDisplay}` : '';
-      const curvatureLabel = settings.useCurvature ? ' · 곡률 보정 ON' : ' · 곡률 보정 OFF';
-      document.getElementById('dist-info').innerText = `거리: ${distKm} km / ${intervals.toLocaleString()}구간 (${stepMeters}m 간격)${freqLabel}${curvatureLabel}`;
+      const freqLabel = settings.useFresnel ? `프레넬 60% ${settings.freqDisplay}` : '';
+      const curvatureLabel = settings.useCurvature ? '곡률 보정 ON' : '곡률 보정 OFF';
+      const optionParts = [freqLabel, curvatureLabel].filter(Boolean);
+      const distLine = `거리: ${distKm} km / ${intervals.toLocaleString()}구간 (${stepMeters}m 간격)`;
+      document.getElementById('dist-info').innerText = optionParts.length ? `${distLine}\n${optionParts.join(' · ')}` : distLine;
       const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz, settings.useCurvature);
       const profileElevations = analysis.profileElevations;
       const isBlocked = analysis.isBlocked;
