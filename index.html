@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.40", // 앱 버전
+      version: "v4.41", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.18.",
+          time: "19:35",
+          version: "v4.41",
+          desc: "• [로딩 표시] 정밀 단면 분석(위성 지형 타일 DEM 직독) 시 로딩 화면에 수신 진행률(%)과 진행 바를 표시\n• 'AWS 위성 타일 수신 중... (완료 / 전체 타일 · N구간)' 형식으로 받은 타일 수와 전체 타일 수를 실시간 안내\n• 캐시에 있던 타일도 완료 개수에 정상 반영되어 0%~100%까지 표시되며, 분석 시작 시 이전 진행률은 0%로 초기화"
+        },
         {
           date: "2026.12.17.",
           time: "15:52",
@@ -494,7 +500,10 @@
     }
     .loader-spinner { border: 4px solid #f3f3f3; border-top: 4px solid #d9534f; border-radius: 50%; width: 32px; height: 32px; animation: spin 0.9s linear infinite; margin-bottom: 15px; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    .btn-stop { margin-top: 18px; padding: 8px 18px; background: #555; color: white; border: none; border-radius: 4px; font-size: 12px; }
+    #loading-percent { font-size: 26px; font-weight: 800; color: #fff; line-height: 1.1; margin-top: 12px; letter-spacing: 0.5px; font-variant-numeric: tabular-nums; }
+    #loading-progress { width: 200px; max-width: 60vw; height: 8px; background: #4a4a4a; border-radius: 999px; overflow: hidden; margin-top: 12px; }
+    #loading-progress-fill { width: 0%; height: 100%; background: #d9534f; border-radius: 999px; transition: width 0.15s ease-out; }
+    .btn-stop { margin-top: 20px; padding: 8px 18px; background: #555; color: white; border: none; border-radius: 4px; font-size: 12px; }
 
     #los-popup {
       display: none; position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
@@ -1060,7 +1069,9 @@
 <div id="loading-overlay">
   <div class="loader-spinner"></div>
   <div id="status-text" style="font-size: 14px; font-weight: bold;">위성 지형 타일(DEM) 직접 분석 중...</div>
-  <div id="sub-status" style="font-size: 11px; color: #bbb; margin-top: 6px;">(AWS Terrarium 고도 데이터 추출)</div>
+  <div id="loading-percent">0%</div>
+  <div id="loading-progress"><div id="loading-progress-fill"></div></div>
+  <div id="sub-status" style="font-size: 11px; color: #bbb; margin-top: 10px;">AWS 위성 타일 수신 중... (0 / 0 타일 · 0구간)</div>
   <button id="stopAnalysis" class="btn-stop">분석 취소</button>
 </div>
 
@@ -2164,7 +2175,7 @@
       return promise;
     }
 
-    async function fetchElevationFromDEM(points, distMeters) {
+    async function fetchElevationFromDEM(points, distMeters, onProgress) {
       const zoom = distMeters > 40000 ? 11 : 12;
       const pointCoords = points.map(p => latLngToTilePixel(p.lat, p.lng, zoom));
       const uniqueTiles = new Map();
@@ -2180,7 +2191,15 @@
         addTileForPixel(c.x0, c.y1);
         addTileForPixel(c.x1, c.y1);
       });
-      const loadedData = await Promise.all(Array.from(uniqueTiles.entries()).map(async ([key, t]) => [key, await loadDemTile(t.z, t.x, t.y)]));
+      const totalTiles = uniqueTiles.size;
+      let done = 0;
+      if (onProgress) onProgress(0, totalTiles);
+      const loadedData = await Promise.all(Array.from(uniqueTiles.entries()).map(async ([key, t]) => {
+        const data = await loadDemTile(t.z, t.x, t.y);
+        done += 1;
+        if (onProgress) onProgress(done, totalTiles);
+        return [key, data];
+      }));
       const tileDataMap = new Map(loadedData);
       const getElevAtPixel = (gx, gy) => {
         const tx = Math.floor(gx / 256);
@@ -2209,6 +2228,12 @@
       if (!aCoord || !bCoord) return showToast("A지점과 B지점을 먼저 지정하세요.");
       isCancelled = false;
       const overlay = document.getElementById('loading-overlay');
+      const percentEl = document.getElementById('loading-percent');
+      const progressFillEl = document.getElementById('loading-progress-fill');
+      const subStatusEl = document.getElementById('sub-status');
+      // 이전 분석의 100%가 잠깐 비치지 않도록 표시 직전에 초기화
+      percentEl.innerText = '0%';
+      progressFillEl.style.width = '0%';
       overlay.style.display = 'flex';
 
       if (losLine) map.removeLayer(losLine);
@@ -2217,7 +2242,15 @@
 
       const distanceMeters = aCoord.distanceTo(bCoord);
       const samples = Math.min(Math.max(10, Math.ceil(distanceMeters / 10)), 15000);
-      document.getElementById('sub-status').innerText = `AWS 위성 타일 수신 중... (${samples.toLocaleString()}구간)`;
+      subStatusEl.innerText = `AWS 위성 타일 수신 중... (0 / 0 타일 · ${samples.toLocaleString()}구간)`;
+
+      const onDemProgress = (done, totalTiles) => {
+        if (isCancelled) return;
+        const pct = totalTiles > 0 ? Math.round((done / totalTiles) * 100) : 100;
+        percentEl.innerText = `${pct}%`;
+        progressFillEl.style.width = `${pct}%`;
+        subStatusEl.innerText = `AWS 위성 타일 수신 중... (${done} / ${totalTiles} 타일 · ${samples.toLocaleString()}구간)`;
+      };
 
       const points = [];
       for(let i=0; i<=samples; i++) {
@@ -2225,7 +2258,7 @@
       }
 
       try {
-        const results = await fetchElevationFromDEM(points, distanceMeters);
+        const results = await fetchElevationFromDEM(points, distanceMeters, onDemProgress);
         if (isCancelled) return;
         overlay.style.display = 'none';
         cachedResults = results;
