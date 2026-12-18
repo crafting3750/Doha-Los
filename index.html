@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.41", // 앱 버전
+      version: "v4.42", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.19.",
+          time: "01:54",
+          version: "v4.42",
+          desc: "• [고급 옵션] 지구 곡률 보정(k=4/3) ON/OFF 토글 추가 — 고급 옵션에서 켜고 끌 수 있으며 기본값은 켜짐(ON)\n• 켜짐(ON): 기존처럼 4/3 유효지구반경 기반 곡률 보정을 적용해 장거리 구간 지형을 위로 볼록하게 반영\n• 꺼짐(OFF): 곡률 보정 없이 순수 지형 고도(DEM 표고) 그대로 단면 그래프·가시선/차폐·프레넬 판정·최대 차폐/최소 여유·A/B 앙각을 계산\n• 분석 후 고급 옵션에서 토글을 바꾸면 타일을 다시 받지 않고 결과 그래프·판정이 즉시 다시 계산되며, 단면 분석 결과 부제와 저장 이미지에도 곡률 보정 ON/OFF 여부를 표시"
+        },
         {
           date: "2026.12.18.",
           time: "19:35",
@@ -181,12 +187,12 @@
           desc: "'한국어 도로/지명: ON' 버튼을 누르면 도로 이름이나 지명 글자를 켰다 끌 수 있어요.\n위성 사진만 깔끔하게 보고 싶을 때 'OFF'로 바꾸면 좋아요."
         },
         {
-          title: "6. 고급 옵션 사용하기 (안테나 높이·프레넬 존)",
-          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수를 입력하세요.\n• 주파수 단위: 숫자 오른쪽 칸에서 MHz / GHz를 고를 수 있어요. 단위를 바꾸면 입력한 숫자가 자연스럽게 환산되고(예: 1200 MHz ↔ 1.2 GHz), 화면과 저장 이미지에도 고른 단위로 표시돼요. 기본값은 1200 MHz예요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정이 바로 바뀐답니다."
+          title: "6. 고급 옵션 사용하기 (안테나 높이·프레넬 존·지구 곡률)",
+          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수를 입력하세요.\n• 주파수 단위: 숫자 오른쪽 칸에서 MHz / GHz를 고를 수 있어요. 단위를 바꾸면 입력한 숫자가 자연스럽게 환산되고(예: 1200 MHz ↔ 1.2 GHz), 화면과 저장 이미지에도 고른 단위로 표시돼요. 기본값은 1200 MHz예요.\n• 지구 곡률 보정 (k=4/3): 체크되어 있으면 장거리 구간에서 지구가 둥근 정도(유효지구반경 4/3)를 지형 높이에 반영해 계산하고, 체크를 풀면 곡률 없이 입력된 지형 고도 그대로 계산해요. 기본값은 켜짐(ON)이에요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정이 바로 바뀐답니다."
         },
         {
           title: "7. 정밀 단면 분석(지형에 가리는지 확인하기)",
-          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요.\n• 방위·앙각: 그래프 아래 A 지점 / B 지점 정보에 A→B, B→A 방위각(진북 기준 0.0°~359.9°)과 앙각(지구 곡률 보정, +/− 소수 둘째 자리)이 함께 나와요.\n• 최대 차폐 / 최소 여유: 지형에 가려지면 가장 깊이 막힌 지점을 그래프 바닥에서 지형선까지 세로선과 빨간 점, '최대 차폐 -XX.Xm' 라벨로 표시해요. 뚫려 있으면 여유가 가장 적은 지점을 초록 점과 '최소 여유 +XX.Xm' 라벨로 표시하고, 아래 범례에서 어느 표시인지 확인할 수 있어요."
+          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요.\n• 방위·앙각: 그래프 아래 A 지점 / B 지점 정보에 A→B, B→A 방위각(진북 기준 0.0°~359.9°)과 앙각(지구 곡률 보정을 켠 경우 곡률 반영, +/− 소수 둘째 자리)이 함께 나와요.\n• 최대 차폐 / 최소 여유: 지형에 가려지면 가장 깊이 막힌 지점을 그래프 바닥에서 지형선까지 세로선과 빨간 점, '최대 차폐 -XX.Xm' 라벨로 표시해요. 뚫려 있으면 여유가 가장 적은 지점을 초록 점과 '최소 여유 +XX.Xm' 라벨로 표시하고, 아래 범례에서 어느 표시인지 확인할 수 있어요."
         },
         {
           title: "8. 그래프를 터치해서 중간 지점(C지점) 살펴보기",
@@ -1153,6 +1159,13 @@
             </select>
           </div>
         </div>
+        <div class="adv-row" style="margin-top:5px; justify-content:space-between;">
+          <label for="useCurvature" style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+            <input id="useCurvature" type="checkbox" checked style="width:auto; margin:0;">
+            <span>지구 곡률 보정 (k=4/3)</span>
+          </label>
+          <span id="curvatureStateBadge" style="font-size:8.5px; font-weight:bold; padding:1px 5px; border-radius:8px; background:#d4edda; color:#155724; border:1px solid #a3d9b1;">ON</span>
+        </div>
       </div>
     </div>
     <button id="checkLOS" class="btn-los">정밀 단면 분석 (DEM 직독)</button>
@@ -1449,28 +1462,28 @@
 
   // 해당 지점 기준 A→C / C→B 구간별 가시선 판정
   function computeSegmentVisibility(analysis, index) {
-    const curved = analysis.curvedElevations;
-    const N = curved.length;
+    const elevations = analysis.profileElevations;
+    const N = elevations.length;
     const startAnt = analysis.startAntElev;
     const endAnt = analysis.endAntElev;
     let blockedFromA = false;
     if (index > 0) {
-      const targetElev = curved[index];
+      const targetElev = elevations[index];
       for (let i = 1; i < index; i++) {
         const ratio = i / index;
         const lineElev = startAnt + (targetElev - startAnt) * ratio;
-        if (curved[i] > lineElev) { blockedFromA = true; break; }
+        if (elevations[i] > lineElev) { blockedFromA = true; break; }
       }
     }
     let blockedFromB = false;
     if (index < N - 1) {
       const totalSteps = (N - 1) - index;
-      const startElev = curved[index];
+      const startElev = elevations[index];
       for (let step = 1; step < totalSteps; step++) {
         const i = index + step;
         const ratio = step / totalSteps;
         const lineElev = startElev + (endAnt - startElev) * ratio;
-        if (curved[i] > lineElev) { blockedFromB = true; break; }
+        if (elevations[i] > lineElev) { blockedFromB = true; break; }
       }
     }
     return { blockedFromA, blockedFromB };
@@ -2375,28 +2388,33 @@
       const rawAntB = parseFloat(document.getElementById('antennaHeightB')?.value);
       const unit = readFreqUnit();
       const freqMhz = Math.min(100000, Math.max(0.001, getFresnelFreqMhz()));
+      const curvEl = document.getElementById('useCurvature');
       return {
         antennaHeightA: Number.isFinite(rawAntA) ? Math.max(0, rawAntA) : 10,
         antennaHeightB: Number.isFinite(rawAntB) ? Math.max(0, rawAntB) : 10,
         useFresnel: Boolean(document.getElementById('useFresnel')?.checked),
+        useCurvature: curvEl ? Boolean(curvEl.checked) : true,
         freqMhz,
         freqUnit: unit,
         freqDisplay: formatFreqInUnit(freqMhz, unit)
       };
     }
 
-    function computeProfileAnalysis(results, distMeters, antennaHeightStart, antennaHeightEnd, useFresnel, freqMhz) {
+    function computeProfileAnalysis(results, distMeters, antennaHeightStart, antennaHeightEnd, useFresnel, freqMhz, useCurvature = true) {
       const N = results.length;
       const intervals = Math.max(1, N - 1);
       const R_eff = 6371000 * (4 / 3);
-      const curvedElevations = results.map((r, i) => {
+      const profileElevations = results.map((r, i) => {
+        // v4.42: 고급 옵션 '지구 곡률 보정 (k=4/3)' 토글이 켜져 있을 때만 곡률 오프셋을 적용한다.
+        // 꺼져 있으면 순수 지형 고도(DEM 표고)를 그대로 사용한다.
+        if (!useCurvature) return r.elevation;
         const d1 = (i / intervals) * distMeters;
         // v4.40: 지구 곡률(k=4/3)은 두 지점 사이 지형을 위로 볼록하게 들어올린다(+).
         // 기존 '-' 부호는 지형을 오목하게 내려 장거리 가시선·차폐 판정이 반대로 나왔다.
         return r.elevation + ((d1 * (distMeters - d1)) / (2 * R_eff));
       });
-      const startAntElev = curvedElevations[0] + antennaHeightStart;
-      const endAntElev = curvedElevations[N - 1] + antennaHeightEnd;
+      const startAntElev = profileElevations[0] + antennaHeightStart;
+      const endAntElev = profileElevations[N - 1] + antennaHeightEnd;
       let isBlocked = false;
       let isFresnelBlocked = false;
       const fresnelLower = [];
@@ -2410,10 +2428,10 @@
       for (let i = 0; i < N; i++) {
         const ratio = i / intervals;
         const losElev = startAntElev + (endAntElev - startAntElev) * ratio;
-        const clearance = losElev - curvedElevations[i];
+        const clearance = losElev - profileElevations[i];
         if (i > 0 && i < N - 1) {
           if (clearance < minClearance) { minClearance = clearance; minClearanceIndex = i; }
-          if (curvedElevations[i] > losElev) isBlocked = true;
+          if (profileElevations[i] > losElev) isBlocked = true;
         }
         if (useFresnel && distMeters > 0) {
           const d1 = ratio * distMeters;
@@ -2424,9 +2442,9 @@
           fresnelLower.push(lower);
           fresnelUpper.push(upper);
           if (i > 0 && i < N - 1) {
-            const fc = lower - curvedElevations[i];
+            const fc = lower - profileElevations[i];
             if (fc < minFresnelClearance) { minFresnelClearance = fc; minFresnelIndex = i; }
-            if (curvedElevations[i] > lower) isFresnelBlocked = true;
+            if (profileElevations[i] > lower) isFresnelBlocked = true;
           }
         }
       }
@@ -2435,9 +2453,9 @@
 
       return {
         results, distMeters, N, intervals,
-        curvedElevations, startAntElev, endAntElev,
+        profileElevations, startAntElev, endAntElev,
         isBlocked, isFresnelBlocked,
-        useFresnel, freqMhz, fresnelLower, fresnelUpper, wavelength,
+        useFresnel, useCurvature, freqMhz, fresnelLower, fresnelUpper, wavelength,
         minClearance, minClearanceIndex, minFresnelClearance, minFresnelIndex
       };
     }
@@ -2452,8 +2470,8 @@
       const ctx = canvas.getContext('2d');
       const W = canvas.width;
       const H = canvas.height;
-      const curvedElevations = analysis.curvedElevations;
-      const N = curvedElevations.length;
+      const profileElevations = analysis.profileElevations;
+      const N = profileElevations.length;
       const startAntElev = analysis.startAntElev;
       const endAntElev = analysis.endAntElev;
       const useFresnel = analysis.useFresnel;
@@ -2462,9 +2480,9 @@
       const isBlocked = analysis.isBlocked;
 
       const maxE = (useFresnel && fresnelUpper.length === N)
-        ? Math.max(...curvedElevations, startAntElev, endAntElev, ...fresnelUpper) + 20
-        : Math.max(...curvedElevations, startAntElev, endAntElev) + 25;
-      const minE = Math.min(...curvedElevations) - 15;
+        ? Math.max(...profileElevations, startAntElev, endAntElev, ...fresnelUpper) + 20
+        : Math.max(...profileElevations, startAntElev, endAntElev) + 25;
+      const minE = Math.min(...profileElevations) - 15;
       const range = Math.max(maxE - minE, 20);
       const intervals = Math.max(1, N - 1);
       const xOf = (i) => (i / intervals) * W;
@@ -2474,7 +2492,7 @@
 
       ctx.beginPath();
       ctx.fillStyle = "rgba(40, 167, 69, 0.18)";
-      curvedElevations.forEach((e, i) => {
+      profileElevations.forEach((e, i) => {
         const x = xOf(i);
         const y = yOf(e);
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
@@ -2486,15 +2504,15 @@
       ctx.beginPath();
       ctx.strokeStyle = "#2e7d32";
       ctx.lineWidth = 2.5;
-      curvedElevations.forEach((e, i) => {
+      profileElevations.forEach((e, i) => {
         const x = xOf(i);
         const y = yOf(e);
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.stroke();
 
-      const terrainStartY = yOf(curvedElevations[0]);
-      const terrainEndY = yOf(curvedElevations[N - 1]);
+      const terrainStartY = yOf(profileElevations[0]);
+      const terrainEndY = yOf(profileElevations[N - 1]);
       const antennaStartY = yOf(startAntElev);
       const antennaEndY = yOf(endAntElev);
 
@@ -2555,7 +2573,7 @@
       const extremeIdx = analysis.minClearanceIndex;
       if (extremeIdx > 0 && extremeIdx < N - 1) {
         const exX = xOf(extremeIdx);
-        const exY = yOf(curvedElevations[extremeIdx]);
+        const exY = yOf(profileElevations[extremeIdx]);
         const exColor = isBlocked ? '#dc2626' : '#15803d';
         const exLabel = isBlocked
           ? `최대 차폐 -${Math.abs(Math.min(analysis.minClearance, 0)).toFixed(1)}m`
@@ -2629,11 +2647,10 @@
 
       const settings = readAnalysisSettings();
       const freqLabel = settings.useFresnel ? ` · 프레넬 60% ${settings.freqDisplay}` : '';
-      document.getElementById('dist-info').innerText = `거리: ${distKm} km / ${intervals.toLocaleString()}구간 (${stepMeters}m 간격)${freqLabel}`;
-      const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz);
-      const curvedElevations = analysis.curvedElevations;
-      const curvedElevA_Antenna = analysis.startAntElev;
-      const curvedElevB_Antenna = analysis.endAntElev;
+      const curvatureLabel = settings.useCurvature ? ' · 곡률 보정 ON' : ' · 곡률 보정 OFF';
+      document.getElementById('dist-info').innerText = `거리: ${distKm} km / ${intervals.toLocaleString()}구간 (${stepMeters}m 간격)${freqLabel}${curvatureLabel}`;
+      const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz, settings.useCurvature);
+      const profileElevations = analysis.profileElevations;
       const isBlocked = analysis.isBlocked;
       const isFresnelBlocked = analysis.isFresnelBlocked;
       const useFresnel = analysis.useFresnel;
@@ -2686,7 +2703,7 @@
         const r = results[activeIndex];
         const dFromA = (activeIndex / intervals) * distMeters;
         const dFromB = distMeters - dFromA;
-        const terrainY = yOf(curvedElevations[activeIndex]);
+        const terrainY = yOf(profileElevations[activeIndex]);
         const xPos = (activeIndex / intervals) * W;
 
         ctx.beginPath();
@@ -2799,7 +2816,7 @@
         const results = cachedResults;
         const distMeters = cachedDistMeters;
         const settings = readAnalysisSettings();
-        const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz);
+        const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz, settings.useCurvature);
         const status = getAnalysisStatusInfo(analysis);
 
         const kst = new Date(Date.now() + 9 * 3600 * 1000);
@@ -2883,7 +2900,8 @@
           : `프레넬 존 미사용 · ${settings.freqDisplay}`;
         ctx.fillStyle = '#475569';
         ctx.font = `500 17px ${FONT}`;
-        ctx.fillText(`${dateStr} · ${freqText} · 안테나 A ${settings.antennaHeightA}m / B ${settings.antennaHeightB}m`, PAD, 84);
+        const curvatureText = settings.useCurvature ? '지구 곡률 보정 ON(k=4/3)' : '지구 곡률 보정 OFF';
+        ctx.fillText(`${dateStr} · ${freqText} · ${curvatureText} · 안테나 A ${settings.antennaHeightA}m / B ${settings.antennaHeightB}m`, PAD, 84);
 
         // Status badge
         const badgeColors = {
@@ -3100,7 +3118,7 @@
           });
         };
 
-        // v4.32: A·B 방위각·앙각 (진북 기준, 지구 곡률 보정 안테나 끝 기준)
+        // v4.32: A·B 방위각·앙각 (진북 기준, 안테나 끝 기준)
         const azABimg = computeBearingDeg(aCoord, bCoord);
         const azBAimg = computeBearingDeg(bCoord, aCoord);
         const angABimg = Math.atan2(analysis.endAntElev - analysis.startAntElev, distMeters) * 180 / Math.PI;
@@ -3307,6 +3325,8 @@
     const antAInput = document.getElementById('antennaHeightA');
     const antBInput = document.getElementById('antennaHeightB');
     const useFresnelChk = document.getElementById('useFresnel');
+    const useCurvatureChk = document.getElementById('useCurvature');
+    const curvatureBadge = document.getElementById('curvatureStateBadge');
     const fresnelWrap = document.getElementById('fresnelFreqWrap');
     const fresnelFreqInput = document.getElementById('fresnelFreqMhz');
     const fresnelUnitSel = document.getElementById('fresnelFreqUnit');
@@ -3330,10 +3350,18 @@
       const aVal = Number.isFinite(parseFloat(antAInput?.value)) ? Math.max(0, parseFloat(antAInput.value)) : 10;
       const bVal = Number.isFinite(parseFloat(antBInput?.value)) ? Math.max(0, parseFloat(antBInput.value)) : 10;
       const fOn = Boolean(useFresnelChk?.checked);
+      const cOn = useCurvatureChk ? Boolean(useCurvatureChk.checked) : true;
       const unit = readFreqUnit();
       const fDisplay = formatFreqInUnit(getFresnelFreqMhz(), unit);
       if (fresnelWrap) fresnelWrap.style.display = fOn ? 'flex' : 'none';
-      if (advSummary) advSummary.innerText = fOn ? `${aVal}m / ${bVal}m · ${fDisplay}` : `${aVal}m / ${bVal}m`;
+      if (curvatureBadge) {
+        curvatureBadge.innerText = cOn ? 'ON' : 'OFF';
+        curvatureBadge.style.background = cOn ? '#d4edda' : '#e9ecef';
+        curvatureBadge.style.color = cOn ? '#155724' : '#555';
+        curvatureBadge.style.borderColor = cOn ? '#a3d9b1' : '#ced4da';
+      }
+      const baseSummary = fOn ? `${aVal}m / ${bVal}m · ${fDisplay}` : `${aVal}m / ${bVal}m`;
+      if (advSummary) advSummary.innerText = cOn ? baseSummary : `${baseSummary} · 곡률 OFF`;
       if (cachedResults) {
         drawProfile(persistentIndex);
       }
@@ -3346,7 +3374,7 @@
         if (advArrow) advArrow.innerText = isOpen ? '▸' : '▾';
       });
     }
-    [antAInput, antBInput, useFresnelChk, fresnelFreqInput].forEach((el) => {
+    [antAInput, antBInput, useFresnelChk, fresnelFreqInput, useCurvatureChk].forEach((el) => {
       if (el) {
         el.addEventListener('input', updateAdvancedSummaryAndRedraw);
         el.addEventListener('change', updateAdvancedSummaryAndRedraw);
