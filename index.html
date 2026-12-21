@@ -2144,9 +2144,12 @@
 
     function clearLosOverlay() {
       if (losLine) { map.removeLayer(losLine); losLine = null; }
-      clearMapLosOverlay();
-      clearPointC();
+      // 팝업을 먼저 숨겨 clearPointC()가 이전 결과로 drawProfile()을 다시 그려 지도 레이어를 되살리지 않게 한다
       document.getElementById('los-popup').style.display = 'none';
+      clearPointC();
+      clearMapLosOverlay();
+      cachedResults = null;
+      cachedDistMeters = 0;
     }
 
     closeProfilePopup = function() {
@@ -2501,9 +2504,11 @@
       overlay.style.display = 'flex';
       anim.rafId = requestAnimationFrame(progressTick);
 
-      if (losLine) map.removeLayer(losLine);
-      clearMapLosOverlay();
+      if (losLine) { map.removeLayer(losLine); losLine = null; }
+      // 이전 분석의 팝업·C지점·지도 오버레이를 먼저 완전히 지운 뒤 로딩용 점선을 그린다
+      document.getElementById('los-popup').style.display = 'none';
       clearPointC();
+      clearMapLosOverlay();
       losLine = L.polyline([aCoord, bCoord], {color:'cyan', weight:2, dashArray:'5,5'}).addTo(map);
 
       const distanceMeters = aCoord.distanceTo(bCoord);
