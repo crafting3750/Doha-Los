@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.42", // 앱 버전
+      version: "v4.50", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.21.",
+          time: "13:55",
+          version: "v4.50",
+          desc: "• [필요 최소 안테나 역산] 정밀 단면 분석 팝업의 요약 박스에 가시선 확보에 필요한 최소 안테나 높이를 자동으로 계산해 표시\n• 현재 A·B 안테나 높이에서 지형 차폐가 생길 때 A점만 올릴 경우 / B점만 올릴 경우 / A·B를 같은 높이로 함께 올릴 경우 각각 필요한 최소 높이(m)를 안내\n• 이미 가시선이 확보된 상태면 '가시선 확보됨 (현재 A / B 높이)'으로 표시하고, 프레넬 존(60%)이 켜진 상태에서 시계는 확보됐지만 프레넬 통로가 침범된 경우를 구분해 프레넬 60% 확보에 필요한 높이까지 안내\n• [지도 가시선 색상 구분] 정밀 단면 분석이 끝나면 지도 위 A–B 직선을 확보 구간은 초록색 실선, 차폐 구간은 빨간색 실선으로 나누어 표시\n• 차폐가 발생하면 가장 깊게 막힌 지점에 빨간 원형 경고 핀과 '최대 차폐 -X.Xm' 라벨을 지도에 표시\n• 안테나 높이·프레넬 존·지구 곡률 보정을 바꾸면 지도 위 색상선과 최대 차폐 핀도 즉시 갱신\n• [자유공간 경로손실(FSPL)] 총 거리와 주파수로 자유공간 경로손실(FSPL)을 계산해 팝업 요약 박스에 표시 (주파수를 바꾸면 즉시 갱신)\n• [이미지 저장] 저장 이미지의 지도에도 확보(초록)/차폐(빨강) 색상선과 최대 차폐 핀을 그리고, 핵심 지표에 '추천 최소 안테나'·'자유공간 손실' 줄을 추가"
+        },
         {
           date: "2026.12.19.",
           time: "01:55",
@@ -188,11 +194,11 @@
         },
         {
           title: "6. 고급 옵션 사용하기 (안테나 높이·프레넬 존·지구 곡률)",
-          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수를 입력하세요.\n• 주파수 단위: 숫자 오른쪽 칸에서 MHz / GHz를 고를 수 있어요. 단위를 바꾸면 입력한 숫자가 자연스럽게 환산되고(예: 1200 MHz ↔ 1.2 GHz), 화면과 저장 이미지에도 고른 단위로 표시돼요. 기본값은 1200 MHz예요.\n• 지구 곡률 보정 (k=4/3): 체크되어 있으면 장거리 구간에서 지구가 둥근 정도(유효지구반경 4/3)를 지형 높이에 반영해 계산하고, 체크를 풀면 곡률 없이 입력된 지형 고도 그대로 계산해요. 기본값은 켜짐(ON)이에요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정이 바로 바뀐답니다."
+          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수를 입력하세요.\n• 주파수 단위: 숫자 오른쪽 칸에서 MHz / GHz를 고를 수 있어요. 단위를 바꾸면 입력한 숫자가 자연스럽게 환산되고(예: 1200 MHz ↔ 1.2 GHz), 화면과 저장 이미지에도 고른 단위로 표시돼요. 기본값은 1200 MHz예요.\n• 지구 곡률 보정 (k=4/3): 체크되어 있으면 장거리 구간에서 지구가 둥근 정도(유효지구반경 4/3)를 지형 높이에 반영해 계산하고, 체크를 풀면 곡률 없이 입력된 지형 고도 그대로 계산해요. 기본값은 켜짐(ON)이에요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정, 지도 위 색상선·최대 차폐 핀, 필요 최소 안테나·자유공간 경로손실(FSPL) 값이 바로 다시 계산돼요."
         },
         {
           title: "7. 정밀 단면 분석(지형에 가리는지 확인하기)",
-          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요.\n• 방위·앙각: 그래프 아래 A 지점 / B 지점 정보에 A→B, B→A 방위각(진북 기준 0.0°~359.9°)과 앙각(지구 곡률 보정을 켠 경우 곡률 반영, +/− 소수 둘째 자리)이 함께 나와요.\n• 최대 차폐 / 최소 여유: 지형에 가려지면 가장 깊이 막힌 지점을 그래프 바닥에서 지형선까지 세로선과 빨간 점, '최대 차폐 -XX.Xm' 라벨로 표시해요. 뚫려 있으면 여유가 가장 적은 지점을 초록 점과 '최소 여유 +XX.Xm' 라벨로 표시하고, 아래 범례에서 어느 표시인지 확인할 수 있어요."
+          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요.\n• 방위·앙각: 그래프 아래 A 지점 / B 지점 정보에 A→B, B→A 방위각(진북 기준 0.0°~359.9°)과 앙각(지구 곡률 보정을 켠 경우 곡률 반영, +/− 소수 둘째 자리)이 함께 나와요.\n• 최대 차폐 / 최소 여유: 지형에 가려지면 가장 깊이 막힌 지점을 그래프 바닥에서 지형선까지 세로선과 빨간 점, '최대 차폐 -XX.Xm' 라벨로 표시해요. 뚫려 있으면 여유가 가장 적은 지점을 초록 점과 '최소 여유 +XX.Xm' 라벨로 표시하고, 아래 범례에서 어느 표시인지 확인할 수 있어요.\n• 필요 최소 안테나 역산: 결과 팝업의 파란 요약 박스에 '필요 최소 안테나'가 자동으로 계산돼요. 지금 안테나 높이로 지형에 가려진다면 A점만 높일 때, B점만 높일 때, A·B를 같은 높이로 함께 높일 때 각각 최소 몇 m가 필요한지 알려줘요. 이미 가시선이 뚫려 있으면 '가시선 확보됨 (현재 A / B 높이)'으로 표시하고, 프레넬 존(60%)을 켰을 때 시계는 뚫렸는데 전파 통로가 침범된 경우에는 둘을 구분해 안내하며 프레넬 60%까지 확보에 필요한 높이도 함께 알려줘요.\n• 지도 위 가시선 색상 구분: 분석이 끝나면 지도 위 A–B 직선이 확보된 구간은 초록색 실선, 지형에 가려진 구간은 빨간색 실선으로 나뉘어 그려져요. 차폐가 있으면 가장 깊게 막힌 지점에 빨간 원형 경고 핀과 '최대 차폐 -X.Xm' 라벨이 표시되고, 고급 옵션을 바꾸면 색상선과 핀도 바로 바뀌어요.\n• 자유공간 경로손실(FSPL): 두 지점 사이 거리와 주파수로 전파가 공기 중에서 얼마나 약해지는지(자유공간 경로손실, FSPL)를 dB 단위로 계산해 요약 박스에 함께 보여줘요. 공식은 32.44 + 20·log10(주파수 MHz) + 20·log10(거리 km)이며, 주파수를 바꾸면 즉시 다시 계산돼요."
         },
         {
           title: "8. 그래프를 터치해서 중간 지점(C지점) 살펴보기",
@@ -200,7 +206,7 @@
         },
         {
           title: "9. 분석 결과 이미지(PNG)로 저장하기",
-          desc: "정밀 단면 분석 팝업 오른쪽 위의 '이미지 저장' 버튼을 누르면 분석 결과를 한 장의 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 내려받아요.\n• 상단: 제목, 일시, 프레넬 설정(고른 단위 그대로 표시), 상태 배지(가시선 확보 / 차폐 발생)\n• 지도: A·B가 모두 들어오는 Esri 위성 지도 위에 A(빨강)·B(파랑) 마커, 연결선, 거리 라벨\n• 요약: Point A 카드(A→B 방위각·앙각), Point B 카드(B→A 방위각·앙각)에 MGRS·지표 고도·안테나 높이까지 함께 담기고, 오른쪽 핵심 지표 카드에 총 거리 · 최대 차폐 · 최소 여유 · 프레넬 존 · 지구 곡률 보정(적용/미적용) 다섯 줄이 들어가요.\n• C지점: 그래프에서 C지점을 선택해 둔 상태라면 그 아래 한 개의 박스에 C지점 MGRS·지표 고도·A에서/B에서 거리와 구간별 [확보]/[차폐] 판정이 함께 들어가고, 지도에도 C 마커가 표시돼요.\n• 하단: 지형 단면 그래프(최대 차폐/최소 여유 세로선·점, C지점 표시 포함)와 범례"
+          desc: "정밀 단면 분석 팝업 오른쪽 위의 '이미지 저장' 버튼을 누르면 분석 결과를 한 장의 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 내려받아요.\n• 상단: 제목, 일시, 프레넬 설정(고른 단위 그대로 표시), 상태 배지(가시선 확보 / 차폐 발생)\n• 지도: A·B가 모두 들어오는 Esri 위성 지도 위에 A(빨강)·B(파랑) 마커, 연결선, 거리 라벨이 들어가고, 연결선은 확보 구간은 초록색·차폐 구간은 빨간색 실선으로 그려지며 차폐가 있으면 최대 차폐 지점에 빨간 핀과 '최대 차폐 -X.Xm' 라벨이 함께 표시돼요.\n• 요약: Point A 카드(A→B 방위각·앙각), Point B 카드(B→A 방위각·앙각)에 MGRS·지표 고도·안테나 높이까지 함께 담기고, 오른쪽 핵심 지표 카드에 총 거리 · 최대 차폐 · 최소 여유 · 프레넬 존 · 지구 곡률 보정(적용/미적용) · 추천 최소 안테나 · 자유공간 손실(FSPL) 일곱 줄이 들어가요.\n• C지점: 그래프에서 C지점을 선택해 둔 상태라면 그 아래 한 개의 박스에 C지점 MGRS·지표 고도·A에서/B에서 거리와 구간별 [확보]/[차폐] 판정이 함께 들어가고, 지도에도 C 마커가 표시돼요.\n• 하단: 지형 단면 그래프(최대 차폐/최소 여유 세로선·점, C지점 표시 포함)와 범례"
         },
         {
           title: "10. 제어판 크기 조절하기",
@@ -522,6 +528,67 @@
     .status-clear { background: #d4edda; color: #155724; }
     .status-warn { background: #fff3cd; color: #856404; }
     .status-blocked { background: #f8d7da; color: #721c24; }
+
+    /* v4.50: 필요 최소 안테나 · 자유공간 경로손실(FSPL) 요약 박스 */
+    .los-summary-box {
+      margin: 0 0 6px 0;
+      padding: 7px 9px;
+      background: #eff7ff;
+      border: 1px solid #a5c8f5;
+      border-radius: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #1e3a5f;
+    }
+    .los-summary-antenna { font-weight: 700; color: #0b4a9e; }
+    .los-summary-title { font-weight: 800; color: #0b4a9e; }
+    .los-summary-title.los-summary-ok { color: #166534; }
+    .los-summary-sub { font-weight: 600; color: #3b5b82; }
+    .los-summary-warn { color: #b45309; font-weight: 800; }
+    .los-summary-body { margin-top: 1px; font-weight: 600; color: #1e3a5f; }
+    .los-summary-bullet { color: #2563eb; font-weight: 800; }
+    .los-summary-paren { color: #475569; font-weight: 600; }
+    .los-summary-fspl { margin-top: 2px; color: #0f5f6e; font-weight: 700; }
+    .los-summary-fspl b { color: #0b7285; }
+    @media (max-width: 480px) {
+      .los-summary-box { font-size: 10.5px; padding: 6px 8px; line-height: 1.45; }
+    }
+
+    /* v4.50: 지도 위 최대 차폐 경고 핀 + 라벨 */
+    .los-block-pin-icon { background: none; border: none; }
+    .los-block-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    .los-block-pin-dot {
+      position: absolute; left: -10px; top: -10px; width: 20px; height: 20px;
+      border-radius: 50%; background: #ef4444; border: 2.5px solid #ffffff;
+      box-sizing: border-box; color: #ffffff; font-weight: 900; font-size: 12px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.55), 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+    .los-block-pin-label {
+      position: absolute; left: 0; bottom: 16px; transform: translateX(-50%);
+      background: #b91c1c; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 800; line-height: 1.35;
+      white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* v4.50: 지도 위 가시선 색상 범례 */
+    #mapLosLegend {
+      display: none; position: fixed; top: 36px; right: 8px; z-index: 1000;
+      align-items: center; gap: 8px; padding: 4px 9px;
+      background: rgba(18, 22, 28, 0.78); color: #f1f3f5;
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+      pointer-events: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    #mapLosLegend span { display: inline-flex; align-items: center; gap: 4px; }
+    #mapLosLegend .lg-line { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+    #mapLosLegend .lg-pin { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ef4444; border: 1.5px solid #fff; box-sizing: border-box; }
+    @media (max-width: 480px) {
+      #mapLosLegend { font-size: 9px; gap: 6px; padding: 3px 7px; top: 34px; }
+    }
 
     /* 접이식 고급 옵션 */
     .adv-box { margin-bottom: 6px; border: 1px solid #dee2e6; border-radius: 4px; background: #f8f9fa; overflow: hidden; }
@@ -1177,6 +1244,11 @@
 
 <div id="map"></div>
 <div class="visitor-badge-float" id="visitorMapText">Today <b>...</b> &nbsp;·&nbsp; Total <b>...</b></div>
+<div id="mapLosLegend">
+  <span><i class="lg-line" style="background:#22c55e;"></i>확보</span>
+  <span><i class="lg-line" style="background:#ef4444;"></i>차폐</span>
+  <span><i class="lg-pin"></i>최대 차폐 핀</span>
+</div>
 
 <!-- 지도 상단 사용설명서 / 패치노트 패널 -->
 <div id="manual-panel">
@@ -1225,6 +1297,11 @@
       </div>
       <button id="clearCBtn" onclick="clearPointC()" class="btn-clear-c" style="display:none;">C지점 해제</button>
     </div>
+  </div>
+  <!-- v4.50: 필요 최소 안테나 · 자유공간 경로손실(FSPL) 요약 박스 -->
+  <div id="los-summary-box" class="los-summary-box">
+    <div id="los-summary-antenna" class="los-summary-antenna">-</div>
+    <div id="los-summary-fspl" class="los-summary-fspl">-</div>
   </div>
   <canvas id="los-canvas" width="1200" height="340"></canvas>
   <div id="main-profile-footer" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:4px 8px; font-size:10px; margin-top:4px; color:#555;">
@@ -1913,6 +1990,10 @@
     let markerA = null, markerB = null, markerGps = null, losLine = null, scrubMarker = null;
     let isCancelled = false;
     let cachedResults = null, cachedDistMeters = 0, persistentIndex = null;
+    // v4.50: 지도 위 가시선 색상 구간선·최대 차폐 핀 레이어 상태
+    let losOverlayGroup = null;
+    let lastMapOverlayKey = '';
+    let cachedResultsId = 0;
 
     // ===== v4.41: 로딩 진행률 부드러운 애니메이션 (requestAnimationFrame) =====
     let progressAnim = null;
@@ -1965,8 +2046,105 @@
       }
     };
 
+    function clearMapLosOverlay() {
+      if (losOverlayGroup) { map.removeLayer(losOverlayGroup); losOverlayGroup = null; }
+      lastMapOverlayKey = '';
+      const legend = document.getElementById('mapLosLegend');
+      if (legend) legend.style.display = 'none';
+    }
+
+    // ===== v4.50: 지도 위 가시선 확보(초록)/차폐(빨강) 색상 구간선 + 최대 차폐 핀 =====
+    function updateMapLosOverlay(analysis, overviewKey) {
+      if (!analysis || !aCoord || !bCoord) return;
+      if (losOverlayGroup && overviewKey === lastMapOverlayKey) return;
+      clearMapLosOverlay();
+      if (losLine) { map.removeLayer(losLine); losLine = null; }
+      lastMapOverlayKey = overviewKey;
+
+      const els = analysis.profileElevations;
+      const N = els ? els.length : 0;
+      if (!N || !analysis.results || analysis.results.length !== N) return;
+      const intervals = Math.max(1, N - 1);
+      const startAnt = analysis.startAntElev;
+      const endAnt = analysis.endAntElev;
+      const clearances = new Array(N);
+      for (let i = 0; i < N; i++) {
+        const t = i / intervals;
+        clearances[i] = startAnt + (endAnt - startAnt) * t - els[i];
+      }
+      const latLngAtIdx = (f) => {
+        const i0 = Math.max(0, Math.min(N - 1, Math.floor(f)));
+        const i1 = Math.min(N - 1, i0 + 1);
+        const fr = Math.max(0, Math.min(1, f - i0));
+        const r0 = analysis.results[i0];
+        const r1 = analysis.results[i1];
+        return [r0.lat + (r1.lat - r0.lat) * fr, r0.lng + (r1.lng - r0.lng) * fr];
+      };
+
+      const group = L.layerGroup().addTo(map);
+      losOverlayGroup = group;
+
+      // 위성 지도 위에서 잘 보이도록 어두운 테두리 적용
+      L.polyline([latLngAtIdx(0), latLngAtIdx(N - 1)], {
+        color: 'rgba(15,23,42,0.55)', weight: 7, opacity: 0.85, interactive: false, lineCap: 'round'
+      }).addTo(group);
+
+      // 샘플별 확보/차폐 여부로 구간을 나누고, 상태가 바뀌는 지점은 선형 보간으로 정확히 자온다
+      const runs = [];
+      let curBlocked = clearances[0] < 0;
+      let curPoints = [latLngAtIdx(0)];
+      for (let i = 1; i < N; i++) {
+        const prevC = clearances[i - 1];
+        const curC = clearances[i];
+        const prevBlocked = prevC < 0;
+        const thisBlocked = curC < 0;
+        if (prevBlocked === thisBlocked) {
+          curPoints.push(latLngAtIdx(i));
+        } else {
+          const denom = prevC - curC;
+          const frac = Math.abs(denom) > 1e-12 ? Math.max(0, Math.min(1, prevC / denom)) : 0.5;
+          const crossIdx = (i - 1) + frac;
+          const crossPt = latLngAtIdx(crossIdx);
+          curPoints.push(crossPt);
+          runs.push({ blocked: curBlocked, points: curPoints });
+          curBlocked = thisBlocked;
+          curPoints = [crossPt, latLngAtIdx(i)];
+        }
+      }
+      runs.push({ blocked: curBlocked, points: curPoints });
+
+      runs.forEach((run) => {
+        if (!run.points || run.points.length < 2) return;
+        L.polyline(run.points, {
+          color: run.blocked ? '#ef4444' : '#22c55e',
+          weight: 4, opacity: 0.95, interactive: false, lineCap: 'round', lineJoin: 'round'
+        }).addTo(group);
+      });
+
+      // 차폐가 있으면 최대 차폐 지점에 빨간 원형 경고 핀 + 라벨 표시
+      if (analysis.isBlocked) {
+        const idx = analysis.minClearanceIndex;
+        if (idx > 0 && idx < N - 1) {
+          const pt = analysis.results[idx];
+          const depth = Math.abs(Math.min(analysis.minClearance, 0));
+          const label = `최대 차폐 -${depth.toFixed(1)}m`;
+          const icon = L.divIcon({
+            className: 'los-block-pin-icon',
+            html: `<div class="los-block-pin"><div class="los-block-pin-label">${label}</div><div class="los-block-pin-dot">!</div></div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0]
+          });
+          L.marker([pt.lat, pt.lng], { icon, interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(group);
+        }
+      }
+
+      const legend = document.getElementById('mapLosLegend');
+      if (legend) legend.style.display = 'flex';
+    }
+
     function clearLosOverlay() {
       if (losLine) { map.removeLayer(losLine); losLine = null; }
+      clearMapLosOverlay();
       clearPointC();
       document.getElementById('los-popup').style.display = 'none';
     }
@@ -2324,6 +2502,7 @@
       anim.rafId = requestAnimationFrame(progressTick);
 
       if (losLine) map.removeLayer(losLine);
+      clearMapLosOverlay();
       clearPointC();
       losLine = L.polyline([aCoord, bCoord], {color:'cyan', weight:2, dashArray:'5,5'}).addTo(map);
 
@@ -2370,6 +2549,7 @@
         overlay.style.display = 'none';
         cachedResults = results;
         cachedDistMeters = distanceMeters;
+        cachedResultsId += 1;
 
         document.getElementById('label-elevation-a').innerText = `${Math.round(results[0].elevation)}m`;
         document.getElementById('label-elevation-b').innerText = `${Math.round(results[results.length - 1].elevation)}m`;
@@ -2459,6 +2639,100 @@
         useFresnel, useCurvature, freqMhz, fresnelLower, fresnelUpper, wavelength,
         minClearance, minClearanceIndex, minFresnelClearance, minFresnelIndex
       };
+    }
+
+    // ===== v4.50: 필요 최소 안테나 높이 역산 · 자유공간 경로손실(FSPL) =====
+    // 분석 결과(곡률 보정 반영된 profileElevations)를 바탕으로 가시선(LoS) 확보에 필요한
+    // A 단독 / B 단독 / A·B 동시(같은 높이 h) 최소 안테나 높이(m)를 선형 보간식으로 역산한다.
+    function computeMinAntennaHeights(analysis, includeFresnel = false) {
+      const els = analysis.profileElevations;
+      const N = els.length;
+      const intervals = Math.max(1, N - 1);
+      const eA = els[0];
+      const eB = els[N - 1];
+      const aA = Math.max(0, analysis.startAntElev - eA);
+      const aB = Math.max(0, analysis.endAntElev - eB);
+      const distMeters = analysis.distMeters;
+      const wavelength = analysis.wavelength;
+      let reqA = 0, reqB = 0, reqBoth = 0;
+      for (let i = 1; i < N - 1; i++) {
+        const t = i / intervals;
+        let target = els[i];
+        if (includeFresnel && analysis.useFresnel && distMeters > 0) {
+          const d1 = t * distMeters;
+          const d2 = distMeters - d1;
+          target += 0.6 * Math.sqrt((wavelength * d1 * d2) / distMeters);
+        }
+        // A 단독 상승 (B는 현재 높이 aB 고정)
+        const baseA = eA * (1 - t) + (eB + aB) * t;
+        const needA = (target - baseA) / (1 - t);
+        if (needA > reqA) reqA = needA;
+        // B 단독 상승 (A는 현재 높이 aA 고정)
+        const baseB = (eA + aA) * (1 - t) + eB * t;
+        const needB = (target - baseB) / t;
+        if (needB > reqB) reqB = needB;
+        // A·B 동일 높이 h로 동시 설정
+        const baseBoth = eA * (1 - t) + eB * t;
+        const needBoth = target - baseBoth;
+        if (needBoth > reqBoth) reqBoth = needBoth;
+      }
+      return {
+        aA, aB,
+        reqA: Math.max(0, reqA),
+        reqB: Math.max(0, reqB),
+        reqBoth: Math.max(0, reqBoth)
+      };
+    }
+
+    // 소수 첫째 자리로 올림해 표시값을 그대로 입력해도 가시선이 확보되도록 한다
+    function ceilTenth(v) {
+      return Math.ceil((Number(v) || 0) * 10 - 1e-7) / 10;
+    }
+
+    function formatMinAntValue(v) {
+      return `${ceilTenth(v).toFixed(1)}m`;
+    }
+
+    function computeFsplDb(freqMhz, distKm) {
+      if (!(freqMhz > 0) || !(distKm > 0)) return null;
+      return 32.44 + 20 * Math.log10(freqMhz) + 20 * Math.log10(distKm);
+    }
+
+    function getMinAntennaSummary(analysis) {
+      const los = computeMinAntennaHeights(analysis, false);
+      const needFresnel = Boolean(analysis.useFresnel && analysis.isFresnelBlocked);
+      const fres = needFresnel ? computeMinAntennaHeights(analysis, true) : null;
+      return { los, fres, needFresnel };
+    }
+
+    function updateLosSummaryBox(analysis, settings, distMeters) {
+      const summaryAnt = document.getElementById('los-summary-antenna');
+      const summaryFspl = document.getElementById('los-summary-fspl');
+      if (summaryAnt) {
+        const curH = `현재 A ${trimNumStr(settings.antennaHeightA, 2)}m / B ${trimNumStr(settings.antennaHeightB, 2)}m`;
+        const minInfo = getMinAntennaSummary(analysis);
+        if (analysis.isBlocked) {
+          const los = minInfo.los;
+          summaryAnt.innerHTML =
+            `<div class="los-summary-title">필요 최소 안테나 <span class="los-summary-sub">(${curH})</span></div>` +
+            `<div class="los-summary-body"><span class="los-summary-bullet">•</span> 가시선 확보: <b>A 단독 ${formatMinAntValue(los.reqA)}</b> 또는 <b>B 단독 ${formatMinAntValue(los.reqB)}</b> <span class="los-summary-paren">(동시 상승 시 각 ${formatMinAntValue(los.reqBoth)})</span></div>`;
+        } else if (minInfo.needFresnel && minInfo.fres) {
+          const fr = minInfo.fres;
+          summaryAnt.innerHTML =
+            `<div class="los-summary-title los-summary-ok">✓ 가시선 확보됨 <span class="los-summary-sub">(${curH})</span> <span class="los-summary-warn">· 프레넬 60% 침범</span></div>` +
+            `<div class="los-summary-body"><span class="los-summary-bullet">•</span> 프레넬 60% 확보: <b>A 단독 ${formatMinAntValue(fr.reqA)}</b> 또는 <b>B 단독 ${formatMinAntValue(fr.reqB)}</b> <span class="los-summary-paren">(동시 상승 시 각 ${formatMinAntValue(fr.reqBoth)})</span></div>`;
+        } else {
+          summaryAnt.innerHTML =
+            `<div class="los-summary-title los-summary-ok">✓ 가시선 확보됨 <span class="los-summary-sub">(${curH}${analysis.useFresnel ? ' · 프레넬 60% 확보' : ''})</span></div>`;
+        }
+      }
+      if (summaryFspl) {
+        const distKmNum = distMeters / 1000;
+        const fsplVal = computeFsplDb(settings.freqMhz, distKmNum);
+        summaryFspl.innerHTML = fsplVal === null
+          ? '자유공간 경로손실(FSPL): 계산 불가 (거리 0 km)'
+          : `자유공간 경로손실(FSPL): <b>${fsplVal.toFixed(1)} dB</b> <span class="los-summary-paren">(${distKmNum.toFixed(2)} km · ${settings.freqDisplay} 기준)</span>`;
+      }
     }
 
     function getAnalysisStatusInfo(a) {
@@ -2653,6 +2927,10 @@
       const distLine = `거리: ${distKm} km / ${intervals.toLocaleString()}구간 (${stepMeters}m 간격)`;
       document.getElementById('dist-info').innerText = optionParts.length ? `${distLine}\n${optionParts.join(' · ')}` : distLine;
       const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz, settings.useCurvature);
+      // v4.50: 지도 위 확보/차폐 색상선·최대 차폐 핀, 팝업 요약 박스(필요 최소 안테나 · FSPL) 갱신
+      const overviewKey = `${cachedResultsId}|${settings.antennaHeightA}|${settings.antennaHeightB}|${settings.useFresnel ? 1 : 0}|${settings.freqMhz}|${settings.useCurvature ? 1 : 0}`;
+      updateMapLosOverlay(analysis, overviewKey);
+      updateLosSummaryBox(analysis, settings, distMeters);
       const profileElevations = analysis.profileElevations;
       const isBlocked = analysis.isBlocked;
       const isFresnelBlocked = analysis.isFresnelBlocked;
@@ -2834,7 +3112,8 @@
         const headerH = 98;
         const mapX = PAD, mapY = headerH + 16, mapW = W - PAD * 2, mapH = 540;
         const cardsY = mapY + mapH + 18;
-        const cardH = 186;
+        // v4.50: 핵심 지표가 7줄(추천 최소 안테나·자유공간 손실 추가)로 늘어나 카드 높이를 조정
+        const cardH = 228;
         const gap = 12;
         const cardW = (mapW - gap * 2) / 3;
         // C지점이 선택된 상태면 요약 카드 아래에 C 정보 영역을 한 줄 더 넣는다
@@ -3018,22 +3297,59 @@
           ctx.textAlign = 'left';
         }
 
-        // A/B line + markers
+        // v4.50: A/B line — 확보 구간(초록) / 차폐 구간(빨강) 색상 구간선 + 최대 차폐 핀
         const pA = worldToCanvas(aCoord.lat, aCoord.lng);
         const pB = worldToCanvas(bCoord.lat, bCoord.lng);
         ctx.lineCap = 'round';
-        ctx.strokeStyle = 'rgba(17,24,39,0.85)';
-        ctx.lineWidth = 8;
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(17,24,39,0.75)';
+        ctx.lineWidth = 9;
         ctx.beginPath();
         ctx.moveTo(pA.x, pA.y);
         ctx.lineTo(pB.x, pB.y);
         ctx.stroke();
-        ctx.strokeStyle = '#ffd43b';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(pA.x, pA.y);
-        ctx.lineTo(pB.x, pB.y);
-        ctx.stroke();
+
+        const imgEls = analysis.profileElevations;
+        const imgN = imgEls.length;
+        const imgIntervals = Math.max(1, imgN - 1);
+        const imgClear = new Array(imgN);
+        for (let ii = 0; ii < imgN; ii++) {
+          const tt = ii / imgIntervals;
+          imgClear[ii] = analysis.startAntElev + (analysis.endAntElev - analysis.startAntElev) * tt - imgEls[ii];
+        }
+        const imgLinePt = (f) => ({ x: pA.x + (pB.x - pA.x) * f, y: pA.y + (pB.y - pA.y) * f });
+        const imgRuns = [];
+        {
+          let curBlocked = imgClear[0] < 0;
+          let curPts = [imgLinePt(0)];
+          for (let ii = 1; ii < imgN; ii++) {
+            const prevC = imgClear[ii - 1];
+            const curC = imgClear[ii];
+            const prevB = prevC < 0;
+            const thisB = curC < 0;
+            if (prevB === thisB) {
+              curPts.push(imgLinePt(ii / imgIntervals));
+            } else {
+              const denom = prevC - curC;
+              const frac = Math.abs(denom) > 1e-12 ? Math.max(0, Math.min(1, prevC / denom)) : 0.5;
+              const crossF = ((ii - 1) + frac) / imgIntervals;
+              const crossPt = imgLinePt(crossF);
+              curPts.push(crossPt);
+              imgRuns.push({ blocked: curBlocked, points: curPts });
+              curBlocked = thisB;
+              curPts = [crossPt, imgLinePt(ii / imgIntervals)];
+            }
+          }
+          imgRuns.push({ blocked: curBlocked, points: curPts });
+        }
+        imgRuns.forEach((run) => {
+          if (!run.points || run.points.length < 2) return;
+          ctx.strokeStyle = run.blocked ? '#ef4444' : '#22c55e';
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          run.points.forEach((pt, pi) => { if (pi === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+          ctx.stroke();
+        });
 
         const distLabel = distMeters >= 1000 ? `A↔B ${(distMeters / 1000).toFixed(2)} km` : `A↔B ${Math.round(distMeters)} m`;
         const midX = (pA.x + pB.x) / 2;
@@ -3060,6 +3376,52 @@
         ctx.textAlign = 'center';
         ctx.fillText(distLabel, lblX, lblY + 8);
         ctx.textAlign = 'left';
+
+        // v4.50: 최대 차폐 지점 빨간 원형 경고 핀 + '최대 차폐 -X.Xm' 라벨
+        if (analysis.isBlocked) {
+          const pinIdx = analysis.minClearanceIndex;
+          if (pinIdx > 0 && pinIdx < imgN - 1) {
+            const pinPt = imgLinePt(pinIdx / imgIntervals);
+            const pinDepth = Math.abs(Math.min(analysis.minClearance, 0));
+            const pinLabel = `최대 차폐 -${pinDepth.toFixed(1)}m`;
+            ctx.beginPath();
+            ctx.fillStyle = '#ef4444';
+            ctx.arc(pinPt.x, pinPt.y, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 17px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('!', pinPt.x, pinPt.y + 6);
+            ctx.textAlign = 'left';
+
+            ctx.font = `800 19px ${FONT}`;
+            const pinTw = ctx.measureText(pinLabel).width;
+            const pinBoxW = pinTw + 24;
+            const pinBoxH = 36;
+            const clampBoxX = (bx) => Math.max(mapX + 8, Math.min(mapX + mapW - pinBoxW - 8, bx));
+            const clampBoxY = (by) => Math.max(mapY + 8, Math.min(mapY + mapH - pinBoxH - 8, by));
+            const boxesOverlap = (ax, ay, aw, ah, bx, by, bw, bh) => ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+            let pinBoxX = clampBoxX(pinPt.x - pinBoxW / 2);
+            let pinBoxY = clampBoxY(pinPt.y - 13 - 8 - pinBoxH);
+            if (boxesOverlap(pinBoxX, pinBoxY, pinBoxW, pinBoxH, lblX - distBoxW / 2, lblY - distBoxH / 2, distBoxW, distBoxH)) {
+              pinBoxY = clampBoxY(pinPt.y + 13 + 8);
+            }
+            roundRectPath(ctx, pinBoxX, pinBoxY, pinBoxW, pinBoxH, 8);
+            ctx.fillStyle = '#b91c1c';
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 19px ${FONT}`;
+            ctx.textAlign = 'center';
+            ctx.fillText(pinLabel, pinBoxX + pinBoxW / 2, pinBoxY + 25);
+            ctx.textAlign = 'left';
+          }
+        }
 
         const drawMarker = (p, color, letter) => {
           ctx.beginPath();
@@ -3108,12 +3470,19 @@
           ctx.font = `800 18px ${FONT}`;
           ctx.fillText(title, x + 18, cardsY + 30);
           let yy = cardsY + 56;
-          rows.forEach(([label, value]) => {
+          rows.forEach(([label, value, valueColor]) => {
             ctx.fillStyle = '#64748b';
             ctx.font = `500 14px ${FONT}`;
             ctx.fillText(label, x + 18, yy);
-            ctx.fillStyle = '#111827';
-            ctx.font = `700 16px ${FONT}`;
+            const labelW = ctx.measureText(label).width;
+            const availV = Math.max(60, cardW - (18 + labelW + 10) - 16);
+            let vfs = 16;
+            ctx.font = `700 ${vfs}px ${FONT}`;
+            while (ctx.measureText(String(value)).width > availV && vfs > 10) {
+              vfs -= 0.5;
+              ctx.font = `700 ${vfs}px ${FONT}`;
+            }
+            ctx.fillStyle = valueColor || '#111827';
             ctx.textAlign = 'right';
             ctx.fillText(String(value), x + cardW - 16, yy);
             ctx.textAlign = 'left';
@@ -3163,6 +3532,19 @@
         }
         // v4.42: 프레넬 존 바로 아래에 지구 곡률 보정 적용/미적용 상태 표시
         metricsRows.push(['지구 곡률 보정', analysis.useCurvature ? '적용' : '미적용']);
+        // v4.50: 추천 최소 안테나 · 자유공간 손실(FSPL) 행 추가
+        const minAntInfoImg = getMinAntennaSummary(analysis);
+        let minAntTextImg;
+        if (analysis.isBlocked) {
+          minAntTextImg = `A ${formatMinAntValue(minAntInfoImg.los.reqA)} / B ${formatMinAntValue(minAntInfoImg.los.reqB)} (동시 ${formatMinAntValue(minAntInfoImg.los.reqBoth)})`;
+        } else if (minAntInfoImg.needFresnel && minAntInfoImg.fres) {
+          minAntTextImg = `A ${formatMinAntValue(minAntInfoImg.fres.reqA)} / B ${formatMinAntValue(minAntInfoImg.fres.reqB)} (동시 ${formatMinAntValue(minAntInfoImg.fres.reqBoth)})`;
+        } else {
+          minAntTextImg = '불필요 (현재 높이로 확보)';
+        }
+        metricsRows.push(['추천 최소 안테나', minAntTextImg, '#1d4ed8']);
+        const fsplImg = computeFsplDb(settings.freqMhz, distMeters / 1000);
+        metricsRows.push(['자유공간 손실', fsplImg === null ? '계산 불가' : `${fsplImg.toFixed(1)} dB (FSPL)`, '#0f766e']);
         drawCard(PAD + (cardW + gap) * 2, '핵심 지표', '#2e7d32', metricsRows);
 
         // C지점 정보 영역 (C지점을 선택한 상태로 저장할 때만) — 겹치지 않는 단일 박스
