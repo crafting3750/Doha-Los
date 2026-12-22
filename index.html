@@ -200,11 +200,11 @@
         },
         {
           title: "6. 고급 옵션 사용하기 (안테나 높이·프레넬 존·지구 곡률)",
-          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 10m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수를 입력하세요.\n• 주파수 단위: 숫자 오른쪽 칸에서 MHz / GHz를 고를 수 있어요. 단위를 바꾸면 입력한 숫자가 자연스럽게 환산되고(예: 1200 MHz ↔ 1.2 GHz), 화면과 저장 이미지에도 고른 단위로 표시돼요. 기본값은 1200 MHz예요.\n• 지구 곡률 보정 (k=4/3): 체크되어 있으면 장거리 구간에서 지구가 둥근 정도(유효지구반경 4/3)를 지형 높이에 반영해 계산하고, 체크를 풀면 곡률 없이 입력된 지형 고도 그대로 계산해요. 기본값은 켜짐(ON)이에요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정, 지도 위 색상선·최대 차폐 핀, 필요 최소 안테나·자유공간 경로손실(FSPL) 값이 바로 다시 계산돼요."
+          desc: "빨간색 분석 버튼 위의 '고급 옵션'을 누르면 설정창이 열려요.\n• 안테나 높이: A지점과 B지점의 마스트 높이(m)를 각각 원하는 값으로 바꿀 수 있어요. (기본값 1m)\n• 프레넬 존(60%): 전파가 퍼져 나가는 통로까지 같이 확인하고 싶을 때 체크한 뒤 사용할 주파수를 입력하세요.\n• 주파수 단위: 숫자 오른쪽 칸에서 MHz / GHz를 고를 수 있어요. 단위를 바꾸면 입력한 숫자가 자연스럽게 환산되고(예: 1200 MHz ↔ 1.2 GHz), 화면과 저장 이미지에도 고른 단위로 표시돼요. 기본값은 1200 MHz예요.\n• 지구 곡률 보정 (k=4/3): 체크되어 있으면 장거리 구간에서 지구가 둥근 정도(유효지구반경 4/3)를 지형 높이에 반영해 계산하고, 체크를 풀면 곡률 없이 입력된 지형 고도 그대로 계산해요. 기본값은 켜짐(ON)이에요.\n• 실시간 반영: 분석이 끝난 뒤 값을 바꿔도 타일을 다시 받지 않고 그래프와 판정, 지도 위 색상선·최대 차폐 핀, 필요 최소 안테나·자유공간 경로손실(FSPL) 값이 바로 다시 계산돼요."
         },
         {
           title: "7. 정밀 단면 분석(지형에 가리는지 확인하기)",
-          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 10m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요.\n• 방위·앙각: 그래프 아래 A 지점 / B 지점 정보에 A→B, B→A 방위각(진북 기준 0.0°~359.9°)과 앙각(지구 곡률 보정을 켠 경우 곡률 반영, +/− 소수 둘째 자리)이 함께 나와요.\n• 최대 차폐 / 최소 여유: 지형에 가려지면 가장 깊이 막힌 지점을 그래프 바닥에서 지형선까지 세로선과 빨간 점, '최대 차폐 -XX.Xm' 라벨로 표시해요. 뚫려 있으면 여유가 가장 적은 지점을 초록 점과 '최소 여유 +XX.Xm' 라벨로 표시하고, 아래 범례에서 어느 표시인지 확인할 수 있어요.\n• 필요 최소 안테나 역산: 결과 팝업의 파란 요약 박스에 '필요 최소 안테나'가 자동으로 계산돼요. 지금 안테나 높이로 지형에 가려진다면 A점만 높일 때, B점만 높일 때, A·B를 같은 높이로 함께 높일 때 각각 최소 몇 m가 필요한지 알려줘요. 이미 가시선이 뚫려 있으면 '가시선 확보됨 (현재 A / B 높이)'으로 표시하고, 프레넬 존(60%)을 켰을 때 시계는 뚫렸는데 전파 통로가 침범된 경우에는 둘을 구분해 안내하며 프레넬 60%까지 확보에 필요한 높이도 함께 알려줘요.\n• 지도 위 가시선 색상 구분: 분석이 끝나면 지도 위 A–B 직선이 확보된 구간은 초록색 실선, 지형에 가려진 구간은 빨간색 실선으로 나뉘어 그려져요. 차폐가 있으면 가장 깊게 막힌 지점에 빨간 원형 경고 핀과 '최대 차폐 -X.Xm' 라벨이 표시되고, 고급 옵션을 바꾸면 색상선과 핀도 바로 바뀌어요.\n• 자유공간 경로손실(FSPL): 두 지점 사이 거리와 주파수로 전파가 공기 중에서 얼마나 약해지는지(자유공간 경로손실, FSPL)를 dB 단위로 계산해 요약 박스에 함께 보여줘요. 공식은 32.44 + 20·log10(주파수 MHz) + 20·log10(거리 km)이며, 주파수를 바꾸면 즉시 다시 계산돼요."
+          desc: "A지점과 B지점을 모두 정한 뒤 빨간색 '정밀 단면 분석 (DEM 직독)' 버튼을 누르세요.\n잠시 기다리면 아래에 땅의 높낮이 그래프가 떠요.\n설정한 안테나 높이(기본 1m) 기준으로 길이 뚫렸는지('통신/시계 확보'), 지형에 막혔는지('시계 차폐') 알려줘요.\n프레넬 존을 켠 상태에서는 직선 가시선이 뚫렸더라도 전파 통로가 걸리면 '시계 확보 / 프레넬 침범'으로 안내해 줘요.\n• 방위·앙각: 그래프 아래 A 지점 / B 지점 정보에 A→B, B→A 방위각(진북 기준 0.0°~359.9°)과 앙각(지구 곡률 보정을 켠 경우 곡률 반영, +/− 소수 둘째 자리)이 함께 나와요.\n• 최대 차폐 / 최소 여유: 지형에 가려지면 가장 깊이 막힌 지점을 그래프 바닥에서 지형선까지 세로선과 빨간 점, '최대 차폐 -XX.Xm' 라벨로 표시해요. 뚫려 있으면 여유가 가장 적은 지점을 초록 점과 '최소 여유 +XX.Xm' 라벨로 표시하고, 아래 범례에서 어느 표시인지 확인할 수 있어요.\n• 필요 최소 안테나 역산: 결과 팝업의 파란 요약 박스에 '필요 최소 안테나'가 자동으로 계산돼요. 지금 안테나 높이로 지형에 가려진다면 A점만 높일 때, B점만 높일 때, A·B를 같은 높이로 함께 높일 때 각각 최소 몇 m가 필요한지 알려줘요. 이미 가시선이 뚫려 있으면 '가시선 확보됨 (현재 A / B 높이)'으로 표시하고, 프레넬 존(60%)을 켰을 때 시계는 뚫렸는데 전파 통로가 침범된 경우에는 둘을 구분해 안내하며 프레넬 60%까지 확보에 필요한 높이도 함께 알려줘요.\n• 지도 위 가시선 색상 구분: 분석이 끝나면 지도 위 A–B 직선이 확보된 구간은 초록색 실선, 지형에 가려진 구간은 빨간색 실선으로 나뉘어 그려져요. 차폐가 있으면 가장 깊게 막힌 지점에 빨간 원형 경고 핀과 '최대 차폐 -X.Xm' 라벨이 표시되고, 고급 옵션을 바꾸면 색상선과 핀도 바로 바뀌어요.\n• 자유공간 경로손실(FSPL): 두 지점 사이 거리와 주파수로 전파가 공기 중에서 얼마나 약해지는지(자유공간 경로손실, FSPL)를 dB 단위로 계산해 요약 박스에 함께 보여줘요. 공식은 32.44 + 20·log10(주파수 MHz) + 20·log10(거리 km)이며, 주파수를 바꾸면 즉시 다시 계산돼요."
         },
         {
           title: "8. 그래프를 터치해서 중간 지점(C지점) 살펴보기",
@@ -1253,14 +1253,14 @@
     <button id="toggleRoadLayer" style="width:100%; margin-bottom:6px; background:#f0f4f8; color:#0056b3; border-color:#0056b3; font-weight:bold;">한국어 도로/지명: ON</button>
     <div class="adv-box">
       <button type="button" id="toggleAdvancedBtn" class="adv-toggle">
-        <span id="advArrow">▸</span> 고급 옵션 <span id="advSummary" style="color:#666; font-weight:normal; margin-left:auto;">10m / 10m</span>
+        <span id="advArrow">▸</span> 고급 옵션 <span id="advSummary" style="color:#666; font-weight:normal; margin-left:auto;">1m / 1m</span>
       </button>
       <div id="advancedPanel" class="adv-body" style="display:none;">
         <div class="adv-row">
           <label for="antennaHeightA">A 높이(m)</label>
-          <input id="antennaHeightA" type="number" min="0" max="500" step="0.5" value="10">
+          <input id="antennaHeightA" type="number" min="0" max="500" step="0.5" value="1">
           <label for="antennaHeightB" style="margin-left:4px;">B 높이(m)</label>
-          <input id="antennaHeightB" type="number" min="0" max="500" step="0.5" value="10">
+          <input id="antennaHeightB" type="number" min="0" max="500" step="0.5" value="1">
         </div>
         <div class="adv-row" style="margin-top:5px; justify-content:space-between;">
           <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
@@ -2628,8 +2628,8 @@
       const freqMhz = Math.min(100000, Math.max(0.001, getFresnelFreqMhz()));
       const curvEl = document.getElementById('useCurvature');
       return {
-        antennaHeightA: Number.isFinite(rawAntA) ? Math.max(0, rawAntA) : 10,
-        antennaHeightB: Number.isFinite(rawAntB) ? Math.max(0, rawAntB) : 10,
+        antennaHeightA: Number.isFinite(rawAntA) ? Math.max(0, rawAntA) : 1,
+        antennaHeightB: Number.isFinite(rawAntB) ? Math.max(0, rawAntB) : 1,
         useFresnel: Boolean(document.getElementById('useFresnel')?.checked),
         useCurvature: curvEl ? Boolean(curvEl.checked) : true,
         freqMhz,
@@ -3986,8 +3986,8 @@
     }
 
     function updateAdvancedSummaryAndRedraw() {
-      const aVal = Number.isFinite(parseFloat(antAInput?.value)) ? Math.max(0, parseFloat(antAInput.value)) : 10;
-      const bVal = Number.isFinite(parseFloat(antBInput?.value)) ? Math.max(0, parseFloat(antBInput.value)) : 10;
+      const aVal = Number.isFinite(parseFloat(antAInput?.value)) ? Math.max(0, parseFloat(antAInput.value)) : 1;
+      const bVal = Number.isFinite(parseFloat(antBInput?.value)) ? Math.max(0, parseFloat(antBInput.value)) : 1;
       const fOn = Boolean(useFresnelChk?.checked);
       const cOn = useCurvatureChk ? Boolean(useCurvatureChk.checked) : true;
       const unit = readFreqUnit();
