@@ -12,7 +12,7 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.50", // 앱 버전
+      version: "v4.51", // 앱 버전
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +23,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.22.",
+          time: "17:31",
+          version: "v4.51",
+          desc: "• [이미지 저장] Point A / B 사용자 지점명 입력 및 표시 기능 추가 — '이미지 미리보기 저장' 창 위쪽에 A 지점명·B 지점명 입력칸(선택, 최대 16자)을 추가\n• 지점명을 입력하면 미리보기 이미지가 실시간으로 다시 그려지고, 요약 카드의 Point A·B 제목 오른쪽에 각각 빨간색·파란색 배지로 표시\n• 저장 이미지 지도 위 A·B 마커 옆에도 흰색 알약 라벨(빨강/파랑 테두리)로 지점명을 표시하며, 지도 가장자리·A↔B 거리 라벨·최대 차폐 핀과 겹치지 않도록 좌/우 위치를 자동으로 조정\n• 지점명을 비워 두면 기존처럼 Point A / Point B 기본 표시만 나오고, A·B 좌표를 바꾸면 입력값은 자동으로 초기화"
+        },
         {
           date: "2026.12.21.",
           time: "13:55",
@@ -206,7 +212,7 @@
         },
         {
           title: "9. 분석 결과 이미지(PNG)로 저장하기",
-          desc: "정밀 단면 분석 팝업 오른쪽 위의 '이미지 저장' 버튼을 누르면 분석 결과를 한 장의 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 내려받아요.\n• 상단: 제목, 일시, 프레넬 설정(고른 단위 그대로 표시), 상태 배지(가시선 확보 / 차폐 발생)\n• 지도: A·B가 모두 들어오는 Esri 위성 지도 위에 A(빨강)·B(파랑) 마커, 연결선, 거리 라벨이 들어가고, 연결선은 확보 구간은 초록색·차폐 구간은 빨간색 실선으로 그려지며 차폐가 있으면 최대 차폐 지점에 빨간 핀과 '최대 차폐 -X.Xm' 라벨이 함께 표시돼요.\n• 요약: Point A 카드(A→B 방위각·앙각), Point B 카드(B→A 방위각·앙각)에 MGRS·지표 고도·안테나 높이까지 함께 담기고, 오른쪽 핵심 지표 카드에 총 거리 · 최대 차폐 · 최소 여유 · 프레넬 존 · 지구 곡률 보정(적용/미적용) · 추천 최소 안테나 · 자유공간 손실(FSPL) 일곱 줄이 들어가요.\n• C지점: 그래프에서 C지점을 선택해 둔 상태라면 그 아래 한 개의 박스에 C지점 MGRS·지표 고도·A에서/B에서 거리와 구간별 [확보]/[차폐] 판정이 함께 들어가고, 지도에도 C 마커가 표시돼요.\n• 하단: 지형 단면 그래프(최대 차폐/최소 여유 세로선·점, C지점 표시 포함)와 범례"
+          desc: "정밀 단면 분석 팝업 오른쪽 위의 '이미지 저장' 버튼을 누르면 분석 결과를 한 장의 PNG 파일(DohaLoS_YYYYMMDD_HHMM.png)로 내려받아요.\n• 상단: 제목, 일시, 프레넬 설정(고른 단위 그대로 표시), 상태 배지(가시선 확보 / 차폐 발생)\n• 지도: A·B가 모두 들어오는 Esri 위성 지도 위에 A(빨강)·B(파랑) 마커, 연결선, 거리 라벨이 들어가고, 연결선은 확보 구간은 초록색·차폐 구간은 빨간색 실선으로 그려지며 차폐가 있으면 최대 차폐 지점에 빨간 핀과 '최대 차폐 -X.Xm' 라벨이 함께 표시돼요.\n• 요약: Point A 카드(A→B 방위각·앙각), Point B 카드(B→A 방위각·앙각)에 MGRS·지표 고도·안테나 높이까지 함께 담기고, 오른쪽 핵심 지표 카드에 총 거리 · 최대 차폐 · 최소 여유 · 프레넬 존 · 지구 곡률 보정(적용/미적용) · 추천 최소 안테나 · 자유공간 손실(FSPL) 일곱 줄이 들어가요.\n• C지점: 그래프에서 C지점을 선택해 둔 상태라면 그 아래 한 개의 박스에 C지점 MGRS·지표 고도·A에서/B에서 거리와 구간별 [확보]/[차폐] 판정이 함께 들어가고, 지도에도 C 마커가 표시돼요.\n• 하단: 지형 단면 그래프(최대 차폐/최소 여유 세로선·점, C지점 표시 포함)와 범례\n• 지점명 입력(선택): '이미지 미리보기 저장' 창 위쪽의 A 지점명·B 지점명 칸(최대 16자)에 이름을 적으면(예: 통신소, 325고지) 요약 카드의 Point A·B 옆과 지도 마커 옆에 그 이름이 함께 표시돼요. 입력하는 동안 미리보기가 바로 바뀌고, 비워 두면 기존처럼 Point A / Point B로만 표시돼요."
         },
         {
           title: "10. 제어판 크기 조절하기",
@@ -1050,6 +1056,41 @@
       color: #4b5563;
       cursor: pointer;
     }
+    .export-preview-names {
+      padding: 9px 14px 2px;
+      flex-shrink: 0;
+    }
+    .export-preview-names-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .export-preview-names-row {
+      display: flex;
+      gap: 8px;
+    }
+    .export-point-name {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+      background: #ffffff;
+      box-sizing: border-box;
+      outline: none;
+    }
+    .export-point-name.input-a { border-color: #e03131; background: #fff8f8; }
+    .export-point-name.input-b { border-color: #1c7ed6; background: #f6faff; }
+    .export-point-name::placeholder { color: #94a3b8; font-weight: 500; }
+    .export-point-name.input-a:focus { box-shadow: 0 0 0 2px rgba(224, 49, 49, 0.18); }
+    .export-point-name.input-b:focus { box-shadow: 0 0 0 2px rgba(28, 126, 214, 0.18); }
     .export-preview-body {
       padding: 12px 14px 4px;
       overflow-y: auto;
@@ -1129,6 +1170,13 @@
     <div class="export-preview-header">
       <div class="export-preview-title" id="exportPreviewTitle">이미지 미리보기 저장</div>
       <button type="button" id="exportPreviewCloseX" class="export-preview-close-x" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <div class="export-preview-names">
+      <div class="export-preview-names-hint">지점명 입력 (선택 · 비우면 기본 표시)</div>
+      <div class="export-preview-names-row">
+        <input type="text" id="exportPointNameA" class="export-point-name input-a" placeholder="A 지점명 (선택)" maxlength="16" autocomplete="off" aria-label="A 지점명 (선택)" />
+        <input type="text" id="exportPointNameB" class="export-point-name input-b" placeholder="B 지점명 (선택)" maxlength="16" autocomplete="off" aria-label="B 지점명 (선택)" />
+      </div>
     </div>
     <div class="export-preview-body">
       <img id="exportPreviewImg" alt="Doha LoS 단면 분석 결과 이미지" />
@@ -1355,6 +1403,8 @@
   let exportPreviewDataUrl = '';
   let exportPreviewFileName = 'DohaLoS.png';
   let exportPreviewFile = null;
+  let flushExportNameRedraw = null; // v4.51: 공유/저장 직전 대기 중인 지점명 재렌더를 즉시 반영
+  let lastExportNameKey = ''; // v4.51: 마지막으로 미리보기에 그린 지점명 조합
 
   function dataUrlToFile(dataUrl, fileName) {
     const parts = String(dataUrl || '').split(',');
@@ -1413,6 +1463,8 @@
   }
 
   async function shareExportPreviewImage() {
+    // v4.51: 입력 직후(디바운스 대기 중)라도 최신 지점명이 저장 이미지에 반영되게 한다
+    try { if (typeof flushExportNameRedraw === 'function') flushExportNameRedraw(); } catch (e) {}
     if (!exportPreviewDataUrl) return;
     let file = exportPreviewFile;
     if (!file) {
@@ -3089,48 +3141,43 @@
       c.closePath();
     }
 
-    async function saveProfileImage() {
-      if (!aCoord || !bCoord || !cachedResults) {
-        showToast("정밀 단면 분석 결과가 없습니다.");
-        return;
-      }
-      const btn = document.getElementById('saveImageBtn');
-      if (btn && btn.disabled) return;
-      if (btn) { btn.disabled = true; btn.innerText = '생성 중...'; }
-      showToast("분석 결과 이미지를 생성 중입니다...");
+    // ===== v4.51: 저장 이미지 지점명 입력·실시간 미리보기 갱신 =====
+    let exportRenderCtx = null; // 마지막 저장 이미지 렌더링 재료(타일·분석 결과 등) 캐시
+    let exportNameDebounceTimer = null;
+
+    function getExportCoordKey() {
       try {
-        const results = cachedResults;
-        const distMeters = cachedDistMeters;
-        const settings = readAnalysisSettings();
-        const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz, settings.useCurvature);
-        const status = getAnalysisStatusInfo(analysis);
+        if (!aCoord || !bCoord) return '';
+        const f = (pt) => `${Number(pt.lat).toFixed(6)},${Number(pt.lng).toFixed(6)}`;
+        return `${f(aCoord)}|${f(bCoord)}`;
+      } catch (e) { return ''; }
+    }
 
-        const kst = new Date(Date.now() + 9 * 3600 * 1000);
-        const pad2 = (n) => String(n).padStart(2, '0');
-        const dateStr = `${kst.getUTCFullYear()}-${pad2(kst.getUTCMonth() + 1)}-${pad2(kst.getUTCDate())} ${pad2(kst.getUTCHours())}:${pad2(kst.getUTCMinutes())} (KST)`;
-        const fileStamp = `${kst.getUTCFullYear()}${pad2(kst.getUTCMonth() + 1)}${pad2(kst.getUTCDate())}_${pad2(kst.getUTCHours())}${pad2(kst.getUTCMinutes())}`;
-        const fileName = `DohaLoS_${fileStamp}.png`;
+    // 캔버스 글자가 maxW를 넘으면 뒤를 '…'로 말줄임
+    function fitExportTextWithEllipsis(c, text, maxW) {
+      const str = String(text || '');
+      if (c.measureText(str).width <= maxW) return str;
+      const chars = Array.from(str);
+      let lo = 0, hi = chars.length;
+      while (lo < hi) {
+        const mid = Math.ceil((lo + hi) / 2);
+        const t = chars.slice(0, mid).join('').trimEnd() + '…';
+        if (c.measureText(t).width <= maxW) lo = mid; else hi = mid - 1;
+      }
+      return lo > 0 ? chars.slice(0, lo).join('').trimEnd() + '…' : '…';
+    }
 
-        const FONT = '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif';
-        const W = 1200;
-        const PAD = 36;
-        const headerH = 98;
-        const mapX = PAD, mapY = headerH + 16, mapW = W - PAD * 2, mapH = 540;
-        const cardsY = mapY + mapH + 18;
-        // v4.50: 핵심 지표가 7줄(추천 최소 안테나·자유공간 손실 추가)로 늘어나 카드 높이를 조정
-        const cardH = 228;
-        const gap = 12;
-        const cardW = (mapW - gap * 2) / 3;
-        // C지점이 선택된 상태면 요약 카드 아래에 C 정보 영역을 한 줄 더 넣는다
-        const cIndex = (Number.isInteger(persistentIndex) && persistentIndex >= 0 && persistentIndex < results.length) ? persistentIndex : null;
-        const cBandH = 58;
-        const cBandGap = 10;
-        const cBandY = cardsY + cardH + cBandGap;
-        const profileTitleY = (cIndex !== null ? cBandY + cBandH : cardsY + cardH) + 26;
-        const profileY = profileTitleY + 14;
-        const profileH = Math.round(mapW * (340 / 1200));
-        const legendY = profileY + profileH + 22;
-        const H = legendY + 26;
+    // v4.51: 캐시된 타일·분석 재료로 저장 이미지 캔버스를 그린다 (지점명 바뀔 때마다 호출)
+    function renderExportCanvas(c, rawNameA, rawNameB) {
+      const {
+        FONT, W, PAD, mapX, mapY, mapW, mapH, cardsY, cardH, gap, cardW,
+        cIndex, cBandH, cBandGap, cBandY, profileTitleY, profileY, profileH, legendY, H,
+        status, dateStr, settings, tiles, esriImgs, googleImgs, worldToCanvas,
+        aCoord, bCoord, pA, pB, analysis, results, distMeters, imgN, imgIntervals, imgLinePt, imgRuns,
+        mgrsA, mgrsB, elevA, elevB, profileSnapshot
+      } = c;
+      const nameA = String(rawNameA || '').trim().slice(0, 16);
+      const nameB = String(rawNameB || '').trim().slice(0, 16);
 
         const out = document.createElement('canvas');
         out.width = W;
@@ -3222,66 +3269,6 @@
           ctx.beginPath(); ctx.moveTo(mapX, gy2); ctx.lineTo(mapX + mapW, gy2); ctx.stroke();
         }
 
-        const project = (lat, lng, z) => {
-          const scale = 256 * Math.pow(2, z);
-          const x = ((lng + 180) / 360) * scale;
-          const latRad = (lat * Math.PI) / 180;
-          const y = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * scale;
-          return { x, y };
-        };
-        let chosenZ = 3;
-        let centerWorld = null;
-        for (let z = 17; z >= 3; z--) {
-          const pa = project(aCoord.lat, aCoord.lng, z);
-          const pb = project(bCoord.lat, bCoord.lng, z);
-          const dx = Math.abs(pa.x - pb.x);
-          const dy = Math.abs(pa.y - pb.y);
-          if (dx <= mapW - 160 && dy <= mapH - 140) {
-            chosenZ = z;
-            centerWorld = { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 };
-            break;
-          }
-        }
-        if (!centerWorld) {
-          const pa = project(aCoord.lat, aCoord.lng, 3);
-          const pb = project(bCoord.lat, bCoord.lng, 3);
-          chosenZ = 3;
-          centerWorld = { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 };
-        }
-        const leftWorld = centerWorld.x - mapW / 2;
-        const topWorld = centerWorld.y - mapH / 2;
-        const worldToCanvas = (lat, lng) => {
-          const p = project(lat, lng, chosenZ);
-          return { x: mapX + (p.x - leftWorld), y: mapY + (p.y - topWorld) };
-        };
-        const tilesPerSide = Math.pow(2, chosenZ);
-        const tileMinX = Math.floor(leftWorld / 256);
-        const tileMaxX = Math.floor((leftWorld + mapW) / 256);
-        const tileMinY = Math.max(0, Math.floor(topWorld / 256));
-        const tileMaxY = Math.min(tilesPerSide - 1, Math.floor((topWorld + mapH) / 256));
-        const tiles = [];
-        for (let ty = tileMinY; ty <= tileMaxY; ty++) {
-          for (let tx = tileMinX; tx <= tileMaxX; tx++) {
-            if (tiles.length >= 80) break;
-            const wrappedX = ((tx % tilesPerSide) + tilesPerSide) % tilesPerSide;
-            tiles.push({ x: wrappedX, y: ty, drawX: mapX + tx * 256 - leftWorld, drawY: mapY + ty * 256 - topWorld });
-          }
-        }
-        const loadTile = (url, timeoutMs) => new Promise((resolve) => {
-          const img = new Image();
-          let settled = false;
-          const timer = setTimeout(() => { if (!settled) { settled = true; resolve(null); } }, timeoutMs);
-          img.crossOrigin = 'anonymous';
-          img.onload = () => { if (!settled) { settled = true; clearTimeout(timer); resolve(img); } };
-          img.onerror = () => { if (!settled) { settled = true; clearTimeout(timer); resolve(null); } };
-          img.src = url;
-        });
-        const esriBase = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile';
-        const googleBase = 'https://mt1.google.com/vt/lyrs=h&hl=ko';
-        const [esriImgs, googleImgs] = await Promise.all([
-          Promise.all(tiles.map(t => loadTile(`${esriBase}/${chosenZ}/${t.y}/${t.x}`, 7000))),
-          Promise.all(tiles.map(t => loadTile(`${googleBase}&x=${t.x}&y=${t.y}&z=${chosenZ}`, 4500)))
-        ]);
         tiles.forEach((t, i) => {
           const img = esriImgs[i];
           if (img) {
@@ -3302,9 +3289,7 @@
           ctx.textAlign = 'left';
         }
 
-        // v4.50: A/B line — 확보 구간(초록) / 차폐 구간(빨강) 색상 구간선 + 최대 차폐 핀
-        const pA = worldToCanvas(aCoord.lat, aCoord.lng);
-        const pB = worldToCanvas(bCoord.lat, bCoord.lng);
+
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.strokeStyle = 'rgba(17,24,39,0.75)';
@@ -3314,39 +3299,8 @@
         ctx.lineTo(pB.x, pB.y);
         ctx.stroke();
 
-        const imgEls = analysis.profileElevations;
-        const imgN = imgEls.length;
-        const imgIntervals = Math.max(1, imgN - 1);
-        const imgClear = new Array(imgN);
-        for (let ii = 0; ii < imgN; ii++) {
-          const tt = ii / imgIntervals;
-          imgClear[ii] = analysis.startAntElev + (analysis.endAntElev - analysis.startAntElev) * tt - imgEls[ii];
-        }
-        const imgLinePt = (f) => ({ x: pA.x + (pB.x - pA.x) * f, y: pA.y + (pB.y - pA.y) * f });
-        const imgRuns = [];
-        {
-          let curBlocked = imgClear[0] < 0;
-          let curPts = [imgLinePt(0)];
-          for (let ii = 1; ii < imgN; ii++) {
-            const prevC = imgClear[ii - 1];
-            const curC = imgClear[ii];
-            const prevB = prevC < 0;
-            const thisB = curC < 0;
-            if (prevB === thisB) {
-              curPts.push(imgLinePt(ii / imgIntervals));
-            } else {
-              const denom = prevC - curC;
-              const frac = Math.abs(denom) > 1e-12 ? Math.max(0, Math.min(1, prevC / denom)) : 0.5;
-              const crossF = ((ii - 1) + frac) / imgIntervals;
-              const crossPt = imgLinePt(crossF);
-              curPts.push(crossPt);
-              imgRuns.push({ blocked: curBlocked, points: curPts });
-              curBlocked = thisB;
-              curPts = [crossPt, imgLinePt(ii / imgIntervals)];
-            }
-          }
-          imgRuns.push({ blocked: curBlocked, points: curPts });
-        }
+
+
         imgRuns.forEach((run) => {
           if (!run.points || run.points.length < 2) return;
           ctx.strokeStyle = run.blocked ? '#ef4444' : '#22c55e';
@@ -3355,6 +3309,8 @@
           run.points.forEach((pt, pi) => { if (pi === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
           ctx.stroke();
         });
+
+
 
         const distLabel = distMeters >= 1000 ? `A↔B ${(distMeters / 1000).toFixed(2)} km` : `A↔B ${Math.round(distMeters)} m`;
         const midX = (pA.x + pB.x) / 2;
@@ -3383,6 +3339,7 @@
         ctx.textAlign = 'left';
 
         // v4.50: 최대 차폐 지점 빨간 원형 경고 핀 + '최대 차폐 -X.Xm' 라벨
+        const pinObstacleRects = []; // v4.51: 지점명 라벨이 겹치지 않게 피할 장애물
         if (analysis.isBlocked) {
           const pinIdx = analysis.minClearanceIndex;
           if (pinIdx > 0 && pinIdx < imgN - 1) {
@@ -3425,8 +3382,12 @@
             ctx.textAlign = 'center';
             ctx.fillText(pinLabel, pinBoxX + pinBoxW / 2, pinBoxY + 25);
             ctx.textAlign = 'left';
+            pinObstacleRects.push({ x: pinPt.x - 17, y: pinPt.y - 17, w: 34, h: 34 });
+            pinObstacleRects.push({ x: pinBoxX - 4, y: pinBoxY - 4, w: pinBoxW + 8, h: pinBoxH + 8 });
           }
         }
+
+
 
         const drawMarker = (p, color, letter) => {
           ctx.beginPath();
@@ -3442,13 +3403,80 @@
           ctx.fillText(letter, p.x, p.y + 6);
           ctx.textAlign = 'left';
         };
+
+
         drawMarker(pA, '#e03131', 'A');
         drawMarker(pB, '#1c7ed6', 'B');
-        if (cIndex !== null) {
-          const rc = results[cIndex];
-          drawMarker(worldToCanvas(rc.lat, rc.lng), '#f59f00', 'C');
+        const cPt = cIndex !== null ? worldToCanvas(results[cIndex].lat, results[cIndex].lng) : null;
+        if (cPt) {
+          drawMarker(cPt, '#f59f00', 'C');
+        }
+
+        // v4.51: A / B 마커 옆 지점명 알약 라벨 (입력값이 있을 때만 표시)
+        if (nameA || nameB) {
+          const pillH = 30;
+          const pillPadX = 11;
+          const pillGap = 7;
+          const markerOuter = 17;
+          const edgePad = 8;
+          const pillFont = `800 15px ${FONT}`;
+          const obstacles = [{ x: lblX - distBoxW / 2 - 4, y: lblY - distBoxH / 2 - 4, w: distBoxW + 8, h: distBoxH + 8 }];
+          pinObstacleRects.forEach((r) => obstacles.push(r));
+          const markerRects = [
+            { x: pA.x - markerOuter, y: pA.y - markerOuter, w: markerOuter * 2, h: markerOuter * 2 },
+            { x: pB.x - markerOuter, y: pB.y - markerOuter, w: markerOuter * 2, h: markerOuter * 2 }
+          ];
+          if (cPt) markerRects.push({ x: cPt.x - markerOuter, y: cPt.y - markerOuter, w: markerOuter * 2, h: markerOuter * 2 });
+          const rectsOverlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+          const clampPillRect = (r) => ({
+            x: Math.max(mapX + edgePad, Math.min(mapX + mapW - edgePad - r.w, r.x)),
+            y: Math.max(mapY + edgePad, Math.min(mapY + mapH - edgePad - r.h, r.y))
+          });
+          const drawNamePill = (pt, text, borderColor) => {
+            ctx.font = pillFont;
+            const label = fitExportTextWithEllipsis(ctx, text, 190);
+            const pillW = Math.ceil(ctx.measureText(label).width) + pillPadX * 2;
+            // 마커가 지도 오른쪽 절반에 있으면 왼쪽, 왼쪽 절반에 있으면 오른쪽에 배치
+            const preferLeft = pt.x > mapX + mapW / 2;
+            const sideX = (toLeft) => toLeft ? pt.x - markerOuter - pillGap - pillW : pt.x + markerOuter + pillGap;
+            const yCandidates = [pt.y - pillH / 2, pt.y - markerOuter - pillGap - pillH, pt.y + markerOuter + pillGap];
+            const sideOrder = preferLeft ? [true, false] : [false, true];
+            let chosen = null;
+            for (let si = 0; si < sideOrder.length && !chosen; si++) {
+              const toLeft = sideOrder[si];
+              const px = sideX(toLeft);
+              for (let yi = 0; yi < yCandidates.length; yi++) {
+                const cand = { x: px, y: yCandidates[yi], w: pillW, h: pillH };
+                const inBounds = cand.x >= mapX + edgePad && cand.x + cand.w <= mapX + mapW - edgePad && cand.y >= mapY + edgePad && cand.y + cand.h <= mapY + mapH - edgePad;
+                if (!inBounds) continue;
+                if (markerRects.some((r) => rectsOverlap(cand, r))) continue;
+                if (obstacles.some((r) => rectsOverlap(cand, r))) continue;
+                chosen = cand;
+                break;
+              }
+            }
+            if (!chosen) {
+              chosen = clampPillRect({ x: sideX(preferLeft), y: yCandidates[0], w: pillW, h: pillH });
+            }
+            obstacles.push({ x: chosen.x - 4, y: chosen.y - 4, w: chosen.w + 8, h: chosen.h + 8 });
+            roundRectPath(ctx, chosen.x, chosen.y, chosen.w, chosen.h, pillH / 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.96)';
+            ctx.fill();
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#111827';
+            ctx.font = pillFont;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, chosen.x + pillPadX, chosen.y + chosen.h / 2 + 0.5);
+            ctx.textBaseline = 'alphabetic';
+          };
+          if (nameA) drawNamePill(pA, nameA, '#e03131');
+          if (nameB) drawNamePill(pB, nameB, '#1c7ed6');
         }
         ctx.restore();
+
 
         roundRectPath(ctx, mapX, mapY, mapW, mapH, 12);
         ctx.strokeStyle = '#cbd5e1';
@@ -3456,13 +3484,10 @@
         ctx.stroke();
 
         // Summary cards
-        const mgrsA = getCurrentMgrs('a', aCoord) || '-';
-        const mgrsB = getCurrentMgrs('b', bCoord) || '-';
-        const elevA = results[0].elevation;
-        const elevB = results[results.length - 1].elevation;
         const fmtM = (v) => `${Math.round(v)} m`;
 
-        const drawCard = (x, title, accent, rows) => {
+
+        const drawCard = (x, title, accent, rows, pointName) => {
           roundRectPath(ctx, x, cardsY, cardW, cardH, 12);
           ctx.fillStyle = '#ffffff';
           ctx.fill();
@@ -3474,6 +3499,38 @@
           ctx.fillStyle = accent;
           ctx.font = `800 18px ${FONT}`;
           ctx.fillText(title, x + 18, cardsY + 30);
+          // v4.51: 지점명이 입력되면 카드 제목 오른쪽에 빨강/파랑 배지로 표시 (카드 폭을 넘지 않게 말줄임)
+          const cleanPointName = String(pointName || '').trim().slice(0, 16);
+          if (cleanPointName) {
+            const titleW = ctx.measureText(title).width;
+            const badgeGap = 8;
+            const badgePadX = 9;
+            const badgeH = 24;
+            const badgeX2 = x + 18 + titleW + badgeGap;
+            const maxBadgeW = Math.max(0, x + cardW - 16 - badgeX2);
+            if (maxBadgeW >= 44) {
+              ctx.font = `700 14px ${FONT}`;
+              const fitted = fitExportTextWithEllipsis(ctx, cleanPointName, Math.max(10, maxBadgeW - badgePadX * 2));
+              const fittedW = ctx.measureText(fitted).width;
+              const badgeW2 = Math.min(maxBadgeW, Math.ceil(fittedW) + badgePadX * 2);
+              const isBlueBadge = accent === '#1c7ed6';
+              const badgeBg = isBlueBadge ? '#e8f1fd' : '#fdecec';
+              const badgeBorder = isBlueBadge ? '#a9c9f5' : '#f0b4b4';
+              const badgeFg = isBlueBadge ? '#1864ab' : '#b91c1c';
+              const badgeY2 = cardsY + 11;
+              roundRectPath(ctx, badgeX2, badgeY2, badgeW2, badgeH, 7);
+              ctx.fillStyle = badgeBg;
+              ctx.fill();
+              ctx.strokeStyle = badgeBorder;
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+              ctx.fillStyle = badgeFg;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(fitted, badgeX2 + badgePadX, badgeY2 + badgeH / 2 + 0.5);
+              ctx.textBaseline = 'alphabetic';
+            }
+          }
           let yy = cardsY + 56;
           rows.forEach(([label, value, valueColor]) => {
             ctx.fillStyle = '#64748b';
@@ -3501,20 +3558,29 @@
         const angABimg = Math.atan2(analysis.endAntElev - analysis.startAntElev, distMeters) * 180 / Math.PI;
         const angBAimg = Math.atan2(analysis.startAntElev - analysis.endAntElev, distMeters) * 180 / Math.PI;
 
+
+
+
+
+
         drawCard(PAD, 'Point A', '#e03131', [
           ['MGRS', mgrsA],
           ['지표 고도', fmtM(elevA)],
           ['안테나 높이', `${settings.antennaHeightA} m`],
           ['A→B 방위각', formatAzimuth(azABimg)],
           ['A→B 앙각', formatElevAngle(angABimg)]
-        ]);
+        ], nameA);
+
+
         drawCard(PAD + cardW + gap, 'Point B', '#1c7ed6', [
           ['MGRS', mgrsB],
           ['지표 고도', fmtM(elevB)],
           ['안테나 높이', `${settings.antennaHeightB} m`],
           ['B→A 방위각', formatAzimuth(azBAimg)],
           ['B→A 앙각', formatElevAngle(angBAimg)]
-        ]);
+        ], nameB);
+
+
 
         const metricsRows = [];
         metricsRows.push(['총 거리', distMeters >= 1000 ? `${(distMeters / 1000).toFixed(2)} km` : `${Math.round(distMeters)} m`]);
@@ -3626,10 +3692,12 @@
 
         ctx.fillStyle = '#fafafa';
         ctx.fillRect(PAD, profileY, mapW, profileH);
-        const mainCanvas = document.getElementById('los-canvas');
-        if (mainCanvas) {
-          try { ctx.drawImage(mainCanvas, PAD, profileY, mapW, profileH); } catch (e) {}
+
+
+        if (profileSnapshot && profileSnapshot.width > 0) {
+          try { ctx.drawImage(profileSnapshot, PAD, profileY, mapW, profileH); } catch (e) {}
         }
+
         ctx.strokeStyle = '#d7dde5';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(PAD + 0.75, profileY + 0.75, mapW - 1.5, profileH - 1.5);
@@ -3676,10 +3744,187 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
 
-        // v4.34: 모든 브라우저에서 <a download> 자동 다운로드 대신 미리보기 저장 모달을 먼저 띄운다
+
+        return out;
+    }
+
+
+    async function saveProfileImage() {
+      if (!aCoord || !bCoord || !cachedResults) {
+        showToast("정밀 단면 분석 결과가 없습니다.");
+        return;
+      }
+      const btn = document.getElementById('saveImageBtn');
+      if (btn && btn.disabled) return;
+      if (btn) { btn.disabled = true; btn.innerText = '생성 중...'; }
+      showToast("분석 결과 이미지를 생성 중입니다...");
+      try {
+        const results = cachedResults;
+        const distMeters = cachedDistMeters;
+        const settings = readAnalysisSettings();
+        const analysis = computeProfileAnalysis(results, distMeters, settings.antennaHeightA, settings.antennaHeightB, settings.useFresnel, settings.freqMhz, settings.useCurvature);
+        const status = getAnalysisStatusInfo(analysis);
+
+        const kst = new Date(Date.now() + 9 * 3600 * 1000);
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const dateStr = `${kst.getUTCFullYear()}-${pad2(kst.getUTCMonth() + 1)}-${pad2(kst.getUTCDate())} ${pad2(kst.getUTCHours())}:${pad2(kst.getUTCMinutes())} (KST)`;
+        const fileStamp = `${kst.getUTCFullYear()}${pad2(kst.getUTCMonth() + 1)}${pad2(kst.getUTCDate())}_${pad2(kst.getUTCHours())}${pad2(kst.getUTCMinutes())}`;
+        const fileName = `DohaLoS_${fileStamp}.png`;
+
+        const FONT = '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif';
+        const W = 1200;
+        const PAD = 36;
+        const headerH = 98;
+        const mapX = PAD, mapY = headerH + 16, mapW = W - PAD * 2, mapH = 540;
+        const cardsY = mapY + mapH + 18;
+        // v4.50: 핵심 지표가 7줄(추천 최소 안테나·자유공간 손실 추가)로 늘어나 카드 높이를 조정
+        const cardH = 228;
+        const gap = 12;
+        const cardW = (mapW - gap * 2) / 3;
+        // C지점이 선택된 상태면 요약 카드 아래에 C 정보 영역을 한 줄 더 넣는다
+        const cIndex = (Number.isInteger(persistentIndex) && persistentIndex >= 0 && persistentIndex < results.length) ? persistentIndex : null;
+        const cBandH = 58;
+        const cBandGap = 10;
+        const cBandY = cardsY + cardH + cBandGap;
+        const profileTitleY = (cIndex !== null ? cBandY + cBandH : cardsY + cardH) + 26;
+        const profileY = profileTitleY + 14;
+        const profileH = Math.round(mapW * (340 / 1200));
+        const legendY = profileY + profileH + 22;
+        const H = legendY + 26;
+
+        // v4.51: A/B 좌표가 바뀌면 지점명 입력값을 비운다 (같은 좌표면 마지막 입력값 유지)
+        const coordKey = getExportCoordKey();
+        const nameAEl = document.getElementById('exportPointNameA');
+        const nameBEl = document.getElementById('exportPointNameB');
+        if (exportRenderCtx && exportRenderCtx.coordKey !== coordKey) {
+          if (nameAEl) nameAEl.value = '';
+          if (nameBEl) nameBEl.value = '';
+        }
+
+        const project = (lat, lng, z) => {
+          const scale = 256 * Math.pow(2, z);
+          const x = ((lng + 180) / 360) * scale;
+          const latRad = (lat * Math.PI) / 180;
+          const y = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * scale;
+          return { x, y };
+        };
+        let chosenZ = 3;
+        let centerWorld = null;
+        for (let z = 17; z >= 3; z--) {
+          const pa = project(aCoord.lat, aCoord.lng, z);
+          const pb = project(bCoord.lat, bCoord.lng, z);
+          const dx = Math.abs(pa.x - pb.x);
+          const dy = Math.abs(pa.y - pb.y);
+          if (dx <= mapW - 160 && dy <= mapH - 140) {
+            chosenZ = z;
+            centerWorld = { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 };
+            break;
+          }
+        }
+        if (!centerWorld) {
+          const pa = project(aCoord.lat, aCoord.lng, 3);
+          const pb = project(bCoord.lat, bCoord.lng, 3);
+          chosenZ = 3;
+          centerWorld = { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 };
+        }
+        const leftWorld = centerWorld.x - mapW / 2;
+        const topWorld = centerWorld.y - mapH / 2;
+        const worldToCanvas = (lat, lng) => {
+          const p = project(lat, lng, chosenZ);
+          return { x: mapX + (p.x - leftWorld), y: mapY + (p.y - topWorld) };
+        };
+        const tilesPerSide = Math.pow(2, chosenZ);
+        const tileMinX = Math.floor(leftWorld / 256);
+        const tileMaxX = Math.floor((leftWorld + mapW) / 256);
+        const tileMinY = Math.max(0, Math.floor(topWorld / 256));
+        const tileMaxY = Math.min(tilesPerSide - 1, Math.floor((topWorld + mapH) / 256));
+        const tiles = [];
+        for (let ty = tileMinY; ty <= tileMaxY; ty++) {
+          for (let tx = tileMinX; tx <= tileMaxX; tx++) {
+            if (tiles.length >= 80) break;
+            const wrappedX = ((tx % tilesPerSide) + tilesPerSide) % tilesPerSide;
+            tiles.push({ x: wrappedX, y: ty, drawX: mapX + tx * 256 - leftWorld, drawY: mapY + ty * 256 - topWorld });
+          }
+        }
+        const loadTile = (url, timeoutMs) => new Promise((resolve) => {
+          const img = new Image();
+          let settled = false;
+          const timer = setTimeout(() => { if (!settled) { settled = true; resolve(null); } }, timeoutMs);
+          img.crossOrigin = 'anonymous';
+          img.onload = () => { if (!settled) { settled = true; clearTimeout(timer); resolve(img); } };
+          img.onerror = () => { if (!settled) { settled = true; clearTimeout(timer); resolve(null); } };
+          img.src = url;
+        });
+        const esriBase = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile';
+        const googleBase = 'https://mt1.google.com/vt/lyrs=h&hl=ko';
+        const [esriImgs, googleImgs] = await Promise.all([
+          Promise.all(tiles.map(t => loadTile(`${esriBase}/${chosenZ}/${t.y}/${t.x}`, 7000))),
+          Promise.all(tiles.map(t => loadTile(`${googleBase}&x=${t.x}&y=${t.y}&z=${chosenZ}`, 4500)))
+        ]);
+
+        // v4.50: A/B line — 확보 구간(초록) / 차폐 구간(빨강) 색상 구간선 + 최대 차폐 핀
+        const pA = worldToCanvas(aCoord.lat, aCoord.lng);
+        const pB = worldToCanvas(bCoord.lat, bCoord.lng);
+        const imgEls = analysis.profileElevations;
+        const imgN = imgEls.length;
+        const imgIntervals = Math.max(1, imgN - 1);
+        const imgClear = new Array(imgN);
+        for (let ii = 0; ii < imgN; ii++) {
+          const tt = ii / imgIntervals;
+          imgClear[ii] = analysis.startAntElev + (analysis.endAntElev - analysis.startAntElev) * tt - imgEls[ii];
+        }
+        const imgLinePt = (f) => ({ x: pA.x + (pB.x - pA.x) * f, y: pA.y + (pB.y - pA.y) * f });
+        const imgRuns = [];
+        {
+          let curBlocked = imgClear[0] < 0;
+          let curPts = [imgLinePt(0)];
+          for (let ii = 1; ii < imgN; ii++) {
+            const prevC = imgClear[ii - 1];
+            const curC = imgClear[ii];
+            const prevB = prevC < 0;
+            const thisB = curC < 0;
+            if (prevB === thisB) {
+              curPts.push(imgLinePt(ii / imgIntervals));
+            } else {
+              const denom = prevC - curC;
+              const frac = Math.abs(denom) > 1e-12 ? Math.max(0, Math.min(1, prevC / denom)) : 0.5;
+              const crossF = ((ii - 1) + frac) / imgIntervals;
+              const crossPt = imgLinePt(crossF);
+              curPts.push(crossPt);
+              imgRuns.push({ blocked: curBlocked, points: curPts });
+              curBlocked = thisB;
+              curPts = [crossPt, imgLinePt(ii / imgIntervals)];
+            }
+          }
+          imgRuns.push({ blocked: curBlocked, points: curPts });
+        }
+
+        const mgrsA = getCurrentMgrs('a', aCoord) || '-';
+        const mgrsB = getCurrentMgrs('b', bCoord) || '-';
+        const elevA = results[0].elevation;
+        const elevB = results[results.length - 1].elevation;
+
+        // v4.51: 지형 단면 그래프는 지금 화면을 한 번 캡처해 두고, 지점명이 바뀔 때마다 재사용
+        const profileSnapshot = document.createElement('canvas');
+        const mainCanvas = document.getElementById('los-canvas');
+        if (mainCanvas && mainCanvas.width && mainCanvas.height) {
+          profileSnapshot.width = mainCanvas.width;
+          profileSnapshot.height = mainCanvas.height;
+          try { profileSnapshot.getContext('2d').drawImage(mainCanvas, 0, 0); } catch (e) {}
+        }
+
+        exportRenderCtx = {
+          coordKey, FONT, W, PAD, mapX, mapY, mapW, mapH, cardsY, cardH, gap, cardW,
+          cIndex, cBandH, cBandGap, cBandY, profileTitleY, profileY, profileH, legendY, H,
+          status, dateStr, fileName, settings, tiles, esriImgs, googleImgs, worldToCanvas,
+          aCoord, bCoord, pA, pB, analysis, results, distMeters, imgN, imgIntervals, imgLinePt, imgRuns,
+          mgrsA, mgrsB, elevA, elevB, profileSnapshot
+        };
+        const out = renderExportCanvas(exportRenderCtx, nameAEl ? nameAEl.value : '', nameBEl ? nameBEl.value : '');
         const dataUrl = out.toDataURL('image/png');
         if (!dataUrl || dataUrl.indexOf('data:image') !== 0) throw new Error('toDataURL failed');
         showExportPreviewModal(dataUrl, fileName);
+        lastExportNameKey = `${nameAEl ? nameAEl.value : ''}\u0000${nameBEl ? nameBEl.value : ''}`;
         showToast("미리보기가 열렸습니다. [공유 / 저장] 버튼으로 저장해 주세요.");
       } catch (err) {
         console.error(err);
@@ -3688,6 +3933,8 @@
         if (btn) { btn.disabled = false; btn.innerText = '이미지 저장'; }
       }
     }
+
+
 
     const canvas = document.getElementById('los-canvas');
     let isDraggingCanvas = false;
@@ -3804,6 +4051,42 @@
     if (exportCloseBtnEl) exportCloseBtnEl.addEventListener('click', closeExportPreviewModal);
     if (exportShareBtnEl) exportShareBtnEl.addEventListener('click', shareExportPreviewImage);
     if (exportOverlayEl) exportOverlayEl.addEventListener('click', (e) => { if (e.target === exportOverlayEl) closeExportPreviewModal(); });
+
+    // v4.51: 미리보기 모달 지점명 입력 → 200ms 디바운스로 저장 이미지 캔버스를 다시 그려 미리보기 실시간 갱신
+    const exportNameInputA = document.getElementById('exportPointNameA');
+    const exportNameInputB = document.getElementById('exportPointNameB');
+    const getExportNameKey = () => `${exportNameInputA ? exportNameInputA.value : ''}\u0000${exportNameInputB ? exportNameInputB.value : ''}`;
+    const redrawExportPreviewNow = () => {
+      if (exportNameDebounceTimer) {
+        clearTimeout(exportNameDebounceTimer);
+        exportNameDebounceTimer = null;
+      }
+      if (!exportRenderCtx) return;
+      const nameKey = getExportNameKey();
+      if (nameKey === lastExportNameKey) return;
+      try {
+        const out = renderExportCanvas(exportRenderCtx, exportNameInputA ? exportNameInputA.value : '', exportNameInputB ? exportNameInputB.value : '');
+        const dataUrl = out.toDataURL('image/png');
+        if (!dataUrl || dataUrl.indexOf('data:image') !== 0) return;
+        exportPreviewDataUrl = dataUrl;
+        try { exportPreviewFile = dataUrlToFile(dataUrl, exportPreviewFileName); } catch (e) { exportPreviewFile = null; }
+        const imgEl = document.getElementById('exportPreviewImg');
+        if (imgEl) imgEl.src = dataUrl;
+        lastExportNameKey = nameKey;
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    flushExportNameRedraw = redrawExportPreviewNow;
+    const scheduleExportNameRedraw = () => {
+      if (exportNameDebounceTimer) clearTimeout(exportNameDebounceTimer);
+      exportNameDebounceTimer = setTimeout(() => {
+        exportNameDebounceTimer = null;
+        redrawExportPreviewNow();
+      }, 200);
+    };
+    if (exportNameInputA) exportNameInputA.addEventListener('input', scheduleExportNameRedraw);
+    if (exportNameInputB) exportNameInputB.addEventListener('input', scheduleExportNameRedraw);
 
   }
 
