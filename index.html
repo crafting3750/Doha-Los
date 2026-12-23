@@ -12,7 +12,8 @@
   <script id="appConfigScript">
     const APP_CONFIG = {
       appName: "Doha LoS", // 앱 타이틀 명
-      version: "v4.52", // 앱 버전
+      version: "v4.53", // 앱 버전
+      vworldApiKey: "48A5F641-D017-4694-ADC3-8DEA2DC5385A", // 국토교통부 브이월드(VWorld) 오픈API 인증키 (허용 URL: https://crafting3750.github.io/Doha-Los/)
       author: "제 8기동사단 60기계화보병여단 전송반장 중사 임도현", // 제작자
       notice: "Copyright © 2024-2026. All rights reserved.", // 제작기간, 저작권 표기
       baseTotalOffset: 231, // Total 접속자 증가
@@ -23,6 +24,12 @@
       updateHistoryTitle: "Doha LoS 패치노트", // 패치노트 창 상단 제목
       updateHistoryInquiry: "오류 신고 및 문의 : 중사 임도현(a21-509289@mnd.mil)", // 패치노트 제목 옆 안내/문의 문구
       updateHistoryItems: [ // 패치노트 (날짜/시간/버전/내용 자유 수정 가능)
+        {
+          date: "2026.12.23.",
+          time: "15:55",
+          version: "v4.53",
+          desc: "• 한국어 도로·지명 지도 레이어를 국토교통부 브이월드(VWorld) 공식 오픈API로 교체 (저작권·안정성 개선)"
+        },
         {
           date: "2026.12.23.",
           time: "15:40",
@@ -202,7 +209,7 @@
         },
         {
           title: "5. 한국어 도로·지명 켜고 끄기",
-          desc: "'한국어 도로/지명: ON' 버튼을 누르면 도로 이름이나 지명 글자를 켰다 끌 수 있어요.\n위성 사진만 깔끔하게 보고 싶을 때 'OFF'로 바꾸면 좋아요."
+          desc: "'한국어 도로/지명: ON' 버튼을 누르면 도로 이름이나 지명 글자를 켰다 끌 수 있어요.\n위성 사진만 깔끔하게 보고 싶을 때 'OFF'로 바꾸면 좋아요.\n도로·지명 데이터는 국토교통부 브이월드(VWorld) 지도를 사용해요."
         },
         {
           title: "6. 고급 옵션 사용하기 (안테나 높이·프레넬 존·지구 곡률)",
@@ -1150,7 +1157,7 @@
       <p class="consent-intro">본 웹앱(<strong>Doha LoS</strong>)은 지형 고도 데이터를 기반으로 두 지점 간 가시선(LoS)을 시각적으로 참고하기 위해 제작된 개인 개발 도구입니다.</p>
       <ul class="consent-list">
         <li>
-          <strong>1. 지도 및 데이터 출처:</strong> 본 앱에 표시되는 위성 지도(Esri), 도로·지명 레이어(Google), 고도 데이터(AWS Terrarium)의 저작권은 각 제공사에 있으며, 비상업적·개인적 참고 용도로만 사용해야 합니다.
+          <strong>1. 지도 및 데이터 출처:</strong> 본 앱에 표시되는 위성 지도(Esri), 도로·지명 레이어(국토교통부 브이월드 VWorld), 고도 데이터(AWS Terrarium)의 저작권은 각 제공사에 있으며, 비상업적·개인적 참고 용도로만 사용해야 합니다.
         </li>
         <li>
           <strong>2. 분석 결과의 한계:</strong> 지형 데이터 자체의 오차뿐만 아니라 기상 조건, 건물, 산림 등 현장 변수는 반영되지 않으므로 실제 현장 상황과 다를 수 있습니다. 따라서 본 결과는 단순 참고용으로만 활용하시기 바라며, 중요한 의사결정의 유일한 근거로 사용할 수 없습니다.
@@ -1930,9 +1937,16 @@
       updateWhenZooming: false
     }).addTo(map);
 
-    const googleRoadOverlay = L.tileLayer('https://mt1.google.com/vt/lyrs=h&hl=ko&x={x}&y={y}&z={z}', {
-      attribution: 'Google',
+    // v4.53: 한국어 도로·지명 오버레이 — 국토교통부 브이월드(VWorld) 공식 WMTS 오픈API(Hybrid)
+    //  · VWorld WMTS 경로 순서는 {z}/{y}/{x} (Leaflet 기본 {z}/{x}/{y}가 아님)
+    //  · Hybrid 타일은 도로·지명만 담긴 투명 PNG라 Esri 위성 타일 위에 겹쳐 표시
+    //  · VWorld WMTS 지원 줌 6~19 → 그 밖의 줌은 6/19 타일을 확대·축소해 사용
+    const vworldRoadOverlay = L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${APP_CONFIG.vworldApiKey}/Hybrid/{z}/{y}/{x}.png`, {
+      attribution: 'VWorld (국토교통부)',
+      minZoom: 0,
+      minNativeZoom: 6,
       maxZoom: 20,
+      maxNativeZoom: 19,
       zIndex: 500,
       keepBuffer: 4,
       updateWhenZooming: false
@@ -2035,10 +2049,10 @@
     let isRoadVisible = true;
     document.getElementById('toggleRoadLayer').onclick = function() {
       if (isRoadVisible) {
-        map.removeLayer(googleRoadOverlay);
+        map.removeLayer(vworldRoadOverlay);
         this.innerText = "한국어 도로/지명: OFF"; this.style.background = "#fff"; this.style.color = "#666"; this.style.borderColor = "#666";
       } else {
-        googleRoadOverlay.addTo(map);
+        vworldRoadOverlay.addTo(map);
         this.innerText = "한국어 도로/지명: ON"; this.style.background = "#f0f4f8"; this.style.color = "#0056b3"; this.style.borderColor = "#0056b3";
       }
       isRoadVisible = !isRoadVisible;
@@ -3216,7 +3230,7 @@
       const {
         FONT, W, PAD, mapX, mapY, mapW, mapH, cardsY, cardH, gap, cardW,
         cIndex, cBandH, cBandGap, cBandY, profileTitleY, profileY, profileH, legendY, H,
-        status, dateStr, settings, tiles, esriImgs, googleImgs, worldToCanvas,
+        status, dateStr, settings, tiles, esriImgs, vworldImgs, worldToCanvas,
         aCoord, bCoord, pA, pB, analysis, results, distMeters, imgN, imgIntervals, imgLinePt, imgRuns,
         mgrsA, mgrsB, elevA, elevB, profileSnapshot
       } = c;
@@ -3320,7 +3334,7 @@
           }
         });
         tiles.forEach((t, i) => {
-          const img = googleImgs[i];
+          const img = vworldImgs[i];
           if (img) {
             try { ctx.drawImage(img, t.drawX, t.drawY, 256, 256); } catch (e) {}
           }
@@ -3900,10 +3914,12 @@
           img.src = url;
         });
         const esriBase = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile';
-        const googleBase = 'https://mt1.google.com/vt/lyrs=h&hl=ko';
-        const [esriImgs, googleImgs] = await Promise.all([
+        // v4.53: 저장 이미지 지도 위에도 브이월드(VWorld) Hybrid 도로·지명 타일을 겹쳐 그린다 (VWorld WMTS 지원 줌 6~19, {z}/{y}/{x}.png)
+        const vworldBase = `https://api.vworld.kr/req/wmts/1.0.0/${APP_CONFIG.vworldApiKey}/Hybrid`;
+        const useVworld = chosenZ >= 6 && chosenZ <= 19;
+        const [esriImgs, vworldImgs] = await Promise.all([
           Promise.all(tiles.map(t => loadTile(`${esriBase}/${chosenZ}/${t.y}/${t.x}`, 7000))),
-          Promise.all(tiles.map(t => loadTile(`${googleBase}&x=${t.x}&y=${t.y}&z=${chosenZ}`, 4500)))
+          Promise.all(tiles.map(t => useVworld ? loadTile(`${vworldBase}/${chosenZ}/${t.y}/${t.x}.png`, 4500) : Promise.resolve(null)))
         ]);
 
         // v4.50: A/B line — 확보 구간(초록) / 차폐 구간(빨강) 색상 구간선 + 최대 차폐 핀
@@ -3960,7 +3976,7 @@
         exportRenderCtx = {
           coordKey, FONT, W, PAD, mapX, mapY, mapW, mapH, cardsY, cardH, gap, cardW,
           cIndex, cBandH, cBandGap, cBandY, profileTitleY, profileY, profileH, legendY, H,
-          status, dateStr, fileName, settings, tiles, esriImgs, googleImgs, worldToCanvas,
+          status, dateStr, fileName, settings, tiles, esriImgs, vworldImgs, worldToCanvas,
           aCoord, bCoord, pA, pB, analysis, results, distMeters, imgN, imgIntervals, imgLinePt, imgRuns,
           mgrsA, mgrsB, elevA, elevB, profileSnapshot
         };
